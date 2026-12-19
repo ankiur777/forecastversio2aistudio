@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import {
-  ArrowLeft, CalendarDays, FileText, Loader2, NotebookPen, Phone, Plus, Upload, Wallet,
+  ArrowLeft, CalendarDays, FileText, FileUp, Loader2, NotebookPen, Phone, Plus, Trash2, Upload, Wallet,
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -163,6 +163,11 @@ export default function CustomerProfilePage() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm" variant="outline" className="border-emerald-300 text-emerald-800 hover:bg-emerald-50">
+            <a href={`/forecast?lead=${lead.id}&mode=upload`}>
+              <FileUp className="mr-2 h-4 w-4" /> Upload &amp; Forecast
+            </a>
+          </Button>
           <Button asChild size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700">
             <a href={`/calculators?lead=${lead.id}&calc=home-eligibility`}>
               <Wallet className="mr-2 h-4 w-4" /> Open Loan Calculators
@@ -538,11 +543,27 @@ function DocumentsTab({ docs, busy, onUpload, onReload }: { docs: Doc[]; busy: b
     else onReload();
   }
 
+  async function removeDoc(doc: Doc) {
+    if (!supabase) return;
+    const { error: stErr } = await supabase.storage.from('customer-documents').remove([doc.storage_path]);
+    if (stErr) {
+      toast({ title: 'Delete failed', description: stErr.message, variant: 'destructive' });
+      return;
+    }
+    const { error: dbErr } = await supabase.from('customer_documents').delete().eq('id', doc.id);
+    if (dbErr) {
+      toast({ title: 'Metadata delete failed', description: dbErr.message, variant: 'destructive' });
+      return;
+    }
+    toast({ title: 'Document deleted', description: 'Removed from private storage and customer records.' });
+    onReload();
+  }
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2"><FileText className="h-4 w-4" /> Documents</CardTitle>
-        <CardDescription>Files are stored in a private bucket — downloads use short-lived secure links only.</CardDescription>
+        <CardDescription>Files are stored in a private bucket — downloads use short-lived secure links only. Delete anytime to honor retention preferences.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap items-end gap-3">
@@ -578,6 +599,15 @@ function DocumentsTab({ docs, busy, onUpload, onReload }: { docs: Doc[]; busy: b
                     <SelectContent>{['Pending', 'Uploaded', 'Under Verification', 'Verified', 'Rejected', 'Expired'].map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
                   </Select>
                   <Button size="sm" variant="outline" onClick={() => download(d)}>Download</Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-8 w-8 p-0 text-red-600 hover:bg-red-50 hover:text-red-700"
+                    onClick={() => removeDoc(d)}
+                    aria-label={`Delete ${d.file_name}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 </div>
               </div>
             ))}

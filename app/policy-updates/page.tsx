@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getSupabase } from '@/lib/supabase';
 import { useLenderData } from '@/lib/use-lender-data';
 import { PRODUCT_OPTIONS } from '@/lib/products';
+import { BankVerificationCentre } from '@/components/bank-verification-centre';
 import type { Lender, LoanProduct } from '@/lib/types';
 
 type Change = { field: string; old_value: string; new_value: string };
@@ -217,6 +218,8 @@ export default function PolicyUpdatesPage() {
           </CardContent>
         </Card>
       </div>
+
+      <BankVerificationCentre />
 
       <Card>
         <CardHeader>

@@ -1,15 +1,17 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Scale } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
+import { FreshnessBadge, SafeExternalLink } from '@/components/freshness-badge';
 import { useLenderData } from '@/lib/use-lender-data';
 import { PRODUCT_OPTIONS } from '@/lib/products';
 import { calcEmi } from '@/lib/forecasting';
-import type { Lender, LoanProduct } from '@/lib/types';
+import { formatRateDisplay, loadVerificationMeta, type VerificationMetaMap } from '@/lib/bank-verification';
+import type { Lender } from '@/lib/types';
 
 function inr(n: number) {
   return '₹' + n.toLocaleString('en-IN');
@@ -20,6 +22,11 @@ export default function ComparePage() {
   const [productName, setProductName] = useState<string>('Personal Loan');
   const [amount, setAmount] = useState(1000000);
   const [tenure, setTenure] = useState(60);
+  const [metaMap, setMetaMap] = useState<VerificationMetaMap>({});
+
+  useEffect(() => {
+    loadVerificationMeta().then(setMetaMap).catch(() => {});
+  }, []);
 
   const offers = useMemo(() => {
     const byLender = new Map<string, Lender>(lenders.map(l => [l.id, l]));
@@ -121,39 +128,46 @@ export default function ComparePage() {
                 </TableCell>
               </TableRow>
             ) : (
-              offers.map(o => (
-                <TableRow key={o.product.id} className="hover:bg-slate-50/60">
-                  <TableCell>
-                    <div className="font-medium text-slate-900">{o.lender.brand_name || o.lender.legal_name}</div>
-                    <div className="text-xs text-muted-foreground">{o.lender.legal_name}</div>
-                  </TableCell>
-                  <TableCell className="text-sm">{o.lender.category}</TableCell>
-                  <TableCell className="text-sm">
-                    {o.midRate != null ? `${o.product.interest_min}%–${o.product.interest_max}%` : 'Not Disclosed'}
-                  </TableCell>
-                  <TableCell className="text-sm font-medium">{o.emi != null ? `${inr(o.emi)}/mo` : '—'}</TableCell>
-                  <TableCell className="text-sm">{o.totalInterest != null ? inr(o.totalInterest) : '—'}</TableCell>
-                  <TableCell className="text-sm">{o.product.processing_fee_pct != null ? `${o.product.processing_fee_pct}%` : 'Not Disclosed'}</TableCell>
-                  <TableCell className="text-sm">
-                    {o.product.tenure_min_months != null ? `${o.product.tenure_min_months}–${o.product.tenure_max_months} mo` : 'Not Disclosed'}
-                  </TableCell>
-                  <TableCell className="text-sm">{o.product.last_verified_at || 'Needs Verification'}</TableCell>
-                  <TableCell>
-                    {o.product.official_application_url ? (
-                      <a
+              offers.map(o => {
+                const meta = metaMap[o.product.id];
+                const applyCheck = meta?.link_checks?.apply_url;
+                const linkBroken = Boolean(
+                  applyCheck && ['broken', 'soft_404', 'unreachable', 'domain_mismatch'].includes(applyCheck.status)
+                );
+                return (
+                  <TableRow key={o.product.id} className="hover:bg-slate-50/60">
+                    <TableCell>
+                      <div className="font-medium text-slate-900">{o.lender.brand_name || o.lender.legal_name}</div>
+                      <div className="text-xs text-muted-foreground">{o.lender.legal_name}</div>
+                    </TableCell>
+                    <TableCell className="text-sm">{o.lender.category}</TableCell>
+                    <TableCell className="text-sm">
+                      {formatRateDisplay(o.product.interest_min, o.product.interest_max)}
+                    </TableCell>
+                    <TableCell className="text-sm font-medium">{o.emi != null ? `${inr(o.emi)}/mo` : '—'}</TableCell>
+                    <TableCell className="text-sm">{o.totalInterest != null ? inr(o.totalInterest) : '—'}</TableCell>
+                    <TableCell className="text-sm">{o.product.processing_fee_pct != null ? `${o.product.processing_fee_pct}%` : 'Not Available'}</TableCell>
+                    <TableCell className="text-sm">
+                      {o.product.tenure_min_months != null ? `${o.product.tenure_min_months}–${o.product.tenure_max_months} mo` : 'Not Available'}
+                    </TableCell>
+                    <TableCell className="text-sm">
+                      <FreshnessBadge
+                        compact
+                        lastVerifiedAt={meta?.last_verified_at || o.product.last_verified_at}
+                        sourceUnavailable={meta?.source_unavailable}
+                        linkBroken={linkBroken}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <SafeExternalLink
                         href={o.product.official_application_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-medium text-primary hover:underline"
-                      >
-                        Official page
-                      </a>
-                    ) : (
-                      <span className="text-xs text-muted-foreground">Link unavailable</span>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))
+                        label="Official page"
+                        broken={linkBroken}
+                      />
+                    </TableCell>
+                  </TableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>

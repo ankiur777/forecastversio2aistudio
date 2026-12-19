@@ -1,16 +1,17 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { ExternalLink, Search } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
+import { FreshnessBadge, SafeExternalLink } from '@/components/freshness-badge';
 import { useLenderData } from '@/lib/use-lender-data';
 import { PRODUCT_OPTIONS } from '@/lib/products';
-import type { Lender, LoanProduct } from '@/lib/types';
+import { formatRateDisplay, loadVerificationMeta, type VerificationMetaMap } from '@/lib/bank-verification';
+import type { Lender } from '@/lib/types';
 
 const CATEGORIES = ['All', 'Public Sector Bank', 'Private Bank', 'Small Finance Bank', 'NBFC', 'Housing Finance Company'];
 
@@ -19,6 +20,11 @@ export default function LendersPage() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [product, setProduct] = useState('All');
+  const [metaMap, setMetaMap] = useState<VerificationMetaMap>({});
+
+  useEffect(() => {
+    loadVerificationMeta().then(setMetaMap).catch(() => {});
+  }, []);
 
   const rows = useMemo(() => {
     const byLender = new Map<string, Lender>(lenders.map(l => [l.id, l]));
@@ -110,52 +116,52 @@ export default function LendersPage() {
                 </TableCell>
               </TableRow>
             ) : (
-              rows.map(({ lender, product: p }) => (
-                <TableRow key={p.id} className="hover:bg-slate-50/60">
-                  <TableCell>
-                    <div className="font-medium text-slate-900">{lender.brand_name || lender.legal_name}</div>
-                    <div className="text-xs text-muted-foreground">{lender.legal_name}</div>
-                  </TableCell>
-                  <TableCell className="text-sm">{lender.category}</TableCell>
-                  <TableCell className="text-sm">{p.product_name}</TableCell>
-                  <TableCell className="text-sm">
-                    {p.min_amount != null || p.max_amount != null
-                      ? `${p.min_amount != null ? '₹' + Number(p.min_amount).toLocaleString('en-IN') : '—'} – ${p.max_amount != null ? '₹' + Number(p.max_amount).toLocaleString('en-IN') : '—'}`
-                      : 'Not Disclosed'}
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    {p.interest_min != null ? `${p.interest_min}%–${p.interest_max}%` : 'Not Disclosed'}
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    {p.min_income_monthly != null ? '₹' + Number(p.min_income_monthly).toLocaleString('en-IN') : 'Not Disclosed'}
-                  </TableCell>
-                  <TableCell className="text-sm">{p.min_credit_score ?? 'Not Disclosed'}</TableCell>
-                  <TableCell>
-                    <Badge
-                      variant="outline"
-                      className={p.verification_status === 'Verified'
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                        : 'border-amber-200 bg-amber-50 text-amber-700'}
-                    >
-                      {p.verification_status || 'Needs Verification'}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {p.official_application_url ? (
-                      <a
+              rows.map(({ lender, product: p }) => {
+                const meta = metaMap[p.id];
+                const applyCheck = meta?.link_checks?.apply_url;
+                const linkBroken = Boolean(
+                  applyCheck && ['broken', 'soft_404', 'unreachable', 'domain_mismatch'].includes(applyCheck.status)
+                );
+                return (
+                  <TableRow key={p.id} className="hover:bg-slate-50/60">
+                    <TableCell>
+                      <div className="font-medium text-slate-900">{lender.brand_name || lender.legal_name}</div>
+                      <div className="text-xs text-muted-foreground">{lender.legal_name}</div>
+                    </TableCell>
+                    <TableCell className="text-sm">{lender.category}</TableCell>
+                    <TableCell className="text-sm">{p.product_name}</TableCell>
+                    <TableCell className="text-sm">
+                      {p.min_amount != null || p.max_amount != null
+                        ? `${p.min_amount != null ? '₹' + Number(p.min_amount).toLocaleString('en-IN') : '—'} – ${p.max_amount != null ? '₹' + Number(p.max_amount).toLocaleString('en-IN') : '—'}`
+                        : 'Not Available'}
+                    </TableCell>
+                    <TableCell className="text-sm">
+                      {formatRateDisplay(p.interest_min, p.interest_max)}
+                    </TableCell>
+                    <TableCell className="text-sm">
+                      {p.min_income_monthly != null ? '₹' + Number(p.min_income_monthly).toLocaleString('en-IN') : 'Not Available'}
+                    </TableCell>
+                    <TableCell className="text-sm">{p.min_credit_score ?? 'Not Available'}</TableCell>
+                    <TableCell>
+                      <FreshnessBadge
+                        lastVerifiedAt={meta?.last_verified_at || p.last_verified_at}
+                        sourceUnavailable={meta?.source_unavailable}
+                        linkBroken={linkBroken}
+                      />
+                      {p.last_verified_at ? (
+                        <div className="mt-0.5 text-[10px] text-muted-foreground">{p.last_verified_at}</div>
+                      ) : null}
+                    </TableCell>
+                    <TableCell>
+                      <SafeExternalLink
                         href={p.official_application_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                      >
-                        Apply <ExternalLink className="h-3 w-3" />
-                      </a>
-                    ) : (
-                      <span className="text-xs text-muted-foreground">Link unavailable</span>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))
+                        label="Apply"
+                        broken={linkBroken}
+                      />
+                    </TableCell>
+                  </TableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>

@@ -21,6 +21,8 @@ import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { FreshnessBadge } from '@/components/freshness-badge';
+import { formatRateDisplay, safeExternalUrl } from '@/lib/bank-verification';
 import type { CustomerProfile, ForecastResult, LenderRecommendation } from '@/lib/types';
 import { calcEmi } from '@/lib/forecasting';
 
@@ -287,17 +289,15 @@ export function ForecastResults({
                       <Badge variant="outline" className={STATUS_STYLE[rec.eligibility]}>{rec.eligibility}</Badge>
                     </TableCell>
                     <TableCell>
-                      {rec.product.interest_min != null
-                        ? `${rec.product.interest_min}%–${rec.product.interest_max}%`
-                        : 'Not Disclosed'}
+                      {formatRateDisplay(rec.product.interest_min, rec.product.interest_max)}
                     </TableCell>
                     <TableCell>{inr(rec.estimated_emi)}/mo</TableCell>
                     <TableCell>{inr(rec.max_eligible_amount)}</TableCell>
                     <TableCell>{rec.product.processing_fee_pct != null ? `${rec.product.processing_fee_pct}%` : '—'}</TableCell>
                     <TableCell>
-                      {rec.product.official_application_url ? (
+                      {safeExternalUrl(rec.product.official_application_url) ? (
                         <Button asChild size="sm" variant="outline" className="h-8">
-                          <a href={rec.product.official_application_url} target="_blank" rel="noopener noreferrer">
+                          <a href={safeExternalUrl(rec.product.official_application_url)!} target="_blank" rel="noopener noreferrer">
                             Apply <ExternalLink className="ml-1 h-3 w-3" />
                           </a>
                         </Button>
@@ -364,8 +364,8 @@ export function ForecastResults({
                       : 'Required amount outside policy range'}
                   </div>
                   <div className="rounded-md bg-slate-50 p-2">
-                    <span className="block text-xs text-muted-foreground">Policy verified</span>
-                    {rec.product.last_verified_at || 'Needs Verification'}
+                    <span className="mb-1 block text-xs text-muted-foreground">Policy verified</span>
+                    <FreshnessBadge compact lastVerifiedAt={rec.product.last_verified_at} />
                   </div>
                 </div>
 
@@ -422,15 +422,23 @@ export function ForecastResults({
                       <FullAnalysis rec={rec} />
                     </DialogContent>
                   </Dialog>
-                  {rec.product.official_application_url ? (
+                  {safeExternalUrl(rec.product.official_application_url) ? (
                     <>
                       <Button asChild size="sm" variant="ghost">
-                        <a href={rec.lender.website || rec.product.official_application_url} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={safeExternalUrl(rec.lender.website) || safeExternalUrl(rec.product.official_application_url)!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           Official Website
                         </a>
                       </Button>
                       <Button asChild size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700">
-                        <a href={rec.product.official_application_url} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={safeExternalUrl(rec.product.official_application_url)!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           Apply Now
                         </a>
                       </Button>

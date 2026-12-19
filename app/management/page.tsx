@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { BankVerificationCentre } from '@/components/bank-verification-centre';
 import { getSupabase } from '@/lib/supabase';
 
 type Member = {
@@ -346,6 +347,8 @@ function ManagementDashboard() {
           </Table>
         </CardContent>
       </Card>
+
+      <BankVerificationCentre />
 
       <p className="text-xs text-muted-foreground">
         Individual employee profiles: open a row in
