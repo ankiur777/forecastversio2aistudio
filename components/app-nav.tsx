@@ -38,11 +38,14 @@ export function AppNav() {
   const isOwner = user?.role === 'Super Admin';
   const navItems = [...BASE_NAV];
   if (isOwner) {
+    navItems.push({ href: '/reports', label: 'Reports' });
     navItems.push({ href: '/management', label: 'Admin' });
     navItems.push({ href: '/settings', label: 'Settings' });
   } else if (user) {
     navItems.unshift({ href: '/employee/dashboard', label: 'My Desk' });
+    navItems.push({ href: '/reports', label: 'Reports' });
   } else {
+    navItems.push({ href: '/reports', label: 'Reports' });
     navItems.push({ href: '/management', label: 'Management' });
   }
 
@@ -57,6 +60,7 @@ export function AppNav() {
 
   const moduleLinks = isOwner
     ? [
+        { href: '/reports', label: 'Reports & Analytics' },
         { href: '/management', label: 'Management Dashboard' },
         { href: '/employees', label: 'Employee Management' },
         { href: '/teams', label: 'Team Management' },
@@ -69,6 +73,7 @@ export function AppNav() {
     : user
     ? [
         { href: '/employee/dashboard', label: 'My Dashboard' },
+        { href: '/reports', label: 'My Reports & Analytics' },
         { href: '/attendance', label: 'My Attendance' },
         { href: '/targets', label: 'My Daily Targets' },
         { href: '/commissions', label: 'My Commissions' },

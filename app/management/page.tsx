@@ -226,6 +226,7 @@ function ManagementDashboard() {
 
       <div className="flex flex-wrap gap-2">
         {[
+          { href: '/reports', label: 'Reports & Analytics' },
           { href: '/employees', label: 'Employees' },
           { href: '/teams', label: 'Teams' },
           { href: '/attendance', label: 'Attendance' },
