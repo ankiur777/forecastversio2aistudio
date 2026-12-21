@@ -1,200 +1,142 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import {
-  Banknote,
-  Building2,
-  CheckCircle2,
-  ClipboardCheck,
-  FileSearch,
-  ShieldAlert,
-  TrendingUp,
-} from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowRight, Check, Lock, ShieldCheck, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useLenderData } from '@/lib/use-lender-data';
-import { getSupabase } from '@/lib/supabase';
-import { PRODUCT_OPTIONS } from '@/lib/products';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { ProductShowcase } from '@/components/marketing/product-showcase';
+import { FAQ_ITEMS, PLATFORM_FEATURES, SOLUTIONS_LIST } from '@/lib/saas-types';
 
-type RecentForecast = {
-  id: string;
-  customer_name: string;
-  loan_type: string;
-  required_amount: number;
-  cibil_score: number | null;
-  strong_matches: number;
-  potential_matches: number;
-  manual_review_count: number;
-  rejected_count: number;
-  created_at: string;
-};
+const WORKFLOW_STEPS = [
+  { num: '01', title: 'Capture Leads', desc: 'Log enquiries from digital ads, referrals, WhatsApp, or walk-ins in one queue.' },
+  { num: '02', title: 'Match Lenders', desc: 'Extract borrower documents and evaluate fit across Indian banks and NBFCs.' },
+  { num: '03', title: 'Submit & Track', desc: 'Monitor logins, bank queries, sanctions, and pending aging in real time.' },
+  { num: '04', title: 'Reconcile Payouts', desc: 'Verify expected vs received bank commissions and Sub-DSA payable margins.' },
+  { num: '05', title: 'Scale Teams', desc: 'Manage branches, staff Login IDs, daily targets, and 13 live analytics views.' },
+];
 
-export default function DashboardPage() {
-  const { lenders, products, loading, error } = useLenderData();
-  const [forecasts, setForecasts] = useState<RecentForecast[]>([]);
-  const [forecastsLoading, setForecastsLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-    const supabase = getSupabase();
-    if (!supabase) {
-      setForecastsLoading(false);
-      return;
-    }
-    (async () => {
-      const { data } = await supabase
-        .from('forecasts')
-        .select('id, customer_name, loan_type, required_amount, cibil_score, strong_matches, potential_matches, manual_review_count, rejected_count, created_at')
-        .order('created_at', { ascending: false })
-        .limit(8);
-      if (!cancelled) {
-        setForecasts((data || []) as RecentForecast[]);
-        setForecastsLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const verified = products.filter(p => p.verification_status === 'Verified').length;
-  const pending = products.length - verified;
-  const activeLenders = lenders.filter(l => l.is_active).length;
-  const productCount = new Set(products.map(p => p.product_name)).size;
-  const strongTotal = forecasts.reduce((s, f) => s + (f.strong_matches || 0), 0);
-  const manualTotal = forecasts.reduce((s, f) => s + (f.manual_review_count || 0), 0);
-
-  const kpis = [
-    { label: 'Total Lenders', value: activeLenders, icon: Building2, hint: `${lenders.length} total incl. inactive` },
-    { label: 'Loan Products', value: productCount, icon: Banknote, hint: `${products.length} lender-product policies` },
-    { label: 'Verified Policies', value: verified, icon: CheckCircle2, hint: 'Checked against official sources' },
-    { label: 'Pending Verification', value: pending, icon: ClipboardCheck, hint: 'Needs admin review' },
-    { label: 'Forecasts Generated', value: forecasts.length >= 8 ? '8+' : forecasts.length, icon: FileSearch, hint: 'Most recent sessions' },
-    { label: 'Strong Policy Matches', value: strongTotal, icon: TrendingUp, hint: 'Across recent forecasts' },
-    { label: 'Manual Review Cases', value: manualTotal, icon: ShieldAlert, hint: 'Across recent forecasts' },
-  ];
-
+export default function HomePage() {
   return (
-    <div className="space-y-6">
-      <div className="rounded-xl bg-primary p-6 text-white sm:p-8">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Loan Forecasting Dashboard</h1>
-        <p className="mt-2 max-w-2xl text-sm text-white/80">
-          Match customer profiles against {activeLenders} Indian banks, NBFCs and housing finance
-          companies. Every recommendation is based on published lender policies — never on
-          invented approval odds.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button asChild className="bg-emerald-600 text-white hover:bg-emerald-700">
-            <Link href="/forecast">
-              <FileSearch className="mr-2 h-4 w-4" /> New Loan Forecast
-            </Link>
-          </Button>
-          <Button asChild variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white">
-            <Link href="/lenders">Browse Lender Database</Link>
-          </Button>
+    <div className="bg-background">
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-24">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Built for Indian DSA Loan Agencies</p>
+            <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[54px]">The Complete Operating System for Modern Loan Agencies</h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Manage borrower leads, match multi-bank eligibility with AI document extraction, track applications through disbursement, manage staff targets, and reconcile lender commissions—all in one secure SaaS platform.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="bg-[#10233F] px-6 text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"><Link href="/register">Start Free Trial <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+              <Button asChild size="lg" variant="outline" className="px-6"><Link href="/book-demo">Book a Live Demo</Link></Button>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-[#0F9D91]" /> Role-based access</span>
+              <span className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4 text-[#0F9D91]" /> PostgreSQL RLS</span>
+              <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4 text-[#0F9D91]" /> Multi-branch ready</span>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-border bg-background p-5 shadow-sm">
+              <div className="flex items-center justify-between border-b border-border pb-3 text-xs"><span className="font-semibold text-foreground">Agency Workspace Preview</span><span className="font-mono text-[11px] text-muted-foreground">Illustrative layout</span></div>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {[{ label: 'Loan Categories', val: '5 Core' }, { label: 'Analytics Views', val: '13 Tabs' }, { label: 'Export Formats', val: 'XLSX / PDF' }, { label: 'Access Control', val: 'RBAC + ID' }].map((item) => (
+                  <div key={item.label} className="rounded-lg border border-border bg-card p-3.5"><div className="text-[11px] text-muted-foreground">{item.label}</div><div className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">{item.val}</div></div>
+                ))}
+              </div>
+              <div className="mt-4 rounded-lg border border-border bg-card p-3.5 text-xs">
+                <div className="flex items-center justify-between font-medium text-foreground"><span>Supported Workflows</span><span className="text-[#0F9D91]">End-to-End</span></div>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">Home Loan · Personal Loan · Business Loan · LAP · Mortgage Loan · Sub-DSA Connector Ledger</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {error ? (
-        <Card className="border-red-200 bg-red-50">
-          <CardContent className="py-4 text-sm text-red-700">{error}</CardContent>
-        </Card>
-      ) : null}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Platform Capabilities</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Twelve core modules built for lending distribution</h2></div>
+          <Button asChild variant="outline" size="sm"><Link href="/features">Explore all features <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {PLATFORM_FEATURES.map((feat) => (
+            <div key={feat.num} className="rounded-xl border border-border bg-card p-5 transition-shadow hover:shadow-md">
+              <div className="flex items-center justify-between text-xs text-muted-foreground"><span className="font-mono tabular-nums font-semibold text-[#2563EB]">{feat.num}</span><span>{feat.category}</span></div>
+              <h3 className="mt-3 text-base font-semibold text-foreground">{feat.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{feat.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-        {loading
-          ? Array.from({ length: 7 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-xl" />)
-          : kpis.map(kpi => (
-              <Card key={kpi.label} className="transition-shadow hover:shadow-md">
-                <CardContent className="flex h-full flex-col justify-between gap-2 p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{kpi.label}</span>
-                    <kpi.icon className="h-4 w-4 text-emerald-600" />
-                  </div>
-                  <div className="text-3xl font-bold text-slate-900">{kpi.value}</div>
-                  <div className="text-[11px] text-muted-foreground">{kpi.hint}</div>
-                </CardContent>
-              </Card>
+      <section className="border-y border-border bg-card/50 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 max-w-2xl"><p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Inside the Product</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Explore every workspace module</h2></div>
+          <ProductShowcase />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">How It Works</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">From first enquiry to reconciled commission</h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {WORKFLOW_STEPS.map((s) => (
+            <div key={s.num} className="rounded-xl border border-border bg-card p-5"><span className="font-mono text-sm font-bold text-[#2563EB]">{s.num}</span><h3 className="mt-3 text-sm font-semibold text-foreground">{s.title}</h3><p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{s.desc}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Solutions</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Designed for every stage of DSA growth</h2></div>
+            <Button asChild variant="outline" size="sm"><Link href="/solutions">View all solutions <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {SOLUTIONS_LIST.map((sol) => (
+              <div key={sol.title} className="rounded-xl border border-border bg-background p-5">
+                <h3 className="text-base font-semibold text-foreground">{sol.title}</h3>
+                <p className="mt-1.5 text-xs text-muted-foreground">{sol.subtitle}</p>
+                <ul className="mt-4 space-y-2 text-xs text-foreground">{sol.points.map((pt) => <li key={pt} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F9D91]" /><span>{pt}</span></li>)}</ul>
+              </div>
             ))}
-      </div>
+          </div>
+        </div>
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent Forecasts</CardTitle>
-          <CardDescription>The latest customer analyses run by your team</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {forecastsLoading ? (
-            <Skeleton className="h-32 rounded-lg" />
-          ) : forecasts.length === 0 ? (
-            <div className="rounded-lg border border-dashed p-8 text-center">
-              <p className="text-sm text-muted-foreground">
-                No forecasts yet. Run your first customer analysis to see results here.
-              </p>
-              <Button asChild className="mt-4 bg-primary text-white hover:bg-primary/90">
-                <Link href="/forecast">Create First Forecast</Link>
-              </Button>
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Customer Stories</p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Space reserved for verified agency partners</h2>
+        <p className="mt-2 text-xs text-muted-foreground">Demo placeholder slots below illustrate the customer showcase layout — replace with verified agency quotes before commercial launch.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {[{ role: 'Demo Slot · Home Loan Agency', city: 'Tier-1 City Agency' }, { role: 'Demo Slot · Multi-Branch Master DSA', city: 'Regional Brokerage' }, { role: 'Demo Slot · Sub-DSA Network', city: 'Connector-Led Desk' }].map((slot) => (
+            <div key={slot.role} className="rounded-xl border border-dashed border-border bg-card p-6">
+              <p className="text-sm italic leading-relaxed text-muted-foreground">&ldquo;Verified customer testimonial slot showcasing real turnaround time, commission visibility, or team productivity outcomes.&rdquo;</p>
+              <div className="mt-4 border-t border-border pt-3 text-xs"><div className="font-semibold text-foreground">{slot.role}</div><div className="text-muted-foreground">{slot.city}</div></div>
             </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="pb-2 pr-4 font-medium">Customer</th>
-                    <th className="pb-2 pr-4 font-medium">Loan</th>
-                    <th className="pb-2 pr-4 font-medium">Amount</th>
-                    <th className="pb-2 pr-4 font-medium">CIBIL</th>
-                    <th className="pb-2 pr-4 font-medium">Matches</th>
-                    <th className="pb-2 font-medium">When</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {forecasts.map(f => (
-                    <tr key={f.id} className="border-b last:border-0">
-                      <td className="py-2.5 pr-4 font-medium text-slate-900">{f.customer_name}</td>
-                      <td className="py-2.5 pr-4">{f.loan_type}</td>
-                      <td className="py-2.5 pr-4">₹{Number(f.required_amount).toLocaleString('en-IN')}</td>
-                      <td className="py-2.5 pr-4">{f.cibil_score ?? '—'}</td>
-                      <td className="py-2.5 pr-4">
-                        <div className="flex gap-1.5">
-                          <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">{f.strong_matches} strong</Badge>
-                          <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100">{f.potential_matches} potential</Badge>
-                          {f.manual_review_count > 0 ? (
-                            <Badge variant="outline" className="border-red-200 text-red-700">{f.manual_review_count} review</Badge>
-                          ) : null}
-                        </div>
-                      </td>
-                      <td className="py-2.5 text-muted-foreground">
-                        {new Date(f.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+          ))}
+        </div>
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Supported Loan Categories</CardTitle>
-          <CardDescription>Only lenders offering the selected product are matched</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
-          {PRODUCT_OPTIONS.map(p => {
-            const count = new Set(products.filter(x => x.product_name === p).map(x => x.lender_id)).size;
-            return (
-              <Badge key={p} variant="secondary" className="px-3 py-1.5 text-sm">
-                {p} · {count} lenders
-              </Badge>
-            );
-          })}
-        </CardContent>
-      </Card>
+      <section className="border-t border-border bg-card py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center"><p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">FAQ</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Frequently asked questions</h2></div>
+          <Accordion type="single" collapsible className="mt-10 rounded-xl border border-border bg-background px-5">
+            {FAQ_ITEMS.map((item, idx) => (
+              <AccordionItem key={item.q} value={`item-${idx}`} className={idx === FAQ_ITEMS.length - 1 ? 'border-b-0' : ''}>
+                <AccordionTrigger className="text-left text-sm font-medium text-foreground">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-[#10233F] py-16 text-white dark:bg-[#0B1220]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <div><h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Ready to modernize your DSA agency?</h2><p className="mt-2 max-w-xl text-sm text-white/75">Start a free trial workspace or request a tailored walkthrough for your loan products and team size.</p></div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button asChild size="lg" className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"><Link href="/register">Start Free Trial <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link href="/pricing">View Plans</Link></Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

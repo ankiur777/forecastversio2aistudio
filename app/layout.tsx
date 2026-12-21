@@ -1,42 +1,29 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import { AppNav } from '@/components/app-nav';
+import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/lib/auth-context';
+import { AppShell } from '@/components/app-shell';
 import { Toaster } from '@/components/ui/toaster';
 
-const inter = Inter({ subsets: ['latin'] });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Vidhata Finance — AI Loan Forecasting',
-  description:
-    'Loan forecasting and lender matching engine for Indian banks, NBFCs and housing finance companies.',
+  title: 'Vidhata Finance — Operating System for Indian DSA Loan Agencies',
+  description: 'Multi-tenant fintech SaaS platform for Indian DSA agencies: lead CRM, AI loan eligibility matching, lender policy database, team tracking, commission reconciliation, and business analytics.',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <AuthProvider>
-          <div className="min-h-screen bg-slate-50">
-            <AppNav />
-            <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-              {children}
-            </main>
-            <footer className="border-t bg-white py-6">
-              <div className="mx-auto max-w-7xl px-4 text-center text-xs text-muted-foreground sm:px-6">
-                Vidhata Finance is a Direct Selling Agent. This platform forecasts
-                lender suitability based on published policies — it is not a loan
-                approval or guarantee. Final decisions rest solely with the lender.
-              </div>
-            </footer>
-          </div>
-          <Toaster />
-        </AuthProvider>
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans">
+        <ThemeProvider>
+          <AuthProvider>
+            <AppShell>{children}</AppShell>
+            <Toaster />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

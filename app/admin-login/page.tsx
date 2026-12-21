@@ -227,11 +227,9 @@ export default function AdminLoginPage() {
             </Button>
           </form>
 
-          <div className="border-t pt-4 text-center text-xs text-muted-foreground">
-            Are you an employee?{' '}
-            <Link href="/login" className="font-medium text-primary hover:underline">
-              Use Employee Login
-            </Link>
+          <div className="space-y-1.5 border-t pt-4 text-center text-xs text-muted-foreground">
+            <div>Are you an employee? <Link href="/login" className="font-medium text-primary hover:underline">Use Employee Login</Link></div>
+            <div>New DSA agency? <Link href="/register" className="font-medium text-[#2563EB] hover:underline">Start Free Trial</Link></div>
           </div>
         </CardContent>
       </Card>
