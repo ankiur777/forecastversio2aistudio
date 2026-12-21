@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
 import { getSupabase } from '@/lib/supabase';
+import { useAuth } from '@/lib/auth-context';
 import { PRODUCT_OPTIONS } from '@/lib/products';
 
 const LEAD_STATUSES = [
@@ -67,6 +68,8 @@ const emptyForm = {
 
 export default function LeadsPage() {
   const { toast } = useToast();
+  const { user } = useAuth();
+  const isEmployee = Boolean(user && user.role !== 'Super Admin');
   const [leads, setLeads] = useState<Lead[]>([]);
   const [team, setTeam] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
@@ -100,8 +103,12 @@ export default function LeadsPage() {
       setLoading(false);
       return;
     }
+    let leadQuery = supabase.from('leads').select('*').order('created_at', { ascending: false }).limit(500);
+    if (isEmployee && user?.team_member_id) {
+      leadQuery = leadQuery.eq('assigned_to', user.team_member_id);
+    }
     const [leadsRes, teamRes] = await Promise.all([
-      supabase.from('leads').select('*').order('created_at', { ascending: false }).limit(500),
+      leadQuery,
       supabase.from('team_members').select('id, name, role').eq('is_active', true).order('name'),
     ]);
     if (leadsRes.error) setError(leadsRes.error.message);
@@ -111,7 +118,7 @@ export default function LeadsPage() {
     }
     if (!teamRes.error && (teamRes.data || []).length > 0) setTeam(teamRes.data as TeamMember[]);
     setLoading(false);
-  }, []);
+  }, [isEmployee, user?.team_member_id]);
 
   useEffect(() => {
     load();
@@ -173,7 +180,7 @@ export default function LeadsPage() {
 
   async function openCreate() {
     setEditingId(null);
-    setForm({ ...emptyForm });
+    setForm({ ...emptyForm, assigned_to: isEmployee && user?.team_member_id ? user.team_member_id : '' });
     setDuplicates([]);
     setCheckedDuplicate(false);
     setDialogOpen(true);
@@ -446,7 +453,7 @@ export default function LeadsPage() {
         </Select>
       </div>
 
-      {bulkIds.size > 0 ? (
+      {!isEmployee && bulkIds.size > 0 ? (
         <Card className="border-primary/30 bg-primary/5">
           <CardContent className="flex flex-wrap items-center gap-3 py-3">
             <span className="text-sm font-medium">{bulkIds.size} selected</span>

@@ -10,7 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { BankVerificationCentre } from '@/components/bank-verification-centre';
-import { getSupabase } from '@/lib/supabase';
+import { RequireAuth } from '@/components/auth-guard';
+import { useAuth } from '@/lib/auth-context';
 
 type Member = {
   id: string; name: string; employee_id: string | null; login_id: string | null; role: string;
@@ -53,27 +54,29 @@ function ManagementDashboard() {
   const [teamFilter, setTeamFilter] = useState('All');
   const [sortKey, setSortKey] = useState<'disbursedAmount' | 'apps' | 'calls' | 'targetPct'>('disbursedAmount');
 
+  const { apiFetch } = useAuth();
   const load = useCallback(async () => {
     setLoading(true);
-    const supabase = getSupabase();
-    if (!supabase) { setError('Database not configured.'); setLoading(false); return; }
-    const [m, l, c, d, a, k] = await Promise.all([
-      supabase.from('team_members').select('*').order('name'),
-      supabase.from('leads').select('id, assigned_to, status, created_at, required_loan_amount').eq('is_archived', false).limit(2000),
-      supabase.from('call_logs').select('id, lead_id, call_date, outcome').gte('call_date', new Date(Date.now() - 370 * 864e5).toISOString().slice(0, 10)).limit(5000),
-      supabase.from('customer_documents').select('id, lead_id, created_at').limit(5000),
-      supabase.from('loan_applications').select('id, lead_id, application_status, approved_amount, created_at').limit(5000),
-      supabase.from('commission_records').select('id, salesperson_id, expected_commission, paid_commission'),
-    ]);
-    if (m.error) setError(m.error.message); else setError(null);
-    setMembers((m.data || []) as Member[]);
-    setLeads((l.data || []) as Lead[]);
-    setCalls((c.data || []) as CallLog[]);
-    setDocs((d.data || []) as Doc[]);
-    setApps((a.data || []) as Application[]);
-    setCommissions((k.data || []) as Commission[]);
-    setLoading(false);
-  }, []);
+    try {
+      const res = await apiFetch('/api/management/overview', { cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data?.error || 'Could not load management metrics.');
+      } else {
+        setError(null);
+        setMembers((data.members || []) as Member[]);
+        setLeads((data.leads || []) as Lead[]);
+        setCalls((data.calls || []) as CallLog[]);
+        setDocs((data.docs || []) as Doc[]);
+        setApps((data.apps || []) as Application[]);
+        setCommissions((data.commissions || []) as Commission[]);
+      }
+    } catch {
+      setError('Network error loading management data.');
+    } finally {
+      setLoading(false);
+    }
+  }, [apiFetch]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -221,6 +224,22 @@ function ManagementDashboard() {
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        {[
+          { href: '/employees', label: 'Employees' },
+          { href: '/teams', label: 'Teams' },
+          { href: '/attendance', label: 'Attendance' },
+          { href: '/targets', label: 'Daily Targets' },
+          { href: '/commissions', label: 'Commissions' },
+          { href: '/tasks', label: 'Tasks' },
+          { href: '/settings', label: 'System Settings' },
+        ].map(link => (
+          <Link key={link.href} href={link.href} className="rounded-md border bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+            {link.label}
+          </Link>
+        ))}
+      </div>
+
       {error ? <Card className="border-red-200 bg-red-50"><CardContent className="py-3 text-sm text-red-700">{error}</CardContent></Card> : null}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
@@ -359,5 +378,9 @@ function ManagementDashboard() {
 }
 
 export default function ManagementPage() {
-  return <ManagementDashboard />;
+  return (
+    <RequireAuth adminOnly>
+      <ManagementDashboard />
+    </RequireAuth>
+  );
 }

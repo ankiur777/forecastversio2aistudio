@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { getSupabase, isDbConfigured } from '@/lib/supabase';
+import { RequireAuth } from '@/components/auth-guard';
 import { DEFAULT_WEIGHTS } from '@/lib/forecasting';
 import {
   CHECKLIST_LOAN_CATEGORIES,
@@ -42,7 +43,7 @@ const WEIGHT_LABELS: Record<keyof typeof DEFAULT_WEIGHTS, string> = {
 
 type StoredWeights = Partial<typeof DEFAULT_WEIGHTS>;
 
-export default function SettingsPage() {
+function SettingsInner() {
   const { toast } = useToast();
   const [weights, setWeights] = useState<typeof DEFAULT_WEIGHTS>(DEFAULT_WEIGHTS);
   const [loading, setLoading] = useState(true);
@@ -517,5 +518,13 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <RequireAuth adminOnly>
+      <SettingsInner />
+    </RequireAuth>
   );
 }
