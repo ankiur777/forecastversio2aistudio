@@ -1,0 +1,8 @@
+{
+  "name": "Vidhata Finance — AI Loan Forecasting",
+  "description": "Loan forecasting, document auto-fill, CRM, and bank data verification engine for Indian banks, NBFCs and housing finance companies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
