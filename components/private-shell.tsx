@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
 import {
   Banknote, BarChart3, Bell, Building2, Calculator, CalendarCheck, CheckSquare, ChevronDown,
-  FileSearch, GitBranch, HelpCircle, KeyRound, Landmark, LayoutDashboard, LogOut, Menu,
+  CreditCard, FileSearch, GitBranch, HelpCircle, KeyRound, Landmark, LayoutDashboard, LogOut, Menu,
   Plus, Search, Settings, Shield, Target, UserCheck, Users, Wallet,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -22,8 +22,8 @@ type NavGroup = { label: string; items: NavLink[] };
 const SIDEBAR_GROUPS: NavGroup[] = [
   { label: 'Workspace', items: [{ href: '/dashboard', label: 'Overview', icon: LayoutDashboard }, { href: '/crm/leads', label: 'Leads & Customers', icon: Users }, { href: '/crm/pipeline', label: 'Loan Applications', icon: GitBranch }, { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck }] },
   { label: 'Lending Tools', items: [{ href: '/forecast', label: 'Eligibility & Matching', icon: FileSearch }, { href: '/calculators', label: 'Calculators', icon: Calculator }, { href: '/lenders', label: 'Banks & NBFCs', icon: Landmark }, { href: '/compare', label: 'Compare Lenders', icon: Building2 }, { href: '/policy-updates', label: 'Policy Updates', icon: CheckSquare }] },
-  { label: 'Team & Finance', items: [{ href: '/reports', label: 'Reports & Analytics', icon: BarChart3 }, { href: '/commissions', label: 'Commissions & Payouts', icon: Wallet }, { href: '/employees', label: 'Employees', icon: UserCheck, adminOnly: true }, { href: '/teams', label: 'Teams', icon: Users, adminOnly: true }, { href: '/attendance', label: 'Attendance', icon: CalendarCheck }, { href: '/targets', label: 'Daily Targets', icon: Target }, { href: '/tasks', label: 'Tasks', icon: CheckSquare }] },
-  { label: 'Administration', items: [{ href: '/management', label: 'Management', icon: LayoutDashboard, adminOnly: true }, { href: '/settings', label: 'Settings', icon: Settings, adminOnly: true }, { href: '/super-admin', label: 'Super Admin', icon: Shield, adminOnly: true }] },
+  { label: 'Team & Finance', items: [{ href: '/reports', label: 'Reports & Analytics', icon: BarChart3 }, { href: '/commissions', label: 'Commissions & Payouts', icon: Wallet }, { href: '/payments', label: 'Payments & Receipts', icon: CreditCard }, { href: '/employees', label: 'Employees', icon: UserCheck, adminOnly: true }, { href: '/teams', label: 'Teams', icon: Users, adminOnly: true }, { href: '/attendance', label: 'Attendance', icon: CalendarCheck }, { href: '/targets', label: 'Daily Targets', icon: Target }, { href: '/tasks', label: 'Tasks', icon: CheckSquare }] },
+  { label: 'Administration', items: [{ href: '/management', label: 'Management', icon: LayoutDashboard, adminOnly: true }, { href: '/admin/payments', label: 'Payment Management', icon: CreditCard, adminOnly: true }, { href: '/settings', label: 'Settings', icon: Settings, adminOnly: true }, { href: '/super-admin', label: 'Super Admin', icon: Shield, adminOnly: true }] },
 ];
 
 function SidebarContent({ onNavigate, isAdmin, pathname }: { onNavigate?: () => void; isAdmin: boolean; pathname: string }) {

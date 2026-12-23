@@ -75,7 +75,11 @@ export default function PricingPage() {
                   <ul className="mt-5 flex-1 space-y-2.5 text-xs text-foreground">{plan.features.map((f) => <li key={f} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F9D91]" /><span>{f}</span></li>)}</ul>
                   <div className="mt-6 space-y-2">
                     <Button asChild className={`w-full ${plan.is_recommended ? 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]' : 'bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-secondary dark:text-foreground dark:hover:bg-accent'}`}><Link href={`/register?plan=${encodeURIComponent(plan.slug)}`}>Start Free Trial <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button>
-                    <Button asChild variant="outline" size="sm" className="w-full text-xs"><Link href="/contact">Contact Sales</Link></Button>
+                    {formatted ? (
+                      <Button asChild variant="outline" size="sm" className="w-full text-xs"><Link href={`/pay?purpose=subscription&plan=${encodeURIComponent(plan.slug)}&billing=${billing}`}>Pay Now</Link></Button>
+                    ) : (
+                      <Button asChild variant="outline" size="sm" className="w-full text-xs"><Link href="/contact">Contact Sales</Link></Button>
+                    )}
                   </div>
                 </div>
               );

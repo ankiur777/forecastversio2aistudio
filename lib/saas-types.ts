@@ -25,7 +25,7 @@ export const DEFAULT_PLAN_DEFINITIONS: SubscriptionPlan[] = [
   { id: 'enterprise', slug: 'enterprise', name: 'Enterprise', target_audience: 'For large DSA networks & master DSAs', description: 'Custom capacity, multi-tenant partner networks, API access, and dedicated onboarding.', monthly_price: null, annual_price: null, currency: 'INR', gst_pct: 18, trial_days: 14, max_users: null, max_branches: null, max_leads_monthly: null, is_recommended: false, is_active: true, sort_order: 40, features: ['Everything in Business', 'Custom user limits', 'Multi-tenant partner networks', 'Advanced API access', 'Custom integrations', 'Dedicated onboarding', 'White-label options where supported', 'Custom pricing'] },
 ];
 
-export const PUBLIC_ROUTES = new Set(['/', '/features', '/solutions', '/pricing', '/about', '/contact', '/book-demo', '/help', '/blog', '/privacy', '/terms', '/refund-policy', '/security', '/login', '/admin-login', '/register', '/accept-invite']);
+export const PUBLIC_ROUTES = new Set(['/', '/features', '/solutions', '/pricing', '/about', '/contact', '/book-demo', '/help', '/blog', '/privacy', '/terms', '/refund-policy', '/security', '/login', '/admin-login', '/register', '/accept-invite', '/pay', '/payments/status', '/payments/success', '/payments/failure', '/payments/pending']);
 
 export function isPublicRoute(pathname: string): boolean {
   if (PUBLIC_ROUTES.has(pathname)) return true;
