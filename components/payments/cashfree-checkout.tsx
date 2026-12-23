@@ -112,7 +112,7 @@ export function CashfreeCheckout({
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/payments/config', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+      fetch(`/api/payments/config?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
       fetch('/api/public/plans', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
     ])
       .then(([cfg, plansData]) => {
