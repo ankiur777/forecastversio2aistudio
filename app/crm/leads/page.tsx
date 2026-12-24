@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowUpDown, Download, Loader2, Plus, Search, Sparkles, Upload, UserPlus, Users,
+  ArrowUpDown, Download, Loader2, PhoneCall, Plus, Search, Sparkles, Upload, UserPlus, Users,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,8 @@ import { getSupabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth-context';
 import { PRODUCT_OPTIONS } from '@/lib/products';
 import { AiSearchBar } from '@/components/ai/ai-search-bar';
+import { LogCallDialog } from '@/components/calls/log-call-dialog';
+import { LeadCaptureOverview } from '@/components/lead-capture/lead-capture-overview';
 
 const LEAD_STATUSES = [
   'New Lead', 'Contact Pending', 'Contacted', 'Interested', 'Documents Pending',
@@ -95,6 +97,7 @@ export default function LeadsPage() {
   const [importOpen, setImportOpen] = useState(false);
   const [importing, setImporting] = useState(false);
   const [showAiSearch, setShowAiSearch] = useState(false);
+  const [callLead, setCallLead] = useState<Lead | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -426,6 +429,8 @@ export default function LeadsPage() {
         </div>
       </div>
 
+      <LeadCaptureOverview />
+
       {showAiSearch ? <AiSearchBar compact /> : null}
 
       {error ? <Card className="border-red-200 bg-red-50"><CardContent className="py-3 text-sm text-red-700">{error}</CardContent></Card> : null}
@@ -542,6 +547,9 @@ export default function LeadsPage() {
                     <div className="flex gap-1.5">
                       <Button asChild size="sm" variant="outline" className="h-7 px-2 text-xs">
                         <Link href={`/crm/leads/${l.id}`}>Open</Link>
+                      </Button>
+                      <Button size="sm" variant="outline" className="h-7 px-2 text-xs" onClick={() => setCallLead(l)}>
+                        <PhoneCall className="mr-1 h-3 w-3" /> Call
                       </Button>
                       <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => openEdit(l)}>Edit</Button>
                       <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-red-600" onClick={() => archive(l)}>Archive</Button>
@@ -698,6 +706,15 @@ export default function LeadsPage() {
           {importing ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Importing...</p> : null}
         </DialogContent>
       </Dialog>
+
+      {callLead ? (
+        <LogCallDialog
+          open={Boolean(callLead)}
+          onOpenChange={(v) => { if (!v) setCallLead(null); }}
+          lead={{ id: callLead.id, customer_name: callLead.customer_name, mobile: callLead.mobile, loan_category: callLead.loan_category }}
+          onSaved={load}
+        />
+      ) : null}
     </div>
   );
 }

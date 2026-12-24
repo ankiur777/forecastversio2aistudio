@@ -10,6 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { RequireAuth } from '@/components/auth-guard';
 import { useAuth } from '@/lib/auth-context';
 import { useToast } from '@/hooks/use-toast';
+import { CallAnalyticsCard } from '@/components/calls/log-call-dialog';
 
 type DashboardData = {
   date: string;
@@ -168,6 +169,8 @@ function EmployeeDashboardInner() {
           })}
         </CardContent>
       </Card>
+
+      <CallAnalyticsCard />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>

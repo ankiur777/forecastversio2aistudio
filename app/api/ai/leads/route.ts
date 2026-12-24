@@ -271,7 +271,7 @@ export async function POST(req: Request) {
   }
 
   const [callsRes, meetRes, notesRes, remRes, docsRes, appsRes] = await Promise.all([
-    sb.from('call_logs').select('call_date, outcome, interest_level, summary, next_action').eq('lead_id', leadId).order('call_date', { ascending: false }).limit(8),
+    sb.from('call_logs').select('call_date, outcome, interest_level, call_purpose, follow_up_status, summary, next_action').eq('lead_id', leadId).order('call_date', { ascending: false }).limit(8),
     sb.from('meeting_logs').select('meeting_date, meeting_type, outcome, notes, next_action').eq('lead_id', leadId).order('meeting_date', { ascending: false }).limit(5),
     sb.from('customer_notes').select('title, description, created_at').eq('lead_id', leadId).order('created_at', { ascending: false }).limit(8),
     sb.from('follow_up_reminders').select('due_date, follow_up_type, description, status').eq('lead_id', leadId).eq('status', 'Pending').order('due_date', { ascending: true }).limit(5),
@@ -279,7 +279,16 @@ export async function POST(req: Request) {
     sb.from('loan_applications').select('bank_name, product_name, application_status, applied_amount, approved_amount, disbursement_status, rejection_reason').eq('lead_id', leadId).limit(8),
   ]);
 
-  const calls = callsRes.data || [];
+  let calls = (callsRes.data || []) as Array<Record<string, unknown>>;
+  if (callsRes.error && callsRes.error.code === '42703') {
+    const legacyCalls = await sb
+      .from('call_logs')
+      .select('call_date, outcome, interest_level, summary, next_action')
+      .eq('lead_id', leadId)
+      .order('call_date', { ascending: false })
+      .limit(8);
+    calls = (legacyCalls.data || []) as Array<Record<string, unknown>>;
+  }
   const meetings = meetRes.data || [];
   const notes = notesRes.data || [];
   const reminders = remRes.data || [];
@@ -301,8 +310,10 @@ export async function POST(req: Request) {
       date: c.call_date,
       outcome: c.outcome,
       interest: c.interest_level,
-      summary: sanitizeForAiPrompt(c.summary, 200),
-      next: sanitizeForAiPrompt(c.next_action, 120),
+      purpose: c.call_purpose || null,
+      follow_up_status: c.follow_up_status || null,
+      summary: sanitizeForAiPrompt(String(c.summary || ''), 200),
+      next: sanitizeForAiPrompt(String(c.next_action || ''), 120),
     })),
     meetings: meetings.map((m) => ({
       date: m.meeting_date,

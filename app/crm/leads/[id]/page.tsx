@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import {
-  ArrowLeft, CalendarDays, FileText, FileUp, Loader2, NotebookPen, Phone, Plus, Trash2, Upload, Wallet,
+  ArrowLeft, CalendarDays, FileText, FileUp, Loader2, MessageSquare, NotebookPen, Pencil, Phone, Plus, Trash2, Upload, Wallet,
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,9 +16,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { getSupabase } from '@/lib/supabase';
+import { useAuth } from '@/lib/auth-context';
 import { PRODUCT_OPTIONS } from '@/lib/products';
 import { AiLeadActions } from '@/components/ai/ai-lead-actions';
 import { AiDocumentClassifier } from '@/components/ai/ai-document-classifier';
+import { LogCallDialog, type EditableCallLog } from '@/components/calls/log-call-dialog';
+import { WhatsAppPanel } from '@/components/whatsapp/whatsapp-panel';
 
 type Lead = {
   id: string; customer_name: string; mobile: string; alternate_mobile: string | null;
@@ -26,9 +29,33 @@ type Lead = {
   lead_source: string; loan_category: string; required_loan_amount: number;
   employment_type: string | null; monthly_income: number | null; cibil_score: number | null;
   priority: string; status: string; next_follow_up_date: string | null; created_at: string;
+  capture_channel?: string | null; campaign_name?: string | null; campaign_id?: string | null;
+  ad_set_id?: string | null; ad_id?: string | null; landing_page?: string | null;
+  utm_source?: string | null; utm_medium?: string | null; utm_campaign?: string | null;
+  duplicate_review_required?: boolean; enquiry_count?: number;
 };
 
-type CallLog = { id: string; call_date: string; call_time: string | null; duration_minutes: number | null; call_type: string | null; outcome: string; interest_level: string | null; summary: string | null; next_action: string | null; next_follow_up_date: string | null };
+type CallLog = {
+  id: string;
+  lead_id?: string;
+  call_date: string;
+  call_time: string | null;
+  direction?: string | null;
+  duration_minutes: number | null;
+  call_type: string | null;
+  call_purpose?: string | null;
+  loan_category?: string | null;
+  customer_mobile?: string | null;
+  employee_id?: string | null;
+  employee_name?: string | null;
+  follow_up_status?: string | null;
+  created_by?: string | null;
+  outcome: string;
+  interest_level: string | null;
+  summary: string | null;
+  next_action: string | null;
+  next_follow_up_date: string | null;
+};
 type MeetingLog = { id: string; meeting_date: string; meeting_time: string | null; location: string | null; meeting_type: string; notes: string | null; outcome: string | null; next_action: string | null };
 type Note = { id: string; title: string; description: string; created_by: string | null; created_at: string };
 type Reminder = { id: string; due_date: string; due_time: string | null; follow_up_type: string; description: string | null; status: string };
@@ -58,6 +85,9 @@ export default function CustomerProfilePage() {
   const [activity, setActivity] = useState<Activity[]>([]);
 
   const [busy, setBusy] = useState(false);
+  const [logCallOpen, setLogCallOpen] = useState(false);
+  const [editingCall, setEditingCall] = useState<EditableCallLog | null>(null);
+  const { user } = useAuth();
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -165,6 +195,9 @@ export default function CustomerProfilePage() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" onClick={() => { setEditingCall(null); setLogCallOpen(true); }}>
+            <Phone className="mr-2 h-4 w-4" /> Log Call
+          </Button>
           <Button asChild size="sm" variant="outline" className="border-emerald-300 text-emerald-800 hover:bg-emerald-50">
             <a href={`/forecast?lead=${lead.id}&mode=upload`}>
               <FileUp className="mr-2 h-4 w-4" /> Upload &amp; Forecast
@@ -184,6 +217,7 @@ export default function CustomerProfilePage() {
           <TabsTrigger value="requirements">Loan Requirements</TabsTrigger>
           <TabsTrigger value="applications">Applications ({applications.length})</TabsTrigger>
           <TabsTrigger value="calls">Calls ({calls.length})</TabsTrigger>
+          <TabsTrigger value="whatsapp"><MessageSquare className="mr-1 h-3.5 w-3.5" /> WhatsApp</TabsTrigger>
           <TabsTrigger value="meetings">Meetings ({meetings.length})</TabsTrigger>
           <TabsTrigger value="notes">Notes ({notes.length})</TabsTrigger>
           <TabsTrigger value="followups">Follow-ups ({reminders.filter(r => r.status === 'Pending').length})</TabsTrigger>
@@ -218,7 +252,7 @@ export default function CustomerProfilePage() {
           </div>
         </TabsContent>
 
-        <TabsContent value="requirements" className="mt-4">
+        <TabsContent value="requirements" className="mt-4 space-y-4">
           <Card>
             <CardHeader><CardTitle className="text-base">Loan Requirements</CardTitle></CardHeader>
             <CardContent className="grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
@@ -228,6 +262,24 @@ export default function CustomerProfilePage() {
               <div><span className="text-muted-foreground">Lead Created</span><div className="font-medium">{new Date(lead.created_at).toLocaleDateString('en-IN')}</div></div>
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                Source &amp; Campaign Attribution
+                {lead.duplicate_review_required ? <Badge variant="destructive" className="text-[10px]">Duplicate Review</Badge> : null}
+                {(lead.enquiry_count || 1) > 1 ? <Badge variant="outline" className="text-[10px]">{lead.enquiry_count} enquiries</Badge> : null}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-2 gap-3 text-xs lg:grid-cols-4">
+              <div><span className="text-muted-foreground">Lead Source</span><div className="font-medium">{lead.lead_source}</div></div>
+              <div><span className="text-muted-foreground">Capture Channel</span><div className="font-medium capitalize">{lead.capture_channel || 'Manual'}</div></div>
+              <div><span className="text-muted-foreground">Campaign</span><div className="font-medium">{lead.campaign_name || lead.utm_campaign || '—'}</div></div>
+              <div><span className="text-muted-foreground">UTM Source / Medium</span><div className="font-medium">{[lead.utm_source, lead.utm_medium].filter(Boolean).join(' / ') || '—'}</div></div>
+              <div><span className="text-muted-foreground">Campaign ID</span><div className="font-mono">{lead.campaign_id || '—'}</div></div>
+              <div><span className="text-muted-foreground">Ad Set / Ad ID</span><div className="font-mono">{[lead.ad_set_id, lead.ad_id].filter(Boolean).join(' / ') || '—'}</div></div>
+              <div className="col-span-2"><span className="text-muted-foreground">Landing Page</span><div className="truncate font-mono">{lead.landing_page || '—'}</div></div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="applications" className="mt-4">
@@ -235,7 +287,44 @@ export default function CustomerProfilePage() {
         </TabsContent>
 
         <TabsContent value="calls" className="mt-4">
-          <CallsTab calls={calls} busy={busy} onAdd={payload => addRecord('call_logs', payload, 'Call logged')} />
+          <CallsTab
+            calls={calls}
+            currentUserId={user?.uid || null}
+            currentTeamMemberId={user?.team_member_id || null}
+            isAdmin={user?.role === 'Super Admin'}
+            onNewCall={() => { setEditingCall(null); setLogCallOpen(true); }}
+            onEditCall={(c) => {
+              setEditingCall({
+                id: c.id,
+                lead_id: lead.id,
+                customer_mobile: c.customer_mobile || lead.mobile,
+                loan_category: c.loan_category || lead.loan_category,
+                call_date: c.call_date,
+                direction: c.direction || c.call_type || 'Outgoing',
+                outcome: c.outcome,
+                call_purpose: c.call_purpose || 'Follow-up',
+                interest_level: c.interest_level || 'Warm',
+                summary: c.summary || '',
+                next_action: c.next_action,
+                next_follow_up_date: c.next_follow_up_date,
+                follow_up_status: c.follow_up_status || 'Pending',
+              });
+              setLogCallOpen(true);
+            }}
+          />
+        </TabsContent>
+
+        <TabsContent value="whatsapp" className="mt-4">
+          <WhatsAppPanel
+            lead={{
+              id: lead.id,
+              customer_name: lead.customer_name,
+              mobile: lead.mobile,
+              loan_category: lead.loan_category,
+              required_loan_amount: lead.required_loan_amount,
+              status: lead.status,
+            }}
+          />
         </TabsContent>
 
         <TabsContent value="meetings" className="mt-4">
@@ -314,54 +403,94 @@ export default function CustomerProfilePage() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      <LogCallDialog
+        open={logCallOpen}
+        onOpenChange={setLogCallOpen}
+        lead={{ id: lead.id, customer_name: lead.customer_name, mobile: lead.mobile, loan_category: lead.loan_category }}
+        existingCall={editingCall}
+        onSaved={loadAll}
+      />
     </div>
   );
 }
 
-function CallsTab({ calls, busy, onAdd }: { calls: CallLog[]; busy: boolean; onAdd: (p: Record<string, unknown>) => void }) {
-  const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ call_time: '10:00', duration_minutes: '', call_type: 'Outgoing', outcome: 'Connected', interest_level: 'Medium', summary: '', next_action: '', next_follow_up_date: '' });
+function CallsTab({
+  calls,
+  currentUserId,
+  currentTeamMemberId,
+  isAdmin,
+  onNewCall,
+  onEditCall,
+}: {
+  calls: CallLog[];
+  currentUserId: string | null;
+  currentTeamMemberId: string | null;
+  isAdmin: boolean;
+  onNewCall: () => void;
+  onEditCall: (call: CallLog) => void;
+}) {
+  const connected = calls.filter(c => ['Connected', 'Interested', 'Call Back Requested', 'Callback Requested', 'Documents Promised', 'Converted'].includes(c.outcome)).length;
+  const missed = calls.filter(c => ['Not Answered', 'Not Reachable', 'No Answer', 'Busy', 'Switched Off', 'Wrong Number'].includes(c.outcome)).length;
+  const latest = calls[0] || null;
+  const nextFollowup = calls.filter(c => c.next_follow_up_date && c.follow_up_status !== 'Completed').sort((a, b) => (a.next_follow_up_date || '').localeCompare(b.next_follow_up_date || ''))[0];
 
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
-        <CardTitle className="text-base flex items-center gap-2"><Phone className="h-4 w-4" /> Call History</CardTitle>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild><Button size="sm"><Plus className="mr-2 h-4 w-4" /> Log Call</Button></DialogTrigger>
-          <DialogContent>
-            <DialogHeader><DialogTitle>Log a Call</DialogTitle><DialogDescription>Manual call logging.</DialogDescription></DialogHeader>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div><Label>Call Type</Label><Select value={form.call_type} onValueChange={v => setForm(f => ({ ...f, call_type: v }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="Incoming">Incoming</SelectItem><SelectItem value="Outgoing">Outgoing</SelectItem></SelectContent></Select></div>
-              <div><Label>Outcome</Label><Select value={form.outcome} onValueChange={v => setForm(f => ({ ...f, outcome: v }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{CALL_OUTCOMES.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent></Select></div>
-              <div><Label>Time</Label><Input type="time" value={form.call_time} onChange={e => setForm(f => ({ ...f, call_time: e.target.value }))} /></div>
-              <div><Label>Duration (min)</Label><Input type="number" value={form.duration_minutes} onChange={e => setForm(f => ({ ...f, duration_minutes: e.target.value }))} /></div>
-              <div><Label>Interest Level</Label><Select value={form.interest_level} onValueChange={v => setForm(f => ({ ...f, interest_level: v }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{['High', 'Medium', 'Low'].map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select></div>
-              <div><Label>Next Follow-up</Label><Input type="date" value={form.next_follow_up_date} onChange={e => setForm(f => ({ ...f, next_follow_up_date: e.target.value }))} /></div>
-              <div className="sm:col-span-2"><Label>Summary</Label><Textarea rows={3} value={form.summary} onChange={e => setForm(f => ({ ...f, summary: e.target.value }))} /></div>
-              <div className="sm:col-span-2"><Label>Next Action</Label><Input value={form.next_action} onChange={e => setForm(f => ({ ...f, next_action: e.target.value }))} /></div>
-            </div>
-            <Button className="mt-2 w-full bg-primary text-white hover:bg-primary/90" disabled={busy}
-              onClick={() => { onAdd({ ...form, duration_minutes: form.duration_minutes ? Number(form.duration_minutes) : null, call_date: new Date().toISOString().slice(0, 10) }); setOpen(false); }}>
-              Save Call Log
-            </Button>
-          </DialogContent>
-        </Dialog>
+        <div>
+          <CardTitle className="text-base flex items-center gap-2"><Phone className="h-4 w-4" /> Call History</CardTitle>
+          <CardDescription>Chronological manual call logs, outcomes, and follow-up schedule.</CardDescription>
+        </div>
+        <Button size="sm" onClick={onNewCall}><Plus className="mr-2 h-4 w-4" /> Log Call</Button>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Total Calls</div><div className="text-lg font-bold">{calls.length}</div></div>
+          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Connected</div><div className="text-lg font-bold text-emerald-700">{connected}</div></div>
+          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Missed / Unanswered</div><div className="text-lg font-bold text-amber-700">{missed}</div></div>
+          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Last Contact</div><div className="text-xs font-semibold">{latest ? new Date(latest.call_date).toLocaleDateString('en-IN') : '—'}</div></div>
+          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Next Follow-up</div><div className="text-xs font-semibold">{nextFollowup?.next_follow_up_date ? new Date(nextFollowup.next_follow_up_date).toLocaleDateString('en-IN') : '—'}</div></div>
+        </div>
+
+        {latest?.summary ? (
+          <div className="rounded-md bg-muted/40 p-2.5 text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">Last Call Notes:</span> {latest.summary}
+            {latest.employee_name ? <span> · Logged by {latest.employee_name}</span> : null}
+          </div>
+        ) : null}
+
         {calls.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">No calls logged yet.</p>
         ) : (
           <div className="space-y-2">
-            {calls.map(c => (
-              <div key={c.id} className="rounded-lg border p-3 text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium">{c.call_type || 'Call'} · {c.outcome}</span>
-                  <span className="text-xs text-muted-foreground">{c.call_date} {c.call_time || ''} {c.duration_minutes ? `· ${c.duration_minutes} min` : ''}</span>
+            {calls.map(c => {
+              const canEdit = isAdmin || (currentUserId && c.created_by === currentUserId) || (currentTeamMemberId && c.employee_id === currentTeamMemberId);
+              return (
+                <div key={c.id} className="rounded-lg border p-3 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">{c.direction || c.call_type || 'Call'} · {c.outcome}</span>
+                      {c.call_purpose ? <Badge variant="outline" className="text-[10px]">{c.call_purpose}</Badge> : null}
+                      {c.interest_level ? <Badge variant="secondary" className="text-[10px]">{c.interest_level}</Badge> : null}
+                      {c.follow_up_status ? <Badge variant="outline" className="text-[10px]">FU: {c.follow_up_status}</Badge> : null}
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <span>{new Date(c.call_date).toLocaleString('en-IN')}{c.employee_name ? ` · ${c.employee_name}` : ''}</span>
+                      {canEdit ? (
+                        <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => onEditCall(c)} aria-label="Edit call log">
+                          <Pencil className="h-3 w-3" />
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+                  {c.summary ? <div className="mt-1 text-muted-foreground">{c.summary}</div> : null}
+                  {c.next_follow_up_date ? (
+                    <div className="mt-1 text-xs text-primary">Next Follow-up: {new Date(c.next_follow_up_date).toLocaleString('en-IN')}</div>
+                  ) : null}
                 </div>
-                {c.summary ? <div className="mt-1 text-muted-foreground">{c.summary}</div> : null}
-                {c.next_action ? <div className="mt-1 text-xs text-primary">Next: {c.next_action}</div> : null}
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </CardContent>

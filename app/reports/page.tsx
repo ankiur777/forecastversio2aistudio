@@ -352,7 +352,29 @@ function ReportsDashboard() {
           <TabsContent value="monthly"><MonthlyTab data={data} onDrilldown={setDrilldown} /></TabsContent>
           <TabsContent value="pending"><PendingTab data={data} onRefresh={load} onDrilldown={setDrilldown} /></TabsContent>
           <TabsContent value="rejections"><RejectionsTab data={data} onRefresh={load} onDrilldown={setDrilldown} /></TabsContent>
-          <TabsContent value="commissions"><CommissionsTab data={data} onRefresh={load} onDrilldown={setDrilldown} /></TabsContent>
+          <TabsContent value="commissions" className="space-y-4">
+            <Card>
+              <CardContent className="flex flex-wrap items-center justify-between gap-2 py-3">
+                <div className="text-xs font-medium text-muted-foreground">Commission &amp; Partner Exports:</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    ['bank', 'Bank-wise'],
+                    ['urban_money', 'Urban Money'],
+                    ['employee', 'Employee'],
+                    ['sub_dsa', 'Sub-DSA'],
+                    ['monthly', 'Monthly'],
+                    ['outstanding', 'Outstanding'],
+                    ['reconciliation', 'Reconciliation'],
+                  ].map(([k, label]) => (
+                    <Button key={k} asChild size="sm" variant="outline" className="h-7 text-xs">
+                      <a href={`/api/commissions/export?report=${k}&format=csv`}><Download className="mr-1 h-3 w-3" /> {label}</a>
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+            <CommissionsTab data={data} onRefresh={load} onDrilldown={setDrilldown} />
+          </TabsContent>
           <TabsContent value="cac"><CacTab data={data} onRefresh={load} onDrilldown={setDrilldown} /></TabsContent>
           <TabsContent value="funnel"><FunnelTab data={data} onDrilldown={setDrilldown} /></TabsContent>
           <TabsContent value="branches"><BranchesTab data={data} onRefresh={load} onDrilldown={setDrilldown} /></TabsContent>

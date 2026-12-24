@@ -35,5 +35,24 @@ export async function POST(req: Request) {
     }
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
+  // Mirror contact/demo enquiries into CRM leads automatically (non-blocking)
+  if (enquiryType === 'contact' || enquiryType === 'demo') {
+    const { ingestCapturedLead } = await import('@/lib/lead-capture-server');
+    await ingestCapturedLead({
+      provider: 'website',
+      idempotencyKey: data?.id ? `public_enq:${String(data.id)}` : null,
+      customerName: fullName,
+      mobile: body.phone ? String(body.phone).trim() : null,
+      email,
+      leadSource: enquiryType === 'demo' ? 'Website Demo Form' : 'Website Contact Form',
+      campaignName: body.campaign_name ? String(body.campaign_name) : null,
+      utmSource: body.utm_source ? String(body.utm_source) : null,
+      utmMedium: body.utm_medium ? String(body.utm_medium) : null,
+      utmCampaign: body.utm_campaign ? String(body.utm_campaign) : null,
+      notes: [body.subject, body.message].filter(Boolean).join(' — ').slice(0, 800) || null,
+      consentGiven: true,
+    }).catch(() => {});
+  }
+
   return NextResponse.json({ ok: true, reference_id: data?.id ? String(data.id).slice(0, 8).toUpperCase() : 'RECEIVED' });
 }

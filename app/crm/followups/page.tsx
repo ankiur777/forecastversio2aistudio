@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AlarmClock, CalendarClock, CheckCircle2, ListTodo, Loader2 } from 'lucide-react';
+import { AlarmClock, CalendarClock, CheckCircle2, ListTodo, Loader2, PhoneCall } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { getSupabase } from '@/lib/supabase';
+import { LogCallDialog } from '@/components/calls/log-call-dialog';
 
 type Reminder = {
   id: string; lead_id: string; due_date: string; due_time: string | null;
@@ -22,6 +23,7 @@ export default function FollowupsPage() {
   const [leadNames, setLeadNames] = useState<Map<string, LeadName>>(new Map());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [callLead, setCallLead] = useState<LeadName | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -92,11 +94,18 @@ export default function FollowupsPage() {
                     {r.description ? <div className="text-muted-foreground">{r.description}</div> : null}
                     <div className="text-xs text-muted-foreground">Due {r.due_date} {r.due_time || ''}</div>
                   </div>
-                  {r.status === 'Pending' ? (
-                    <Button size="sm" variant="outline" onClick={() => complete(r.id)}>Mark Done</Button>
-                  ) : (
-                    <Badge variant="secondary">{r.status}</Badge>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {lead ? (
+                      <Button size="sm" variant="outline" onClick={() => setCallLead(lead)}>
+                        <PhoneCall className="mr-1.5 h-3.5 w-3.5" /> Log Call
+                      </Button>
+                    ) : null}
+                    {r.status === 'Pending' ? (
+                      <Button size="sm" variant="outline" onClick={() => complete(r.id)}>Mark Done</Button>
+                    ) : (
+                      <Badge variant="secondary">{r.status}</Badge>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -119,6 +128,14 @@ export default function FollowupsPage() {
       {section('Today', <CalendarClock className="h-4 w-4" />, todays)}
       {section('Upcoming', <ListTodo className="h-4 w-4" />, upcoming)}
       {section('Completed / Cancelled', <CheckCircle2 className="h-4 w-4" />, completed)}
+      {callLead ? (
+        <LogCallDialog
+          open={Boolean(callLead)}
+          onOpenChange={(v) => { if (!v) setCallLead(null); }}
+          lead={{ id: callLead.id, customer_name: callLead.customer_name, mobile: callLead.mobile }}
+          onSaved={load}
+        />
+      ) : null}
     </div>
   );
 }
