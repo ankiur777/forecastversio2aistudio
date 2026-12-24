@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error:
-          'Cashfree Payment Gateway is not configured on the server yet. Add CASHFREE_APP_ID, CASHFREE_SECRET_KEY, and CASHFREE_ENVIRONMENT in Settings > Secrets and restart.',
+          'Cashfree Payment Gateway credentials are not available on this server. Set CASHFREE_APP_ID, CASHFREE_SECRET_KEY, and CASHFREE_ENVIRONMENT in your production host environment variables (or AI Studio Settings > Secrets and re-publish), then redeploy/restart.',
         setup_required: true,
       },
       { status: 503 }

@@ -168,8 +168,8 @@ export function CashfreeCheckout({
     e.preventDefault();
     setError(null);
 
-    if (!gateway?.configured) {
-      setError('Cashfree Payment Gateway is not configured on the server yet. Please configure environment variables and restart.');
+    if (gateway !== null && !gateway.configured) {
+      setError('Online payments are currently unavailable because the payment gateway is not configured on the production server.');
       return;
     }
 
@@ -266,11 +266,15 @@ export function CashfreeCheckout({
               <div className="flex items-start gap-2">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <div>
-                  <p className="font-semibold">Cashfree server configuration pending</p>
+                  <p className="font-semibold">Online payments are temporarily unavailable</p>
                   <p className="mt-1 text-[11px] leading-relaxed">
-                    {!gateway.cashfree_configured ? 'Add CASHFREE_APP_ID, CASHFREE_SECRET_KEY, and CASHFREE_ENVIRONMENT. ' : ''}
-                    {!gateway.database_write_configured ? 'Add SUPABASE_SERVICE_ROLE_KEY for secure webhook & payment order persistence. ' : ''}
-                    Restart the server once configured in Settings &gt; Secrets.
+                    {!gateway.cashfree_configured
+                      ? 'The production server cannot access CASHFREE_APP_ID and CASHFREE_SECRET_KEY yet. '
+                      : ''}
+                    {!gateway.database_write_configured
+                      ? 'The production server is missing a valid SUPABASE_SERVICE_ROLE_KEY for order recording. '
+                      : ''}
+                    Set these in your production host environment variables (or re-publish after updating Secrets), then redeploy/restart the server.
                   </p>
                 </div>
               </div>
@@ -409,7 +413,7 @@ export function CashfreeCheckout({
 
             <Button
               type="submit"
-              disabled={submitting || loadingConfig || !gateway?.configured}
+              disabled={submitting || loadingConfig || (gateway !== null && !gateway.configured)}
               className="h-11 w-full bg-[#10233F] text-sm font-semibold text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
             >
               {submitting ? (

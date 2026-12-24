@@ -17,6 +17,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { useToast } from '@/hooks/use-toast';
 import { getSupabase } from '@/lib/supabase';
 import { PRODUCT_OPTIONS } from '@/lib/products';
+import { AiLeadActions } from '@/components/ai/ai-lead-actions';
+import { AiDocumentClassifier } from '@/components/ai/ai-document-classifier';
 
 type Lead = {
   id: string; customer_name: string; mobile: string; alternate_mobile: string | null;
@@ -187,6 +189,7 @@ export default function CustomerProfilePage() {
           <TabsTrigger value="followups">Follow-ups ({reminders.filter(r => r.status === 'Pending').length})</TabsTrigger>
           <TabsTrigger value="documents">Documents ({docs.length})</TabsTrigger>
           <TabsTrigger value="calculators">Calculations ({calcs.length})</TabsTrigger>
+          <TabsTrigger value="ai">AI Copilot</TabsTrigger>
           <TabsTrigger value="timeline">Timeline</TabsTrigger>
         </TabsList>
 
@@ -247,8 +250,13 @@ export default function CustomerProfilePage() {
           <FollowupsTab reminders={reminders} busy={busy} onAdd={payload => addRecord('follow_up_reminders', payload, 'Follow-up scheduled')} onReload={loadAll} />
         </TabsContent>
 
-        <TabsContent value="documents" className="mt-4">
+        <TabsContent value="documents" className="mt-4 space-y-4">
           <DocumentsTab docs={docs} busy={busy} onUpload={uploadDoc} onReload={loadAll} />
+          <AiDocumentClassifier defaultLoanCategory={lead.loan_category} />
+        </TabsContent>
+
+        <TabsContent value="ai" className="mt-4">
+          <AiLeadActions leadId={lead.id} customerName={lead.customer_name} />
         </TabsContent>
 
         <TabsContent value="calculators" className="mt-4">

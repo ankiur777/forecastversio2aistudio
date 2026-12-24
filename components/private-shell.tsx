@@ -6,7 +6,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import {
   Banknote, BarChart3, Bell, Building2, Calculator, CalendarCheck, CheckSquare, ChevronDown,
   CreditCard, FileSearch, GitBranch, HelpCircle, KeyRound, Landmark, LayoutDashboard, LogOut, Menu,
-  Plus, Search, Settings, Shield, Target, UserCheck, Users, Wallet,
+  Plus, Search, Settings, Shield, Sparkles, Target, UserCheck, Users, Wallet,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -20,7 +20,7 @@ type NavLink = { href: string; label: string; icon: typeof LayoutDashboard; admi
 type NavGroup = { label: string; items: NavLink[] };
 
 const SIDEBAR_GROUPS: NavGroup[] = [
-  { label: 'Workspace', items: [{ href: '/dashboard', label: 'Overview', icon: LayoutDashboard }, { href: '/crm/leads', label: 'Leads & Customers', icon: Users }, { href: '/crm/pipeline', label: 'Loan Applications', icon: GitBranch }, { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck }] },
+  { label: 'Workspace', items: [{ href: '/dashboard', label: 'Overview', icon: LayoutDashboard }, { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles }, { href: '/crm/leads', label: 'Leads & Customers', icon: Users }, { href: '/crm/pipeline', label: 'Loan Applications', icon: GitBranch }, { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck }] },
   { label: 'Lending Tools', items: [{ href: '/forecast', label: 'Eligibility & Matching', icon: FileSearch }, { href: '/calculators', label: 'Calculators', icon: Calculator }, { href: '/lenders', label: 'Banks & NBFCs', icon: Landmark }, { href: '/compare', label: 'Compare Lenders', icon: Building2 }, { href: '/policy-updates', label: 'Policy Updates', icon: CheckSquare }] },
   { label: 'Team & Finance', items: [{ href: '/reports', label: 'Reports & Analytics', icon: BarChart3 }, { href: '/commissions', label: 'Commissions & Payouts', icon: Wallet }, { href: '/payments', label: 'Payments & Receipts', icon: CreditCard }, { href: '/employees', label: 'Employees', icon: UserCheck, adminOnly: true }, { href: '/teams', label: 'Teams', icon: Users, adminOnly: true }, { href: '/attendance', label: 'Attendance', icon: CalendarCheck }, { href: '/targets', label: 'Daily Targets', icon: Target }, { href: '/tasks', label: 'Tasks', icon: CheckSquare }] },
   { label: 'Administration', items: [{ href: '/management', label: 'Management', icon: LayoutDashboard, adminOnly: true }, { href: '/admin/payments', label: 'Payment Management', icon: CreditCard, adminOnly: true }, { href: '/settings', label: 'Settings', icon: Settings, adminOnly: true }, { href: '/super-admin', label: 'Super Admin', icon: Shield, adminOnly: true }] },

@@ -41,6 +41,7 @@ import {
 import { CommissionsTab, PendingTab, RejectionsTab } from '@/components/reports/operations-tabs';
 import { BranchesTab, CacTab, PermissionsTab, SubDsasTab } from '@/components/reports/financial-tabs';
 import { inr, type DrilldownFilter } from '@/components/reports/format';
+import { AiReportsPanel } from '@/components/ai/ai-reports-panel';
 
 const DATE_PRESETS: { value: DatePreset; label: string }[] = [
   { value: 'today', label: 'Today' },
@@ -305,6 +306,17 @@ function ReportsDashboard() {
         <Card className="border-red-200 bg-red-50">
           <CardContent className="py-4 text-sm text-red-700">{error}</CardContent>
         </Card>
+      ) : null}
+
+      {data ? (
+        <AiReportsPanel
+          preset={preset}
+          from={customFrom}
+          to={customTo}
+          bank={bank}
+          employee={employee}
+          category={category}
+        />
       ) : null}
 
       {loading && !data ? (

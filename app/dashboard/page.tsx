@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUp, BarChart3, Calculator, CalendarCheck, Eye, EyeOff, FileSearch, Loader2, RefreshCw, SlidersHorizontal, UserCheck, Users, Wallet } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, BarChart3, Calculator, CalendarCheck, Eye, EyeOff, FileSearch, Loader2, RefreshCw, SlidersHorizontal, Sparkles, UserCheck, Users, Wallet } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -115,7 +115,7 @@ function DashboardContent() {
         return (
           <Card key={id} className="border-border">
             <CardHeader><CardTitle className="text-base">Quick Actions</CardTitle><CardDescription className="text-xs">Jump straight into daily loan advisory workflows.</CardDescription></CardHeader>
-            <CardContent><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[{ href: '/forecast', label: 'New Loan Forecast', icon: FileSearch }, { href: '/crm/leads', label: 'Leads & Customers', icon: Users }, { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck }, { href: '/calculators', label: 'EMI & FOIR Calculators', icon: Calculator }, { href: '/reports', label: 'Reports & Analytics', icon: BarChart3 }, { href: isAdmin ? '/employees' : '/commissions', label: isAdmin ? 'Manage Employees' : 'My Commissions', icon: isAdmin ? UserCheck : Wallet }].map((act) => <Link key={act.href} href={act.href} className="flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-[#2563EB]/40 hover:bg-accent"><act.icon className="h-4 w-4 text-[#2563EB]" /><span>{act.label}</span></Link>)}</div></CardContent>
+            <CardContent><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[{ href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles }, { href: '/forecast', label: 'New Loan Forecast', icon: FileSearch }, { href: '/crm/leads', label: 'Leads & Customers', icon: Users }, { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck }, { href: '/calculators', label: 'EMI & FOIR Calculators', icon: Calculator }, { href: '/reports', label: 'Reports & Analytics', icon: BarChart3 }, { href: isAdmin ? '/employees' : '/commissions', label: isAdmin ? 'Manage Employees' : 'My Commissions', icon: isAdmin ? UserCheck : Wallet }].map((act) => <Link key={act.href} href={act.href} className="flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-[#2563EB]/40 hover:bg-accent"><act.icon className="h-4 w-4 text-[#2563EB]" /><span>{act.label}</span></Link>)}</div></CardContent>
           </Card>
         );
     }
@@ -127,6 +127,7 @@ function DashboardContent() {
         <div><h1 className="text-2xl font-bold tracking-tight text-foreground">Welcome back{user?.name ? `, ${user.name}` : ''}</h1><p className="text-sm text-muted-foreground">Live overview of leads, active loan applications, disbursements, and commissions.</p></div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={preset} onValueChange={(v) => setPreset(v as DatePreset)}><SelectTrigger className="h-9 w-[150px] text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="today">Today</SelectItem><SelectItem value="week">This Week</SelectItem><SelectItem value="month">This Month</SelectItem><SelectItem value="last_month">Last Month</SelectItem><SelectItem value="quarter">This Quarter</SelectItem><SelectItem value="year">This Year</SelectItem><SelectItem value="all">All Time</SelectItem></SelectContent></Select>
+          <Button asChild variant="outline" size="sm" className="h-9 text-xs"><Link href="/ai-assistant"><Sparkles className="mr-1.5 h-3.5 w-3.5 text-[#2563EB]" /> AI Assistant</Link></Button>
           <Button variant="outline" size="sm" className="h-9 text-xs" onClick={() => setCustomizing((c) => !c)}><SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" /> Customize Widgets</Button>
           <Button variant="outline" size="icon" className="h-9 w-9" onClick={fetchDashboard} aria-label="Refresh dashboard"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /></Button>
         </div>

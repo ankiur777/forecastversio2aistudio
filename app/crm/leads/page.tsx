@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowUpDown, Download, Loader2, Plus, Search, Upload, UserPlus, Users,
+  ArrowUpDown, Download, Loader2, Plus, Search, Sparkles, Upload, UserPlus, Users,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getSupabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth-context';
 import { PRODUCT_OPTIONS } from '@/lib/products';
+import { AiSearchBar } from '@/components/ai/ai-search-bar';
 
 const LEAD_STATUSES = [
   'New Lead', 'Contact Pending', 'Contacted', 'Interested', 'Documents Pending',
@@ -93,6 +94,7 @@ export default function LeadsPage() {
   const [bulkAssignTo, setBulkAssignTo] = useState('');
   const [importOpen, setImportOpen] = useState(false);
   const [importing, setImporting] = useState(false);
+  const [showAiSearch, setShowAiSearch] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -414,6 +416,8 @@ export default function LeadsPage() {
           <p className="text-sm text-muted-foreground">{filtered.length} active leads</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" onClick={() => setShowAiSearch(s => !s)}><Sparkles className="mr-2 h-4 w-4 text-[#2563EB]" /> AI Search</Button>
+          <Button asChild size="sm" variant="outline"><Link href="/ai-assistant?tab=leads">AI Prioritize</Link></Button>
           <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}><Upload className="mr-2 h-4 w-4" /> Import CSV</Button>
           <Button size="sm" variant="outline" onClick={exportCsv}><Download className="mr-2 h-4 w-4" /> Export</Button>
           <Button size="sm" className="bg-primary text-white hover:bg-primary/90" onClick={openCreate}>
@@ -421,6 +425,8 @@ export default function LeadsPage() {
           </Button>
         </div>
       </div>
+
+      {showAiSearch ? <AiSearchBar compact /> : null}
 
       {error ? <Card className="border-red-200 bg-red-50"><CardContent className="py-3 text-sm text-red-700">{error}</CardContent></Card> : null}
 

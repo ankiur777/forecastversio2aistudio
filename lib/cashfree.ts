@@ -2,8 +2,11 @@ import crypto from 'crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { canTransitionPaymentStatus, type PaymentRecord, type PaymentStatus } from './payment-types';
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+function getSupabaseServiceEnv(): { url: string; serviceKey: string } {
+  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || '').trim();
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  return { url, serviceKey };
+}
 
 export type CashfreeEnv = 'sandbox' | 'production';
 
@@ -40,22 +43,24 @@ export function getCashfreeConfig(): CashfreeConfig {
 }
 
 export function createServiceSupabase(): SupabaseClient | null {
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return null;
-  return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  const { url, serviceKey } = getSupabaseServiceEnv();
+  if (!url || !serviceKey) return null;
+  return createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   }) as unknown as SupabaseClient;
 }
 
 export function isServiceSupabaseConfigured(): boolean {
-  return Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
+  const { url, serviceKey } = getSupabaseServiceEnv();
+  return Boolean(url && serviceKey);
 }
 
 export function getServiceRoleKeyStatus(): 'service_role' | 'anon_or_publishable' | 'missing' | 'unknown' {
-  const key = SUPABASE_SERVICE_ROLE_KEY.trim();
-  if (!key) return 'missing';
-  if (key.startsWith('sb_secret_')) return 'service_role';
-  if (key.startsWith('sb_publishable_')) return 'anon_or_publishable';
-  const parts = key.split('.');
+  const { serviceKey } = getSupabaseServiceEnv();
+  if (!serviceKey) return 'missing';
+  if (serviceKey.startsWith('sb_secret_')) return 'service_role';
+  if (serviceKey.startsWith('sb_publishable_')) return 'anon_or_publishable';
+  const parts = serviceKey.split('.');
   if (parts.length === 3) {
     try {
       const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { role?: string };

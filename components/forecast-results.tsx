@@ -25,6 +25,7 @@ import { FreshnessBadge } from '@/components/freshness-badge';
 import { formatRateDisplay, safeExternalUrl } from '@/lib/bank-verification';
 import type { CustomerProfile, ForecastResult, LenderRecommendation } from '@/lib/types';
 import { calcEmi } from '@/lib/forecasting';
+import { AiForecastExplain } from '@/components/ai/ai-forecast-explain';
 
 const STATUS_STYLE: Record<LenderRecommendation['eligibility'], string> = {
   'Strong Policy Match': 'bg-emerald-100 text-emerald-800 border-emerald-200',
@@ -195,6 +196,8 @@ export function ForecastResults({
           <p className="text-sm text-sky-900">{result.approval_probability_note}</p>
         </CardContent>
       </Card>
+
+      <AiForecastExplain profile={profile} />
 
       {compareList.length >= 2 ? (
         <Card>
