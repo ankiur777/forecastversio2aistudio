@@ -21,12 +21,12 @@ export function ProductShowcase() {
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = tab.id === activeId;
-          return <button key={tab.id} type="button" onClick={() => setActiveId(tab.id)} className={`flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${active ? 'bg-card text-[#2563EB] shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}><Icon className="h-3.5 w-3.5" /><span>{tab.label}</span></button>;
+          return <button key={tab.id} type="button" onClick={() => setActiveId(tab.id)} className={`flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${active ? 'bg-card text-[#16875D] dark:text-[#2DBF91] shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}><Icon className="h-3.5 w-3.5" /><span>{tab.label}</span></button>;
         })}
       </div>
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-5 lg:items-center">
         <div className="lg:col-span-2">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#0F9D91]">Interactive Preview · Illustrative Structure</p>
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#16875D] dark:text-[#2DBF91]">Interactive Preview · Illustrative Structure</p>
           <h3 className="mt-2 text-xl font-bold text-foreground">{current.title}</h3>
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{current.description}</p>
         </div>

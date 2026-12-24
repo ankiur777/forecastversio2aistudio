@@ -129,7 +129,7 @@ export function EmiCalculator({ prefill }: { prefill?: { amount?: number; rate?:
           <div className="border-b p-3 text-sm font-semibold">Amortization Schedule ({schedule.length} instalments)</div>
           <div className="max-h-96 overflow-auto">
             <Table>
-              <TableHeader className="sticky top-0 bg-slate-50">
+              <TableHeader className="sticky top-0 bg-muted/40">
                 <TableRow>
                   <TableHead>#</TableHead>
                   <TableHead>Opening</TableHead>
@@ -146,7 +146,7 @@ export function EmiCalculator({ prefill }: { prefill?: { amount?: number; rate?:
                     <TableCell>{inr(r.opening)}</TableCell>
                     <TableCell>{inr(r.emi)}</TableCell>
                     <TableCell className="text-amber-700">{inr(r.interest)}</TableCell>
-                    <TableCell className="text-emerald-700">{inr(r.principal)}</TableCell>
+                    <TableCell className="text-[#16875D] dark:text-[#2DBF91]">{inr(r.principal)}</TableCell>
                     <TableCell>{inr(r.closing)}</TableCell>
                   </TableRow>
                 ))}
@@ -218,7 +218,7 @@ export function HomeLoanEligibilityCalculator({ prefill }: { prefill?: { income?
             <ResultTile label="FOIR (with new loan)" value={`${eligibility.foirProposedPct}%`} tone="amber" />
             <ResultTile label="Eligible Tenure" value={formatMonths(months)} />
           </div>
-          <div className="rounded-lg bg-slate-50 p-3">
+          <div className="rounded-lg bg-muted/40 p-3">
             <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Eligibility Remarks</div>
             <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-muted-foreground">
               {remarks.map((r, i) => <li key={i}>{r}</li>)}

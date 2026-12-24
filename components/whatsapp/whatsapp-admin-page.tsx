@@ -183,7 +183,7 @@ export function WhatsAppAdminView() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-            <MessageSquare className="h-6 w-6 text-emerald-600" /> WhatsApp Automation
+            <MessageSquare className="h-6 w-6 text-[#16875D] dark:text-[#2DBF91]" /> WhatsApp Automation
           </h1>
           <p className="text-sm text-muted-foreground">Official WhatsApp Business Platform / Cloud API configuration, templates, and rules.</p>
         </div>
@@ -211,7 +211,7 @@ export function WhatsAppAdminView() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" /> Meta Cloud API Credentials
+                <ShieldCheck className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> Meta Cloud API Credentials
               </CardTitle>
               <CardDescription>
                 Credentials are encrypted at rest on the backend (AES-256-GCM) and never returned to the browser. Source: <strong>{settings?.source || 'none'}</strong>.

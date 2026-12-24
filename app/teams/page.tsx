@@ -116,7 +116,7 @@ function TeamsInner() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Team Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Team Management</h1>
           <p className="text-sm text-muted-foreground">Create loan teams, assign team leaders, and transfer employees between teams.</p>
         </div>
         <Button onClick={() => setCreateOpen(true)} className="bg-primary text-white hover:bg-primary/90">
@@ -141,7 +141,7 @@ function TeamsInner() {
                 <CardHeader>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <CardTitle className="flex items-center gap-2 text-base"><Users className="h-4 w-4 text-emerald-600" /> {team.name}</CardTitle>
+                      <CardTitle className="flex items-center gap-2 text-base"><Users className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> {team.name}</CardTitle>
                       <CardDescription>{team.focus || 'General Loan Advisory'} · Target: ₹{Number(team.monthly_target_amount || 0).toLocaleString('en-IN')}</CardDescription>
                     </div>
                     <Badge variant="secondary">{teamMembers.length} members</Badge>
@@ -164,9 +164,9 @@ function TeamsInner() {
                     {teamMembers.length === 0 ? (
                       <p className="text-xs text-muted-foreground">No employees assigned yet.</p>
                     ) : teamMembers.map(m => (
-                      <div key={m.id} className="flex items-center justify-between rounded-md border bg-slate-50 px-2.5 py-1.5 text-xs">
+                      <div key={m.id} className="flex items-center justify-between rounded-md border bg-muted/40 px-2.5 py-1.5 text-xs">
                         <span>
-                          <span className="font-medium text-slate-900">{m.name}</span>
+                          <span className="font-medium text-foreground">{m.name}</span>
                           <span className="ml-2 font-mono text-primary">{m.login_id || ''}</span>
                         </span>
                         <Button size="sm" variant="ghost" className="h-6 px-2 text-xs text-red-600" onClick={() => removeMember(team.id, m.id)}>

@@ -58,11 +58,11 @@ function RegisterForm() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid items-start gap-10 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Start Free Trial</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#16875D] dark:text-[#2DBF91]">Start Free Trial</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Launch your agency workspace</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Create your Vidhata Finance workspace in under two minutes and configure teams, loan categories, and lenders inside the guided onboarding flow.</p>
-          <ul className="mt-6 space-y-3 text-sm text-foreground">{['14-day configurable trial period', 'Lead CRM & multi-bank loan pipeline', 'AI document extraction & eligibility forecaster', 'Employee Login IDs, targets & attendance', 'Commission reconciliation & 13 live reports'].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F9D91]" /><span>{item}</span></li>)}</ul>
-          <p className="mt-8 text-xs text-muted-foreground">Already have an account? <Link href="/login" className="font-semibold text-[#2563EB] hover:underline">Sign in here</Link></p>
+          <ul className="mt-6 space-y-3 text-sm text-foreground">{['14-day configurable trial period', 'Lead CRM & multi-bank loan pipeline', 'AI document extraction & eligibility forecaster', 'Employee Login IDs, targets & attendance', 'Commission reconciliation & 13 live reports'].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16875D] dark:text-[#2DBF91]" /><span>{item}</span></li>)}</ul>
+          <p className="mt-8 text-xs text-muted-foreground">Already have an account? <Link href="/login" className="font-semibold text-[#16875D] dark:text-[#2DBF91] hover:underline">Sign in here</Link></p>
         </div>
         <Card className="border-border shadow-sm lg:col-span-3">
           <CardHeader><CardTitle className="text-xl">Create Agency Account</CardTitle><CardDescription>All fields marked with * are required to provision your workspace.</CardDescription></CardHeader>
@@ -75,7 +75,7 @@ function RegisterForm() {
               <div className="space-y-1.5"><Label htmlFor="reg-ref">Referral / Coupon Code (optional)</Label><Input id="reg-ref" value={referralCode} onChange={(e) => setReferralCode(e.target.value.toUpperCase())} placeholder="Optional code" /></div>
               <div className="flex items-start gap-2.5 pt-1"><Checkbox id="reg-terms" checked={acceptedTerms} onCheckedChange={(v) => setAcceptedTerms(Boolean(v))} /><Label htmlFor="reg-terms" className="text-xs font-normal leading-relaxed text-muted-foreground">I agree to the <Link href="/terms" className="font-medium text-foreground underline underline-offset-2">Terms of Service</Link> and <Link href="/privacy" className="font-medium text-foreground underline underline-offset-2">Privacy Policy</Link>.</Label></div>
               {error ? <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">{error}</p> : null}
-              <Button type="submit" disabled={submitting} className="w-full bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]">{submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}Create Trial Workspace <ArrowRight className="ml-2 h-4 w-4" /></Button>
+              <Button type="submit" disabled={submitting} className="w-full bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]">{submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}Create Trial Workspace <ArrowRight className="ml-2 h-4 w-4" /></Button>
             </form>
           </CardContent>
         </Card>

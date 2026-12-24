@@ -218,7 +218,7 @@ function SettingsInner() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Settings</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Configure the suitability scoring weights used by the forecasting engine.
         </p>
@@ -237,7 +237,7 @@ function SettingsInner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Scale className="h-5 w-5 text-emerald-600" /> Suitability Score Weights
+            <Scale className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" /> Suitability Score Weights
           </CardTitle>
           <CardDescription>
             Each criterion is scored 0–100 and multiplied by its weight. Weights must total 100%.
@@ -280,7 +280,7 @@ function SettingsInner() {
 
           <div className="flex items-center justify-between rounded-lg border p-3">
             <span className="text-sm font-medium">Total weight</span>
-            <span className={`text-sm font-bold ${Math.abs(total - 1) <= 0.001 ? 'text-emerald-700' : 'text-red-600'}`}>
+            <span className={`text-sm font-bold ${Math.abs(total - 1) <= 0.001 ? 'text-[#16875D] dark:text-[#2DBF91]' : 'text-red-600'}`}>
               {Math.round(total * 100)}%
             </span>
           </div>
@@ -294,7 +294,7 @@ function SettingsInner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileCheck2 className="h-5 w-5 text-emerald-600" /> Document Checklists by Loan Category
+            <FileCheck2 className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" /> Document Checklists by Loan Category
           </CardTitle>
           <CardDescription>
             Configure mandatory and optional documents shown during AI Document Upload &amp; Auto-Fill. These checklists are indicative and should match your lender requirements.
@@ -316,15 +316,15 @@ function SettingsInner() {
                 <TabsContent key={cat} value={cat} className="mt-4 grid gap-4 md:grid-cols-2">
                   <div className="space-y-3 rounded-lg border p-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-slate-900">Mandatory Documents</span>
+                      <span className="text-sm font-semibold text-foreground">Mandatory Documents</span>
                       <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800">
                         {cfg.mandatory.length}
                       </Badge>
                     </div>
                     <div className="space-y-2">
                       {cfg.mandatory.map(doc => (
-                        <div key={doc} className="flex items-center justify-between gap-2 rounded-md border bg-slate-50 px-2.5 py-1.5 text-xs">
-                          <span className="text-slate-800">{doc}</span>
+                        <div key={doc} className="flex items-center justify-between gap-2 rounded-md border bg-muted/40 px-2.5 py-1.5 text-xs">
+                          <span className="text-foreground">{doc}</span>
                           <div className="flex shrink-0 items-center gap-1">
                             <Button
                               type="button"
@@ -365,7 +365,7 @@ function SettingsInner() {
 
                   <div className="space-y-3 rounded-lg border p-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-slate-900">Optional Documents</span>
+                      <span className="text-sm font-semibold text-foreground">Optional Documents</span>
                       <Badge variant="secondary">{cfg.optional.length}</Badge>
                     </div>
                     <div className="space-y-2">
@@ -377,7 +377,7 @@ function SettingsInner() {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-6 px-1.5 text-[10px] text-emerald-700"
+                              className="h-6 px-1.5 text-[10px] text-[#16875D] dark:text-[#2DBF91]"
                               onClick={() => moveChecklistItem('optional', doc)}
                             >
                               Make Mandatory
@@ -415,7 +415,7 @@ function SettingsInner() {
           </Tabs>
 
           {checklistNotice ? (
-            <p className={`text-xs font-medium ${checklistNotice.tone === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}>
+            <p className={`text-xs font-medium ${checklistNotice.tone === 'ok' ? 'text-[#16875D] dark:text-[#2DBF91]' : 'text-red-600'}`}>
               {checklistNotice.text}
             </p>
           ) : null}
@@ -447,7 +447,7 @@ function SettingsInner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-emerald-600" /> Document Retention &amp; Privacy Notice
+            <Clock className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" /> Document Retention &amp; Privacy Notice
           </CardTitle>
           <CardDescription>
             Displayed alongside the customer consent checkbox before document upload and extraction.
@@ -483,7 +483,7 @@ function SettingsInner() {
           </div>
 
           {retentionNotice ? (
-            <p className={`text-xs font-medium ${retentionNotice.tone === 'ok' ? 'text-emerald-700' : 'text-red-600'}`}>
+            <p className={`text-xs font-medium ${retentionNotice.tone === 'ok' ? 'text-[#16875D] dark:text-[#2DBF91]' : 'text-red-600'}`}>
               {retentionNotice.text}
             </p>
           ) : null}
@@ -497,7 +497,7 @@ function SettingsInner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Database className="h-5 w-5 text-emerald-600" /> Data & Compliance Notes
+            <Database className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" /> Data & Compliance Notes
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm text-muted-foreground">

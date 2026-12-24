@@ -368,10 +368,10 @@ export function CommissionsHub() {
       ) : null}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Expected Commission</div><div className="text-xl font-bold">{inr(summary.total_expected)}</div></CardContent></Card>
-        <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Received Commission</div><div className="text-xl font-bold text-emerald-700">{inr(summary.total_received)}</div></CardContent></Card>
-        <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Pending / Outstanding</div><div className="text-xl font-bold text-amber-700">{inr(summary.total_pending)}</div></CardContent></Card>
-        <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">TDS Deducted · Employee Payable</div><div className="text-sm font-bold">{inr(summary.total_tds)} <span className="text-muted-foreground">/</span> {inr(summary.total_employee_payable)}</div></CardContent></Card>
+        <Card><CardContent className="px-4 py-4"><div className="text-xs font-medium text-muted-foreground">Expected Commission</div><div className="mt-1 font-mono text-xl font-semibold tabular-nums text-foreground">{inr(summary.total_expected)}</div></CardContent></Card>
+        <Card className="border-[#2DBF91]/35 bg-[#E5F7F0]/40 dark:border-[#2DBF91]/25 dark:bg-[#2DBF91]/10"><CardContent className="px-4 py-4"><div className="text-xs font-medium text-muted-foreground">Received Commission</div><div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91]">{inr(summary.total_received)}</div></CardContent></Card>
+        <Card><CardContent className="px-4 py-4"><div className="text-xs font-medium text-muted-foreground">Pending / Outstanding</div><div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#D99A32]">{inr(summary.total_pending)}</div></CardContent></Card>
+        <Card><CardContent className="px-4 py-4"><div className="text-xs font-medium text-muted-foreground">TDS Deducted · Employee Payable</div><div className="mt-1.5 font-mono text-sm font-semibold tabular-nums text-foreground">{inr(summary.total_tds)} <span className="text-muted-foreground">/</span> {inr(summary.total_employee_payable)}</div></CardContent></Card>
       </div>
 
       <Tabs defaultValue="pipeline" className="space-y-4">
@@ -388,7 +388,7 @@ export function CommissionsHub() {
           <Card>
             <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-3">
               <div>
-                <CardTitle className="flex items-center gap-2 text-base"><IndianRupee className="h-4 w-4 text-emerald-600" /> Application-wise Commission Tracker</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-base"><IndianRupee className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> Application-wise Commission Tracker</CardTitle>
                 <CardDescription>Only actually Disbursed loan applications appear here. Sanctioned-only cases are excluded.</CardDescription>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -491,13 +491,13 @@ export function CommissionsHub() {
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={monthlyTrend}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="month" fontSize={11} />
-                    <YAxis fontSize={11} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
+                    <XAxis dataKey="month" fontSize={11} stroke="#718078" />
+                    <YAxis fontSize={11} stroke="#718078" />
                     <Tooltip formatter={(val: number) => inr(val)} />
                     <Legend />
-                    <Bar dataKey="expected" name="Expected" fill="#10233F" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="received" name="Received" fill="#059669" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="expected" name="Expected" fill="#0B3D2E" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="received" name="Received" fill="#2DBF91" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -516,7 +516,7 @@ export function CommissionsHub() {
                       <TableCell className="font-medium text-xs">{l.lender}</TableCell>
                       <TableCell className="text-xs">{l.cases}</TableCell>
                       <TableCell className="text-xs">{inr(l.expected)}</TableCell>
-                      <TableCell className="text-xs text-emerald-700">{inr(l.received)}</TableCell>
+                      <TableCell className="text-xs text-[#16875D] dark:text-[#2DBF91]">{inr(l.received)}</TableCell>
                       <TableCell className="text-xs text-amber-700">{inr(l.pending)}</TableCell>
                     </TableRow>
                   ))}
@@ -629,7 +629,7 @@ export function CommissionsHub() {
                             <div className="flex gap-1">
                               {r.commission_record_id ? (
                                 <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => reviewReconRow(r.id, 'confirmed', true)}>
-                                  <CheckCircle2 className="mr-1 h-3 w-3 text-emerald-600" /> Confirm &amp; Apply
+                                  <CheckCircle2 className="mr-1 h-3 w-3 text-[#16875D] dark:text-[#2DBF91]" /> Confirm &amp; Apply
                                 </Button>
                               ) : null}
                               <Button size="sm" variant="ghost" className="h-7 text-xs text-destructive" onClick={() => reviewReconRow(r.id, 'disputed', false)}>Dispute</Button>

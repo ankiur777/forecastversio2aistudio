@@ -81,7 +81,7 @@ export default function FollowupsPage() {
             {items.map(r => {
               const lead = leadNames.get(r.lead_id);
               return (
-                <div key={r.id} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm ${r.status === 'Completed' ? 'bg-slate-50' : ''}`}>
+                <div key={r.id} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm ${r.status === 'Completed' ? 'bg-muted/40' : ''}`}>
                   <div>
                     <div>
                       {lead ? (
@@ -120,7 +120,7 @@ export default function FollowupsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Follow-ups</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Follow-ups</h1>
         <p className="text-sm text-muted-foreground">Today&rsquo;s calls, overdue escalations and scheduled reminders across all customers.</p>
       </div>
       {error ? <Card className="border-red-200 bg-red-50"><CardContent className="py-3 text-sm text-red-700">{error}</CardContent></Card> : null}

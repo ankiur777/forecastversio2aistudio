@@ -8,7 +8,7 @@ export default function BookDemoPage() {
     <div className="bg-background">
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Live Product Demo</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#16875D] dark:text-[#2DBF91]">Live Product Demo</p>
           <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">See Vidhata Finance tailored to your agency</h1>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground">Book a focused walkthrough covering the exact loan categories, team structure, and reporting workflows your agency handles every day.</p>
         </div>
@@ -17,7 +17,7 @@ export default function BookDemoPage() {
         <div className="grid gap-10 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <h2 className="text-lg font-semibold text-foreground">What we will cover</h2>
-            <ul className="mt-5 space-y-3">{DEMO_TOPICS.map((topic) => <li key={topic} className="flex items-start gap-2.5 text-sm text-foreground"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F9D91]" /><span>{topic}</span></li>)}</ul>
+            <ul className="mt-5 space-y-3">{DEMO_TOPICS.map((topic) => <li key={topic} className="flex items-start gap-2.5 text-sm text-foreground"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16875D] dark:text-[#2DBF91]" /><span>{topic}</span></li>)}</ul>
             <div className="mt-8 rounded-xl border border-border bg-card p-5 text-xs leading-relaxed text-muted-foreground">Prefer exploring at your own pace? You can also create a trial agency workspace directly from the registration page with zero sales call required.</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8 lg:col-span-3">

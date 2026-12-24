@@ -35,7 +35,7 @@ const STATUS_STYLE: Record<LenderRecommendation['eligibility'], string> = {
 };
 
 function scoreColor(score: number) {
-  if (score >= 75) return 'bg-emerald-600';
+  if (score >= 75) return 'bg-[#16875D]';
   if (score >= 55) return 'bg-amber-500';
   return 'bg-red-500';
 }
@@ -48,7 +48,7 @@ function SummaryItem({ label, value, hint }: { label: string; value: string; hin
   return (
     <div className="rounded-lg border p-3">
       <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="mt-1 text-lg font-bold text-slate-900">{value}</div>
+      <div className="mt-1 text-lg font-bold text-foreground">{value}</div>
       {hint ? <div className="text-[11px] text-muted-foreground">{hint}</div> : null}
     </div>
   );
@@ -63,7 +63,7 @@ function FullAnalysis({ rec }: { rec: LenderRecommendation }) {
           {rec.checks.map(c => (
             <div key={c.criterion} className="flex items-start gap-2 rounded-md border p-2 text-sm">
               {c.status === 'pass' ? (
-                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16875D] dark:text-[#2DBF91]" />
               ) : c.status === 'fail' ? (
                 <Ban className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
               ) : (
@@ -132,7 +132,7 @@ export function ForecastResults({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Forecast Results — {profile.customer_name}
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -153,7 +153,7 @@ export function ForecastResults({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Gauge className="h-5 w-5 text-emerald-600" /> Customer Financial Summary
+            <Gauge className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" /> Customer Financial Summary
           </CardTitle>
           <CardDescription>
             All figures are estimates based on the details entered and the assumptions listed below.
@@ -182,7 +182,7 @@ export function ForecastResults({
               Show calculation assumptions
             </CollapsibleTrigger>
             <CollapsibleContent>
-              <ul className="mt-2 list-disc space-y-1 rounded-lg bg-slate-50 p-4 text-sm text-muted-foreground">
+              <ul className="mt-2 list-disc space-y-1 rounded-lg bg-muted/40 p-4 text-sm text-muted-foreground">
                 {result.assumptions.map((a, i) => <li key={i}>{a}</li>)}
               </ul>
             </CollapsibleContent>
@@ -202,7 +202,7 @@ export function ForecastResults({
       {compareList.length >= 2 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Scale className="h-5 w-5 text-emerald-600" /> Lender Comparison</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Scale className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" /> Lender Comparison</CardTitle>
             <CardDescription>Side-by-side view of your selected lenders</CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto">
@@ -248,7 +248,7 @@ export function ForecastResults({
           <Card>
             <CardContent className="py-10 text-center">
               <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-amber-500" />
-              <p className="font-medium text-slate-900">No eligible lenders found</p>
+              <p className="font-medium text-foreground">No eligible lenders found</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 No active lender currently offers {profile.loan_type} matching this profile. Try a
                 different amount, tenure, or loan category.
@@ -259,7 +259,7 @@ export function ForecastResults({
           <div className="overflow-x-auto rounded-xl border bg-white">
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50">
+                <TableRow className="bg-muted/40">
                   <TableHead>Rank</TableHead>
                   <TableHead>Lender</TableHead>
                   <TableHead>Score</TableHead>
@@ -274,16 +274,16 @@ export function ForecastResults({
               </TableHeader>
               <TableBody>
                 {visible.map((rec, idx) => (
-                  <TableRow key={rec.lender.id + rec.product.id} className="hover:bg-slate-50/60">
+                  <TableRow key={rec.lender.id + rec.product.id} className="hover:bg-accent/50/60">
                     <TableCell className="font-bold text-slate-400">#{idx + 1}</TableCell>
                     <TableCell>
-                      <div className="font-medium text-slate-900">{rec.lender.brand_name || rec.lender.legal_name}</div>
+                      <div className="font-medium text-foreground">{rec.lender.brand_name || rec.lender.legal_name}</div>
                       <div className="text-xs text-muted-foreground">{rec.lender.category}</div>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <span className="w-8 font-semibold">{rec.suitability_score}</span>
-                        <div className="h-1.5 w-14 overflow-hidden rounded-full bg-slate-100">
+                        <div className="h-1.5 w-14 overflow-hidden rounded-full bg-muted">
                           <div className={`h-full rounded-full ${scoreColor(rec.suitability_score)}`} style={{ width: `${rec.suitability_score}%` }} />
                         </div>
                       </div>
@@ -314,7 +314,7 @@ export function ForecastResults({
                         aria-label={`Compare ${rec.lender.brand_name}`}
                         checked={selected.has(rec.lender.id)}
                         onChange={() => toggleCompare(rec.lender.id)}
-                        className="h-4 w-4 rounded border-slate-300"
+                        className="h-4 w-4 rounded border-input"
                       />
                     </TableCell>
                   </TableRow>
@@ -346,7 +346,7 @@ export function ForecastResults({
                     </CardDescription>
                   </div>
                   <div className="text-right">
-                    <div className={`text-2xl font-bold ${rec.suitability_score >= 60 ? 'text-emerald-700' : 'text-amber-600'}`}>
+                    <div className={`text-2xl font-bold ${rec.suitability_score >= 60 ? 'text-[#16875D] dark:text-[#2DBF91]' : 'text-amber-600'}`}>
                       {rec.suitability_score}
                     </div>
                     <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Suitability</div>
@@ -360,13 +360,13 @@ export function ForecastResults({
               </CardHeader>
               <CardContent className="flex flex-1 flex-col gap-3">
                 <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="rounded-md bg-slate-50 p-2">
+                  <div className="rounded-md bg-muted/40 p-2">
                     <span className="block text-xs text-muted-foreground">Amount compatibility</span>
                     {rec.required_amount_fits
                       ? `Required amount fits (max ${inr(rec.max_eligible_amount)})`
                       : 'Required amount outside policy range'}
                   </div>
-                  <div className="rounded-md bg-slate-50 p-2">
+                  <div className="rounded-md bg-muted/40 p-2">
                     <span className="mb-1 block text-xs text-muted-foreground">Policy verified</span>
                     <FreshnessBadge compact lastVerifiedAt={rec.product.last_verified_at} />
                   </div>
@@ -374,7 +374,7 @@ export function ForecastResults({
 
                 {rec.reasons.length > 0 ? (
                   <div>
-                    <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">Reasons for recommendation</h4>
+                    <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-[#16875D] dark:text-[#2DBF91]">Reasons for recommendation</h4>
                     <ul className="list-disc space-y-0.5 pl-4 text-sm text-muted-foreground">
                       {rec.reasons.map((r, i) => <li key={i}>{r}</li>)}
                     </ul>
@@ -436,7 +436,7 @@ export function ForecastResults({
                           Official Website
                         </a>
                       </Button>
-                      <Button asChild size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700">
+                      <Button asChild size="sm" className="bg-[#16875D] text-white hover:bg-[#0B3D2E]">
                         <a
                           href={safeExternalUrl(rec.product.official_application_url)!}
                           target="_blank"
@@ -462,7 +462,7 @@ export function ForecastResults({
         </div>
       ) : null}
 
-      <Card className="border-slate-200 bg-slate-50">
+      <Card className="border-border bg-muted/40">
         <CardContent className="flex items-start gap-3 py-4">
           <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
           <p className="text-xs text-slate-600">

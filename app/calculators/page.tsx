@@ -144,11 +144,11 @@ function CalculatorContent() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900">
-          <Calculator className="h-6 w-6 text-emerald-600" /> Loan Calculators
+        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
+          <Calculator className="h-6 w-6 text-[#16875D] dark:text-[#2DBF91]" /> Loan Calculators
         </h1>
         {prefillLeadName ? (
-          <p className="mt-1 text-sm text-emerald-700">
+          <p className="mt-1 text-sm text-[#16875D] dark:text-[#2DBF91]">
             Prefilled from customer record: <span className="font-semibold">{prefillLeadName}</span>
           </p>
         ) : (
@@ -181,7 +181,7 @@ function CalculatorContent() {
               Working on a customer record. Results can be saved to the profile, and you can check bank
               eligibility next.
             </p>
-            <Button size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={findBanks}>
+            <Button size="sm" className="bg-[#16875D] text-white hover:bg-[#0B3D2E]" onClick={findBanks}>
               Find Suitable Banks
             </Button>
           </CardContent>

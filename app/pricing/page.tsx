@@ -46,12 +46,12 @@ export default function PricingPage() {
     <div className="bg-background">
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 lg:px-8 lg:py-20">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F9D91]">Plans & Pricing</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#16875D] dark:text-[#2DBF91]">Plans & Pricing</p>
           <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight text-foreground sm:text-5xl">Transparent tiers built to grow with your agency</h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">Start with a free trial workspace. Plan pricing, limits, and billing terms are managed directly by the platform administrator inside the Super Admin console.</p>
           <div className="mt-8 inline-flex items-center rounded-lg border border-border bg-background p-1">
-            <button type="button" onClick={() => setBilling('monthly')} className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors ${billing === 'monthly' ? 'bg-[#10233F] text-white dark:bg-[#2563EB]' : 'text-muted-foreground hover:text-foreground'}`}>Monthly Billing</button>
-            <button type="button" onClick={() => setBilling('annual')} className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors ${billing === 'annual' ? 'bg-[#10233F] text-white dark:bg-[#2563EB]' : 'text-muted-foreground hover:text-foreground'}`}>Annual Billing</button>
+            <button type="button" onClick={() => setBilling('monthly')} className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors ${billing === 'monthly' ? 'bg-[#0B3D2E] text-white dark:bg-[#2DBF91] dark:text-[#06241B]' : 'text-muted-foreground hover:text-foreground'}`}>Monthly Billing</button>
+            <button type="button" onClick={() => setBilling('annual')} className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors ${billing === 'annual' ? 'bg-[#0B3D2E] text-white dark:bg-[#2DBF91] dark:text-[#06241B]' : 'text-muted-foreground hover:text-foreground'}`}>Annual Billing</button>
           </div>
           {!loading && !hasAnyConfiguredPrice ? (
             <p className="mx-auto mt-5 max-w-xl rounded-md border border-border bg-background px-4 py-2.5 text-xs text-muted-foreground">
@@ -66,15 +66,15 @@ export default function PricingPage() {
             {plans.map((plan) => {
               const formatted = formatPrice(billing === 'monthly' ? plan.monthly_price : plan.annual_price, plan.currency);
               return (
-                <div key={plan.id} className={`flex flex-col rounded-xl border bg-card p-6 ${plan.is_recommended ? 'border-[#2563EB] shadow-md ring-1 ring-[#2563EB]/20' : 'border-border'}`}>
-                  <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-bold text-foreground">{plan.name}</h2>{plan.is_recommended ? <span className="text-[11px] font-semibold uppercase tracking-wide text-[#2563EB]">Recommended</span> : null}</div>
+                <div key={plan.id} className={`flex flex-col rounded-xl border bg-card p-6 ${plan.is_recommended ? 'border-[#2DBF91] shadow-md ring-1 ring-[#2DBF91]/25' : 'border-border'}`}>
+                  <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-bold text-foreground">{plan.name}</h2>{plan.is_recommended ? <span className="text-[11px] font-semibold uppercase tracking-wide text-[#16875D] dark:text-[#2DBF91]">Recommended</span> : null}</div>
                   <p className="mt-1 text-xs text-muted-foreground">{plan.target_audience}</p>
                   <div className="mt-6 border-b border-border pb-5">
                     {formatted ? (<><div className="flex items-baseline gap-1"><span className="font-mono text-3xl font-bold tabular-nums text-foreground">{formatted}</span><span className="text-xs text-muted-foreground">/{billing === 'monthly' ? 'mo' : 'yr'}</span></div><p className="mt-1 text-[11px] text-muted-foreground">Excl. {plan.gst_pct}% GST · {plan.trial_days}-day trial</p></>) : (<><div className="text-xl font-semibold text-foreground">Contact Sales</div><p className="mt-1 text-[11px] text-muted-foreground">Price configured by Admin · {plan.trial_days}-day trial</p></>)}
                   </div>
-                  <ul className="mt-5 flex-1 space-y-2.5 text-xs text-foreground">{plan.features.map((f) => <li key={f} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F9D91]" /><span>{f}</span></li>)}</ul>
+                  <ul className="mt-5 flex-1 space-y-2.5 text-xs text-foreground">{plan.features.map((f) => <li key={f} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16875D] dark:text-[#2DBF91]" /><span>{f}</span></li>)}</ul>
                   <div className="mt-6 space-y-2">
-                    <Button asChild className={`w-full ${plan.is_recommended ? 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]' : 'bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-secondary dark:text-foreground dark:hover:bg-accent'}`}><Link href={`/register?plan=${encodeURIComponent(plan.slug)}`}>Start Free Trial <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button>
+                    <Button asChild className={`w-full ${plan.is_recommended ? 'bg-[#0B3D2E] text-white hover:bg-[#073629]' : 'bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-secondary dark:text-foreground dark:hover:bg-accent'}`}><Link href={`/register?plan=${encodeURIComponent(plan.slug)}`}>Start Free Trial <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button>
                     {formatted ? (
                       <Button asChild variant="outline" size="sm" className="w-full text-xs"><Link href={`/pay?purpose=subscription&plan=${encodeURIComponent(plan.slug)}&billing=${billing}`}>Pay Now</Link></Button>
                     ) : (
@@ -91,8 +91,8 @@ export default function PricingPage() {
           <div className="border-b border-border px-6 py-4"><h2 className="text-lg font-semibold text-foreground">Plan Feature Comparison</h2></div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-border bg-muted/40 text-xs font-semibold text-muted-foreground"><tr><th className="px-6 py-3.5">Capability</th><th className="px-4 py-3.5 text-center">Starter</th><th className="px-4 py-3.5 text-center text-[#2563EB]">Professional</th><th className="px-4 py-3.5 text-center">Business</th><th className="px-4 py-3.5 text-center">Enterprise</th></tr></thead>
-              <tbody className="divide-y divide-border text-xs">{COMPARISON_ROWS.map((row) => <tr key={row.label} className="hover:bg-muted/20"><td className="px-6 py-3.5 font-medium text-foreground">{row.label}</td>{[row.starter, row.pro, row.business, row.enterprise].map((val, idx) => <td key={idx} className="px-4 py-3.5 text-center">{val === true ? <Check className="mx-auto h-4 w-4 text-[#16A36A]" /> : val === false ? <Minus className="mx-auto h-4 w-4 text-muted-foreground/40" /> : <span className="font-medium text-foreground">{val}</span>}</td>)}</tr>)}</tbody>
+              <thead className="border-b border-border bg-muted/40 text-xs font-semibold text-muted-foreground"><tr><th className="px-6 py-3.5">Capability</th><th className="px-4 py-3.5 text-center">Starter</th><th className="px-4 py-3.5 text-center text-[#16875D] dark:text-[#2DBF91]">Professional</th><th className="px-4 py-3.5 text-center">Business</th><th className="px-4 py-3.5 text-center">Enterprise</th></tr></thead>
+              <tbody className="divide-y divide-border text-xs">{COMPARISON_ROWS.map((row) => <tr key={row.label} className="hover:bg-muted/20"><td className="px-6 py-3.5 font-medium text-foreground">{row.label}</td>{[row.starter, row.pro, row.business, row.enterprise].map((val, idx) => <td key={idx} className="px-4 py-3.5 text-center">{val === true ? <Check className="mx-auto h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> : val === false ? <Minus className="mx-auto h-4 w-4 text-muted-foreground/40" /> : <span className="font-medium text-foreground">{val}</span>}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </div>

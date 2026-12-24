@@ -78,44 +78,218 @@ function DashboardContent() {
       case 'kpis':
         return (
           <div key={id} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[{ label: 'Total Leads', value: ov ? ov.total_leads.toLocaleString('en-IN') : '—', sub: `${ov?.total_qualified_leads ?? 0} qualified` }, { label: 'Active Applications', value: ov ? ov.pending_applications.toLocaleString('en-IN') : '—', sub: `${ov?.total_applications ?? 0} total submitted` }, { label: 'Disbursement Volume', value: ov ? fmtINR(ov.total_disbursement_amount) : '—', sub: `${ov?.total_disbursements ?? 0} disbursed files` }, { label: 'Conversion Rate', value: ov ? `${conversionRate}%` : '—', sub: `Revenue: ${ov ? fmtINR(ov.total_business_revenue) : '—'}` }].map((kpi) => (
-              <Card key={kpi.label} className="border-border"><CardHeader className="pb-2"><CardDescription className="text-xs font-medium">{kpi.label}</CardDescription><CardTitle className="font-mono text-2xl font-bold tabular-nums tracking-tight text-foreground">{kpi.value}</CardTitle></CardHeader><CardContent><p className="text-xs text-muted-foreground">{kpi.sub}</p></CardContent></Card>
+            {[
+              { label: 'Total Leads', value: ov ? ov.total_leads.toLocaleString('en-IN') : '—', sub: `${ov?.total_qualified_leads ?? 0} qualified` },
+              { label: 'Active Applications', value: ov ? ov.pending_applications.toLocaleString('en-IN') : '—', sub: `${ov?.total_applications ?? 0} total submitted` },
+              { label: 'Disbursement Volume', value: ov ? fmtINR(ov.total_disbursement_amount) : '—', sub: `${ov?.total_disbursements ?? 0} disbursed files`, highlight: true },
+              { label: 'Conversion Rate', value: ov ? `${conversionRate}%` : '—', sub: `Revenue: ${ov ? fmtINR(ov.total_business_revenue) : '—'}` },
+            ].map((kpi) => (
+              <Card key={kpi.label} className={kpi.highlight ? 'border-[#2DBF91]/35 bg-[#E5F7F0]/40 dark:border-[#2DBF91]/25 dark:bg-[#2DBF91]/10' : ''}>
+                <CardHeader className="pb-2">
+                  <CardDescription className="text-xs font-medium text-muted-foreground">{kpi.label}</CardDescription>
+                  <CardTitle className={`font-mono text-2xl font-bold tabular-nums tracking-tight ${kpi.highlight ? 'text-[#0B3D2E] dark:text-[#2DBF91]' : 'text-foreground'}`}>{kpi.value}</CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <p className="text-xs text-muted-foreground tabular-nums">{kpi.sub}</p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         );
       case 'commissions':
         return (
-          <Card key={id} className="border-border">
-            <CardHeader className="flex flex-row items-center justify-between gap-2"><div><CardTitle className="text-base">Commission & Revenue Snapshot</CardTitle><CardDescription className="text-xs">Expected vs received lender payouts for the selected period.</CardDescription></div><Button asChild variant="outline" size="sm" className="text-xs"><Link href="/commissions">Manage Payouts <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button></CardHeader>
-            <CardContent><div className="grid gap-4 sm:grid-cols-4">{[{ l: 'Expected', v: comm ? fmtINR(comm.expected_total) : '—', c: 'text-foreground' }, { l: 'Received', v: comm ? fmtINR(comm.received_total) : '—', c: 'text-[#16A36A]' }, { l: 'Pending', v: comm ? fmtINR(comm.pending_total) : '—', c: 'text-[#E9A23B]' }, { l: 'Variance', v: comm ? fmtINR(comm.variance_total) : '—', c: 'text-foreground' }].map((x) => <div key={x.l} className="rounded-lg border border-border bg-background p-4"><div className="text-xs text-muted-foreground">{x.l}</div><div className={`mt-1 font-mono text-lg font-bold tabular-nums ${x.c}`}>{x.v}</div></div>)}</div></CardContent>
+          <Card key={id}>
+            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-4">
+              <div>
+                <CardTitle className="text-base">Commission &amp; Revenue Snapshot</CardTitle>
+                <CardDescription className="text-xs">Expected vs received lender payouts for the selected period.</CardDescription>
+              </div>
+              <Button asChild variant="outline" size="sm" className="text-xs">
+                <Link href="/commissions">Manage Payouts <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { l: 'Expected', v: comm ? fmtINR(comm.expected_total) : '—', c: 'text-foreground' },
+                  { l: 'Received', v: comm ? fmtINR(comm.received_total) : '—', c: 'text-[#16875D] dark:text-[#2DBF91]' },
+                  { l: 'Pending', v: comm ? fmtINR(comm.pending_total) : '—', c: 'text-[#D99A32]' },
+                  { l: 'Variance', v: comm ? fmtINR(comm.variance_total) : '—', c: 'text-foreground' },
+                ].map((x) => (
+                  <div key={x.l} className="rounded-lg border border-border/80 bg-background px-4 py-3.5">
+                    <div className="text-xs text-muted-foreground">{x.l}</div>
+                    <div className={`mt-1 font-mono text-lg font-semibold tabular-nums ${x.c}`}>{x.v}</div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
           </Card>
         );
       case 'pipeline':
         return (
-          <Card key={id} className="border-border">
-            <CardHeader className="flex flex-row items-center justify-between gap-2"><div><CardTitle className="text-base">Active Loan Pipeline</CardTitle><CardDescription className="text-xs">Oldest pending applications requiring follow-up.</CardDescription></div><Button asChild variant="outline" size="sm" className="text-xs"><Link href="/crm/pipeline">Open Pipeline <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button></CardHeader>
-            <CardContent>{!data?.pending || data.pending.length === 0 ? <p className="py-6 text-center text-xs text-muted-foreground">No pending applications in this date range.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="border-b border-border text-muted-foreground"><tr><th className="py-2 pr-3 font-medium">Customer</th><th className="py-2 pr-3 font-medium">Loan Type</th><th className="py-2 pr-3 font-medium">Bank</th><th className="py-2 pr-3 text-right font-medium">Amount</th><th className="py-2 pr-3 font-medium">Status</th><th className="py-2 text-right font-medium">Aging</th></tr></thead><tbody className="divide-y divide-border">{data.pending.slice(0, 6).map((row) => <tr key={row.id}><td className="py-2.5 pr-3 font-medium text-foreground">{row.customer_name}</td><td className="py-2.5 pr-3 text-muted-foreground">{row.loan_category}</td><td className="py-2.5 pr-3 text-muted-foreground">{row.bank_name}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-foreground">{fmtINR(row.application_amount)}</td><td className="py-2.5 pr-3 text-muted-foreground">{row.current_status}</td><td className={`py-2.5 text-right font-mono tabular-nums font-medium ${row.severity === 'critical' ? 'text-[#DC4C4C]' : row.severity === 'warning' ? 'text-[#E9A23B]' : 'text-muted-foreground'}`}>{row.pending_days}d</td></tr>)}</tbody></table></div>}</CardContent>
+          <Card key={id}>
+            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-4">
+              <div>
+                <CardTitle className="text-base">Active Loan Pipeline</CardTitle>
+                <CardDescription className="text-xs">Oldest pending applications requiring follow-up.</CardDescription>
+              </div>
+              <Button asChild variant="outline" size="sm" className="text-xs">
+                <Link href="/crm/pipeline">Open Pipeline <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              {!data?.pending || data.pending.length === 0 ? (
+                <p className="py-8 text-center text-xs text-muted-foreground">No pending applications in this date range.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 text-muted-foreground">
+                      <tr>
+                        <th className="px-3 py-2.5 font-semibold">Customer</th>
+                        <th className="px-3 py-2.5 font-semibold">Loan Type</th>
+                        <th className="px-3 py-2.5 font-semibold">Bank</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Amount</th>
+                        <th className="px-3 py-2.5 font-semibold">Status</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Aging</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/70">
+                      {data.pending.slice(0, 6).map((row) => (
+                        <tr key={row.id} className="transition-colors hover:bg-accent/40">
+                          <td className="px-3 py-2.5 font-medium text-foreground">{row.customer_name}</td>
+                          <td className="px-3 py-2.5 text-muted-foreground">{row.loan_category}</td>
+                          <td className="px-3 py-2.5 text-muted-foreground">{row.bank_name}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-foreground">{fmtINR(row.application_amount)}</td>
+                          <td className="px-3 py-2.5 text-muted-foreground">{row.current_status}</td>
+                          <td className={`px-3 py-2.5 text-right font-mono font-semibold tabular-nums ${row.severity === 'critical' ? 'text-[#D95353]' : row.severity === 'warning' ? 'text-[#D99A32]' : 'text-muted-foreground'}`}>{row.pending_days}d</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </CardContent>
           </Card>
         );
       case 'employees':
         return (
-          <Card key={id} className="border-border">
-            <CardHeader className="flex flex-row items-center justify-between gap-2"><div><CardTitle className="text-base">Employee Performance</CardTitle><CardDescription className="text-xs">Live lead, disbursement, and conversion summary by team member.</CardDescription></div><Button asChild variant="outline" size="sm" className="text-xs"><Link href="/reports">Full Report <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button></CardHeader>
-            <CardContent>{!data?.employees || data.employees.length === 0 ? <p className="py-6 text-center text-xs text-muted-foreground">No employee activity recorded for this period.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="border-b border-border text-muted-foreground"><tr><th className="py-2 pr-3 font-medium">Employee</th><th className="py-2 pr-3 text-right font-medium">Leads</th><th className="py-2 pr-3 text-right font-medium">Disbursed</th><th className="py-2 pr-3 text-right font-medium">Volume</th><th className="py-2 text-right font-medium">Conv.</th></tr></thead><tbody className="divide-y divide-border">{data.employees.slice(0, 6).map((emp) => <tr key={emp.id}><td className="py-2.5 pr-3 font-medium text-foreground">{emp.name}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-muted-foreground">{emp.leads_assigned}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-foreground">{emp.disbursements}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-foreground">{fmtINR(emp.disbursement_amount)}</td><td className="py-2.5 text-right font-mono tabular-nums text-muted-foreground">{emp.conversion_rate}%</td></tr>)}</tbody></table></div>}</CardContent>
+          <Card key={id}>
+            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-4">
+              <div>
+                <CardTitle className="text-base">Employee Performance</CardTitle>
+                <CardDescription className="text-xs">Live lead, disbursement, and conversion summary by team member.</CardDescription>
+              </div>
+              <Button asChild variant="outline" size="sm" className="text-xs">
+                <Link href="/reports">Full Report <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              {!data?.employees || data.employees.length === 0 ? (
+                <p className="py-8 text-center text-xs text-muted-foreground">No employee activity recorded for this period.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 text-muted-foreground">
+                      <tr>
+                        <th className="px-3 py-2.5 font-semibold">Employee</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Leads</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Disbursed</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Volume</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Conv.</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/70">
+                      {data.employees.slice(0, 6).map((emp) => (
+                        <tr key={emp.id} className="transition-colors hover:bg-accent/40">
+                          <td className="px-3 py-2.5 font-medium text-foreground">{emp.name}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-muted-foreground">{emp.leads_assigned}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-foreground">{emp.disbursements}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-foreground">{fmtINR(emp.disbursement_amount)}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-muted-foreground">{emp.conversion_rate}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </CardContent>
           </Card>
         );
       case 'banks':
         return (
-          <Card key={id} className="border-border">
-            <CardHeader className="flex flex-row items-center justify-between gap-2"><div><CardTitle className="text-base">Bank & NBFC Performance</CardTitle><CardDescription className="text-xs">Approval rate and disbursement volume across lenders.</CardDescription></div><Button asChild variant="outline" size="sm" className="text-xs"><Link href="/lenders">Lenders <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link></Button></CardHeader>
-            <CardContent>{!data?.banks || data.banks.length === 0 ? <p className="py-6 text-center text-xs text-muted-foreground">No bank submissions recorded for this period.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="border-b border-border text-muted-foreground"><tr><th className="py-2 pr-3 font-medium">Lender</th><th className="py-2 pr-3 text-right font-medium">Apps</th><th className="py-2 pr-3 text-right font-medium">Sanctions</th><th className="py-2 pr-3 text-right font-medium">Approval</th><th className="py-2 text-right font-medium">Disbursed</th></tr></thead><tbody className="divide-y divide-border">{data.banks.slice(0, 6).map((b) => <tr key={b.bank_name}><td className="py-2.5 pr-3 font-medium text-foreground">{b.bank_name}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-muted-foreground">{b.applications}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-foreground">{b.sanctions}</td><td className="py-2.5 pr-3 text-right font-mono tabular-nums text-[#0F9D91]">{b.approval_rate}%</td><td className="py-2.5 text-right font-mono tabular-nums text-foreground">{fmtINR(b.disbursement_amount)}</td></tr>)}</tbody></table></div>}</CardContent>
+          <Card key={id}>
+            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-4">
+              <div>
+                <CardTitle className="text-base">Bank &amp; NBFC Performance</CardTitle>
+                <CardDescription className="text-xs">Approval rate and disbursement volume across lenders.</CardDescription>
+              </div>
+              <Button asChild variant="outline" size="sm" className="text-xs">
+                <Link href="/lenders">Lenders <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              {!data?.banks || data.banks.length === 0 ? (
+                <p className="py-8 text-center text-xs text-muted-foreground">No bank submissions recorded for this period.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 text-muted-foreground">
+                      <tr>
+                        <th className="px-3 py-2.5 font-semibold">Lender</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Apps</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Sanctions</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Approval</th>
+                        <th className="px-3 py-2.5 text-right font-semibold">Disbursed</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/70">
+                      {data.banks.slice(0, 6).map((b) => (
+                        <tr key={b.bank_name} className="transition-colors hover:bg-accent/40">
+                          <td className="px-3 py-2.5 font-medium text-foreground">{b.bank_name}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-muted-foreground">{b.applications}</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-foreground">{b.sanctions}</td>
+                          <td className="px-3 py-2.5 text-right font-mono font-medium tabular-nums text-[#16875D] dark:text-[#2DBF91]">{b.approval_rate}%</td>
+                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-foreground">{fmtINR(b.disbursement_amount)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </CardContent>
           </Card>
         );
       case 'quick_actions':
         return (
-          <Card key={id} className="border-border">
-            <CardHeader><CardTitle className="text-base">Quick Actions</CardTitle><CardDescription className="text-xs">Jump straight into daily loan advisory workflows.</CardDescription></CardHeader>
-            <CardContent><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[{ href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles }, { href: '/forecast', label: 'New Loan Forecast', icon: FileSearch }, { href: '/crm/leads', label: 'Leads & Customers', icon: Users }, { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck }, { href: '/calculators', label: 'EMI & FOIR Calculators', icon: Calculator }, { href: '/reports', label: 'Reports & Analytics', icon: BarChart3 }, { href: isAdmin ? '/employees' : '/commissions', label: isAdmin ? 'Manage Employees' : 'My Commissions', icon: isAdmin ? UserCheck : Wallet }].map((act) => <Link key={act.href} href={act.href} className="flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-[#2563EB]/40 hover:bg-accent"><act.icon className="h-4 w-4 text-[#2563EB]" /><span>{act.label}</span></Link>)}</div></CardContent>
+          <Card key={id}>
+            <CardHeader className="pb-4">
+              <CardTitle className="text-base">Quick Actions</CardTitle>
+              <CardDescription className="text-xs">Jump straight into daily loan advisory workflows.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles },
+                  { href: '/forecast', label: 'New Loan Forecast', icon: FileSearch },
+                  { href: '/crm/leads', label: 'Leads & Customers', icon: Users },
+                  { href: '/crm/followups', label: 'Follow-ups', icon: CalendarCheck },
+                  { href: '/calculators', label: 'EMI & FOIR Calculators', icon: Calculator },
+                  { href: '/reports', label: 'Reports & Analytics', icon: BarChart3 },
+                  { href: isAdmin ? '/employees' : '/commissions', label: isAdmin ? 'Manage Employees' : 'My Commissions', icon: isAdmin ? UserCheck : Wallet },
+                ].map((act) => (
+                  <Link
+                    key={act.href}
+                    href={act.href}
+                    className="group flex items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-[#2DBF91]/50 hover:bg-accent"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#E5F7F0] text-[#0B3D2E] transition-colors group-hover:bg-[#0B3D2E] group-hover:text-white dark:bg-[#2DBF91]/15 dark:text-[#2DBF91] dark:group-hover:bg-[#2DBF91] dark:group-hover:text-[#06241B]">
+                      <act.icon className="h-4 w-4" />
+                    </span>
+                    <span className="truncate">{act.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </CardContent>
           </Card>
         );
     }
@@ -123,23 +297,77 @@ function DashboardContent() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div><h1 className="text-2xl font-bold tracking-tight text-foreground">Welcome back{user?.name ? `, ${user.name}` : ''}</h1><p className="text-sm text-muted-foreground">Live overview of leads, active loan applications, disbursements, and commissions.</p></div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Welcome back{user?.name ? `, ${user.name}` : ''}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Live overview of leads, active loan applications, disbursements, and commissions.
+          </p>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Select value={preset} onValueChange={(v) => setPreset(v as DatePreset)}><SelectTrigger className="h-9 w-[150px] text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="today">Today</SelectItem><SelectItem value="week">This Week</SelectItem><SelectItem value="month">This Month</SelectItem><SelectItem value="last_month">Last Month</SelectItem><SelectItem value="quarter">This Quarter</SelectItem><SelectItem value="year">This Year</SelectItem><SelectItem value="all">All Time</SelectItem></SelectContent></Select>
-          <Button asChild variant="outline" size="sm" className="h-9 text-xs"><Link href="/ai-assistant"><Sparkles className="mr-1.5 h-3.5 w-3.5 text-[#2563EB]" /> AI Assistant</Link></Button>
-          <Button variant="outline" size="sm" className="h-9 text-xs" onClick={() => setCustomizing((c) => !c)}><SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" /> Customize Widgets</Button>
-          <Button variant="outline" size="icon" className="h-9 w-9" onClick={fetchDashboard} aria-label="Refresh dashboard"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /></Button>
+          <Select value={preset} onValueChange={(v) => setPreset(v as DatePreset)}>
+            <SelectTrigger className="h-9 w-[148px] bg-card text-xs"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="today">Today</SelectItem>
+              <SelectItem value="week">This Week</SelectItem>
+              <SelectItem value="month">This Month</SelectItem>
+              <SelectItem value="last_month">Last Month</SelectItem>
+              <SelectItem value="quarter">This Quarter</SelectItem>
+              <SelectItem value="year">This Year</SelectItem>
+              <SelectItem value="all">All Time</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button asChild variant="outline" size="sm" className="h-9 text-xs">
+            <Link href="/ai-assistant"><Sparkles className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" /> AI Assistant</Link>
+          </Button>
+          <Button variant="outline" size="sm" className="h-9 text-xs" onClick={() => setCustomizing((c) => !c)}>
+            <SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" /> Customize
+          </Button>
+          <Button variant="outline" size="icon" className="h-9 w-9" onClick={fetchDashboard} aria-label="Refresh dashboard">
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+          </Button>
         </div>
       </div>
+
       {customizing ? (
-        <Card className="border-border bg-card">
-          <CardHeader className="pb-3"><div className="flex items-center justify-between"><CardTitle className="text-sm">Widget Layout Preferences</CardTitle><Button variant="ghost" size="sm" className="text-xs" onClick={() => persistWidgets(DEFAULT_WIDGETS)}>Reset Default</Button></div><CardDescription className="text-xs">Reorder or hide dashboard widgets. Saved automatically for this browser.</CardDescription></CardHeader>
-          <CardContent><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{widgets.map((w, idx) => <div key={w.id} className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-xs"><span className={w.visible ? 'font-medium text-foreground' : 'text-muted-foreground line-through'}>{w.label}</span><div className="flex items-center gap-1"><Button variant="ghost" size="icon" className="h-6 w-6" disabled={idx === 0} onClick={() => moveWidget(idx, -1)} aria-label="Move up"><ArrowUp className="h-3.5 w-3.5" /></Button><Button variant="ghost" size="icon" className="h-6 w-6" disabled={idx === widgets.length - 1} onClick={() => moveWidget(idx, 1)} aria-label="Move down"><ArrowDown className="h-3.5 w-3.5" /></Button><Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => toggleWidget(w.id)} aria-label="Toggle visibility">{w.visible ? <Eye className="h-3.5 w-3.5 text-[#0F9D91]" /> : <EyeOff className="h-3.5 w-3.5 text-muted-foreground" />}</Button></div></div>)}</div></CardContent>
+        <Card>
+          <CardHeader className="pb-3">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm">Widget Layout Preferences</CardTitle>
+              <Button variant="ghost" size="sm" className="text-xs" onClick={() => persistWidgets(DEFAULT_WIDGETS)}>Reset Default</Button>
+            </div>
+            <CardDescription className="text-xs">Reorder or hide dashboard widgets. Saved automatically for this browser.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {widgets.map((w, idx) => (
+                <div key={w.id} className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2 text-xs">
+                  <span className={w.visible ? 'font-medium text-foreground' : 'text-muted-foreground line-through'}>{w.label}</span>
+                  <div className="flex items-center gap-1">
+                    <Button variant="ghost" size="icon" className="h-6 w-6" disabled={idx === 0} onClick={() => moveWidget(idx, -1)} aria-label="Move up"><ArrowUp className="h-3.5 w-3.5" /></Button>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" disabled={idx === widgets.length - 1} onClick={() => moveWidget(idx, 1)} aria-label="Move down"><ArrowDown className="h-3.5 w-3.5" /></Button>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => toggleWidget(w.id)} aria-label="Toggle visibility">
+                      {w.visible ? <Eye className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" /> : <EyeOff className="h-3.5 w-3.5 text-muted-foreground" />}
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
         </Card>
       ) : null}
-      {error ? <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive">{error}</div> : null}
-      {loading && !data ? <div className="flex justify-center py-20"><Loader2 className="h-7 w-7 animate-spin text-muted-foreground" /></div> : <div className="space-y-6">{widgets.filter((w) => w.visible).map((w) => renderWidget(w.id))}</div>}
+
+      {error ? (
+        <div className="rounded-lg border border-[#D95353]/30 bg-[#D95353]/10 px-4 py-3 text-xs text-[#B43838] dark:text-[#F49A9A]">{error}</div>
+      ) : null}
+
+      {loading && !data ? (
+        <div className="flex justify-center py-20"><Loader2 className="h-7 w-7 animate-spin text-[#2DBF91]" /></div>
+      ) : (
+        <div className="space-y-6">{widgets.filter((w) => w.visible).map((w) => renderWidget(w.id))}</div>
+      )}
     </div>
   );
 }

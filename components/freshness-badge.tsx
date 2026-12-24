@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { computeFreshnessStatus, safeExternalUrl, type FreshnessStatus } from '@/lib/bank-verification';
 
 const STYLE: Record<FreshnessStatus, string> = {
-  'Verified Today': 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  'Verified Today': 'border-emerald-200 bg-emerald-50 text-[#16875D] dark:text-[#2DBF91]',
   'Recently Verified': 'border-sky-200 bg-sky-50 text-sky-700',
   'Verification Required': 'border-amber-200 bg-amber-50 text-amber-800',
   Outdated: 'border-orange-200 bg-orange-50 text-orange-800',

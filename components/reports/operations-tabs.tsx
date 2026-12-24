@@ -90,7 +90,7 @@ export function PendingTab({ data }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Customer</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead>Bank</TableHead>
@@ -131,7 +131,7 @@ export function PendingTab({ data }: Props) {
                           ? 'bg-red-100 text-red-800 hover:bg-red-100'
                           : p.severity === 'warning'
                           ? 'bg-amber-100 text-amber-800 hover:bg-amber-100'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-100'
+                          : 'bg-muted text-slate-700 hover:bg-muted'
                       }
                     >
                       {p.severity === 'critical' ? <AlertTriangle className="mr-1 h-3 w-3" /> : null}
@@ -200,7 +200,7 @@ export function RejectionsTab({ data, onRefresh, onDrilldown }: Props) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-semibold text-foreground">
             Total Rejections: <span className="text-red-700">{rej.total_rejections}</span>
           </h3>
           <p className="text-xs text-muted-foreground">Uses actual recorded bank feedback only. Blank entries show as &ldquo;Not Recorded&rdquo;.</p>
@@ -238,14 +238,14 @@ export function RejectionsTab({ data, onRefresh, onDrilldown }: Props) {
             {rej.by_bank.length === 0 ? <NoDataNote /> : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rej.by_bank}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                   <XAxis dataKey="bank_name" tick={{ fontSize: 11 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Bar
                     dataKey="count"
                     name="Rejections"
-                    fill="#dc2626"
+                    fill="#D95353"
                     radius={[4, 4, 0, 0]}
                     onClick={(e) => e?.bank_name && onDrilldown({ title: `Bank: ${e.bank_name}`, key: 'bank_name', value: e.bank_name })}
                     className="cursor-pointer"
@@ -268,7 +268,7 @@ export function RejectionsTab({ data, onRefresh, onDrilldown }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Date</TableHead>
                 <TableHead>Customer</TableHead>
                 <TableHead>Bank</TableHead>
@@ -345,7 +345,7 @@ function BreakdownCard({ title, rows }: { title: string; rows: { label: string; 
       <CardContent className="space-y-2">
         {rows.length === 0 ? <div className="text-xs text-muted-foreground">No records</div> : rows.map((r) => (
           <div key={r.label} className="flex items-center justify-between text-xs">
-            <span className="truncate font-medium text-slate-800">{r.label}</span>
+            <span className="truncate font-medium text-foreground">{r.label}</span>
             <span className="shrink-0 text-muted-foreground">{r.count} ({pctStr(r.pct)})</span>
           </div>
         ))}
@@ -402,13 +402,13 @@ export function CommissionsTab({ data, onRefresh }: Props) {
         {[
           { label: 'Expected', val: inr(comm.expected_total), cls: '' },
           { label: 'Approved', val: inr(comm.approved_total), cls: '' },
-          { label: 'Received', val: inr(comm.received_total), cls: 'text-emerald-700' },
-          { label: 'Paid Out', val: inr(comm.paid_total), cls: 'text-blue-700' },
+          { label: 'Received', val: inr(comm.received_total), cls: 'text-[#16875D] dark:text-[#2DBF91]' },
+          { label: 'Paid Out', val: inr(comm.paid_total), cls: 'text-[#16875D] dark:text-[#2DBF91]' },
           { label: 'Pending', val: inr(comm.pending_total), cls: 'text-amber-700' },
           {
             label: 'Bank Variance',
             val: `${comm.variance_total >= 0 ? '+' : ''}${inr(comm.variance_total)}`,
-            cls: comm.variance_total < 0 ? 'text-red-700' : 'text-emerald-700',
+            cls: comm.variance_total < 0 ? 'text-red-700' : 'text-[#16875D] dark:text-[#2DBF91]',
           },
         ].map((k) => (
           <Card key={k.label}>
@@ -428,7 +428,7 @@ export function CommissionsTab({ data, onRefresh }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Employee</TableHead>
                 <TableHead>Customer</TableHead>
                 <TableHead>Bank</TableHead>
@@ -459,10 +459,10 @@ export function CommissionsTab({ data, onRefresh }: Props) {
                   <TableCell className="text-right text-xs">{r.commission_pct}%</TableCell>
                   <TableCell className="text-right text-xs">{inr(r.expected_commission)}</TableCell>
                   <TableCell className="text-right text-xs">{inr(r.approved_commission)}</TableCell>
-                  <TableCell className="text-right text-xs text-emerald-700">{inr(r.received_commission)}</TableCell>
-                  <TableCell className="text-right text-xs text-blue-700">{inr(r.paid_commission)}</TableCell>
+                  <TableCell className="text-right text-xs text-[#16875D] dark:text-[#2DBF91]">{inr(r.received_commission)}</TableCell>
+                  <TableCell className="text-right font-mono text-xs tabular-nums text-[#16875D] dark:text-[#2DBF91]">{inr(r.paid_commission)}</TableCell>
                   <TableCell className="text-right text-xs text-amber-700">{inr(r.pending_commission)}</TableCell>
-                  <TableCell className={`text-right text-xs font-medium ${r.variance < 0 ? 'text-red-600' : 'text-emerald-700'}`}>
+                  <TableCell className={`text-right text-xs font-medium ${r.variance < 0 ? 'text-red-600' : 'text-[#16875D] dark:text-[#2DBF91]'}`}>
                     {r.variance >= 0 ? '+' : ''}{inr(r.variance)}
                   </TableCell>
                   <TableCell>
@@ -473,8 +473,8 @@ export function CommissionsTab({ data, onRefresh }: Props) {
                           : r.status === 'Disputed'
                           ? 'bg-red-100 text-red-800 hover:bg-red-100'
                           : r.status === 'Approved'
-                          ? 'bg-blue-100 text-blue-800 hover:bg-blue-100'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-[#E5F7F0] text-[#0B3D2E] hover:bg-[#E5F7F0] dark:bg-[#2DBF91]/15 dark:text-[#86E6C6]'
+                          : 'bg-muted text-slate-700 hover:bg-muted'
                       }
                     >
                       {r.status}

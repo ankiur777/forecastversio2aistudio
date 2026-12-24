@@ -1,14 +1,14 @@
 export const CHART_COLORS = [
-  '#0f172a',
-  '#1e40af',
-  '#059669',
-  '#d97706',
-  '#7c3aed',
-  '#0891b2',
-  '#dc2626',
-  '#475569',
-  '#ea580c',
-  '#65a30d',
+  '#0B3D2E',
+  '#2DBF91',
+  '#16875D',
+  '#D99A32',
+  '#718078',
+  '#073629',
+  '#D95353',
+  '#4FA389',
+  '#8FA89F',
+  '#A56F1A',
 ];
 
 export function inr(n: number | null | undefined): string {

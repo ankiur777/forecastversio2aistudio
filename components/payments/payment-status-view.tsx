@@ -101,11 +101,11 @@ export function PaymentStatusView({ mode = 'auto' }: { mode?: Mode }) {
         <CardHeader className="text-center">
           {loading && !payment ? (
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-              <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#16875D] dark:text-[#2DBF91]" />
             </div>
           ) : effectiveStatus === 'SUCCESS' || effectiveStatus === 'REFUNDED' ? (
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60">
-              <CheckCircle2 className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="h-7 w-7 text-[#16875D] dark:text-[#2DBF91] dark:text-emerald-400" />
             </div>
           ) : effectiveStatus === 'FAILED' || effectiveStatus === 'CANCELLED' ? (
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-950/60">
@@ -202,7 +202,7 @@ export function PaymentStatusView({ mode = 'auto' }: { mode?: Mode }) {
             ) : null}
 
             {effectiveStatus === 'FAILED' || effectiveStatus === 'CANCELLED' ? (
-              <Button asChild className="bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB]">
+              <Button asChild className="bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B]">
                 <Link href="/pay">Retry Payment</Link>
               </Button>
             ) : null}

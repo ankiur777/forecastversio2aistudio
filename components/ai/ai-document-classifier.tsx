@@ -107,7 +107,7 @@ export function AiDocumentClassifier({ defaultLoanCategory = 'Personal Loan' }: 
     <Card className="border-border">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <FileScan className="h-4 w-4 text-[#0F9D91]" />
+          <FileScan className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
           AI Document Classification &amp; OCR Review
         </CardTitle>
         <CardDescription className="text-xs">
@@ -149,7 +149,7 @@ export function AiDocumentClassifier({ defaultLoanCategory = 'Personal Loan' }: 
         <Button
           onClick={runClassification}
           disabled={loading || files.length === 0 || !consent}
-          className="bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+          className="bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]"
         >
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
           Classify &amp; Extract ({files.length} file{files.length === 1 ? '' : 's'})
@@ -194,7 +194,7 @@ export function AiDocumentClassifier({ defaultLoanCategory = 'Personal Loan' }: 
                     <label
                       key={key}
                       className={`flex cursor-pointer items-center justify-between gap-2 rounded-md border px-3 py-2 text-xs transition-colors ${
-                        verifiedKeys[key] ? 'border-[#0F9D91]/50 bg-[#0F9D91]/5' : 'border-border'
+                        verifiedKeys[key] ? 'border-[#2DBF91]/50 bg-[#2DBF91]/5' : 'border-border'
                       }`}
                     >
                       <div className="min-w-0">
@@ -240,7 +240,7 @@ export function AiDocumentClassifier({ defaultLoanCategory = 'Personal Loan' }: 
                 </ul>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#0F9D91]">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#16875D] dark:text-[#2DBF91]">
                 <CheckCircle2 className="h-4 w-4" /> Mandatory checklist documents appear covered for {loanCategory}.
               </div>
             )}

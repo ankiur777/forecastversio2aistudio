@@ -72,6 +72,19 @@ const config: Config = {
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))',
         },
+        vittveda: {
+          forest: '#0B3D2E',
+          dark: '#073629',
+          mint: '#2DBF91',
+          'mint-light': '#E5F7F0',
+          canvas: '#F5F8F6',
+          ink: '#172B25',
+          slate: '#718078',
+          line: '#E6ECE8',
+          success: '#16875D',
+          warning: '#D99A32',
+          danger: '#D95353',
+        },
       },
       keyframes: {
         'accordion-down': {

@@ -89,7 +89,7 @@ function TargetsInner() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Daily Sales Targets</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Daily Sales Targets</h1>
         <p className="text-sm text-muted-foreground">
           Default daily KPIs: 50 New Calls · 25 Connected · 10 Qualified Leads · 5 Documents · 3 Applications. Live achievements pulled from CRM records ({date}).
         </p>
@@ -97,7 +97,7 @@ function TargetsInner() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base"><Target className="h-4 w-4 text-emerald-600" /> Employee Daily KPIs</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base"><Target className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> Employee Daily KPIs</CardTitle>
           <CardDescription>{isOwner ? 'Customize daily and monthly targets for each employee.' : 'Your daily targets and live achievement.'}</CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto">
@@ -106,7 +106,7 @@ function TargetsInner() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50">
+                <TableRow className="bg-muted/40">
                   <TableHead>Employee</TableHead>
                   <TableHead>New Calls</TableHead>
                   <TableHead>Connected</TableHead>

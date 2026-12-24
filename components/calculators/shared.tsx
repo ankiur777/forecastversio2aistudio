@@ -44,7 +44,7 @@ export function NumField({
 
 export function ResultTile({ label, value, hint, tone }: { label: string; value: string; hint?: string; tone?: 'green' | 'red' | 'amber' }) {
   const toneClass =
-    tone === 'green' ? 'text-emerald-700' : tone === 'red' ? 'text-red-600' : tone === 'amber' ? 'text-amber-600' : 'text-slate-900';
+    tone === 'green' ? 'text-[#16875D] dark:text-[#2DBF91]' : tone === 'red' ? 'text-red-600' : tone === 'amber' ? 'text-amber-600' : 'text-foreground';
   return (
     <div className="rounded-lg border p-3">
       <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
@@ -229,7 +229,7 @@ export function CalcActions({
               <Label htmlFor="fu-desc">Description</Label>
               <Textarea id="fu-desc" value={followupDesc} onChange={e => setFollowupDesc(e.target.value)} rows={2} placeholder={`${calculatorType} discussion`} />
             </div>
-            <Button onClick={saveFollowup} disabled={!followupLead || !followupDate || savingFollowup} className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+            <Button onClick={saveFollowup} disabled={!followupLead || !followupDate || savingFollowup} className="w-full bg-[#16875D] text-white hover:bg-[#0B3D2E]">
               {savingFollowup ? 'Scheduling...' : 'Schedule Follow-up'}
             </Button>
           </div>

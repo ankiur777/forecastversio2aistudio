@@ -30,7 +30,7 @@ type SimpleLead = { id: string; customer_name: string; loan_category: string; st
 const PRIORITY_BADGE: Record<string, string> = {
   Hot: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-950/40 dark:text-red-300',
   Warm: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300',
-  Cold: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300',
+  Cold: 'bg-muted text-slate-700 border-border dark:bg-slate-800 dark:text-slate-300',
 };
 
 export function AiAssistantHub({ defaultTab = 'search' }: { defaultTab?: string }) {
@@ -94,7 +94,7 @@ export function AiAssistantHub({ defaultTab = 'search' }: { defaultTab?: string 
     <div className="space-y-6">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
-          <Sparkles className="h-6 w-6 text-[#2563EB]" />
+          <Sparkles className="h-6 w-6 text-[#16875D] dark:text-[#2DBF91]" />
           AI Assistant
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -131,7 +131,7 @@ export function AiAssistantHub({ defaultTab = 'search' }: { defaultTab?: string 
                   size="sm"
                   onClick={runPrioritization}
                   disabled={loadingPriority}
-                  className="bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+                  className="bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]"
                 >
                   {loadingPriority ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Target className="mr-1.5 h-3.5 w-3.5" />}
                   Analyze Leads
@@ -193,7 +193,7 @@ export function AiAssistantHub({ defaultTab = 'search' }: { defaultTab?: string 
                             <td className="p-2.5 text-muted-foreground">{item.reason}</td>
                             <td className="p-2.5 text-foreground">{item.recommended_next_action}</td>
                             <td className="p-2.5 text-right">
-                              <Link href={`/crm/leads/${item.lead_id}`} className="inline-flex items-center font-medium text-[#2563EB] hover:underline">
+                              <Link href={`/crm/leads/${item.lead_id}`} className="inline-flex items-center font-medium text-[#16875D] dark:text-[#2DBF91] hover:underline">
                                 View <ArrowRight className="ml-1 h-3 w-3" />
                               </Link>
                             </td>

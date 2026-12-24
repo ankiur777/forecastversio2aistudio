@@ -185,7 +185,7 @@ export default function PolicyUpdatesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Policy Updates (Admin)</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Policy Updates (Admin)</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Edit lender policies, update application links and mark verification status. Every change
           is logged with its old and new value.
@@ -201,13 +201,13 @@ export default function PolicyUpdatesPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-slate-900">{products.length}</div>
+            <div className="text-2xl font-bold text-foreground">{products.length}</div>
             <div className="text-xs text-muted-foreground">Total policies</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-emerald-700">{products.length - pendingCount}</div>
+            <div className="text-2xl font-bold text-[#16875D] dark:text-[#2DBF91]">{products.length - pendingCount}</div>
             <div className="text-xs text-muted-foreground">Verified</div>
           </CardContent>
         </Card>
@@ -273,7 +273,7 @@ export default function PolicyUpdatesPage() {
             <div className="space-y-4 rounded-lg border p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="font-semibold text-slate-900">
+                  <div className="font-semibold text-foreground">
                     {selectedLender.brand_name || selectedLender.legal_name} — {selected.product_name}
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -286,7 +286,7 @@ export default function PolicyUpdatesPage() {
                   <Badge
                     variant="outline"
                     className={selected.verification_status === 'Verified'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                      ? 'border-emerald-200 bg-emerald-50 text-[#16875D] dark:text-[#2DBF91]'
                       : 'border-amber-200 bg-amber-50 text-amber-700'}
                   >
                     {selected.verification_status || 'Needs Verification'}
@@ -367,7 +367,7 @@ export default function PolicyUpdatesPage() {
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-slate-50">
+                  <TableRow className="bg-muted/40">
                     <TableHead>When</TableHead>
                     <TableHead>Lender</TableHead>
                     <TableHead>Product</TableHead>

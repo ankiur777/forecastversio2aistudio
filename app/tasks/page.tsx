@@ -100,7 +100,7 @@ function TasksInner() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Task Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Task Management</h1>
           <p className="text-sm text-muted-foreground">
             {isOwner ? 'Assign and track employee tasks with due dates and priorities.' : 'View and update status of your assigned tasks.'}
           </p>
@@ -113,14 +113,14 @@ function TasksInner() {
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><CheckSquare className="h-4 w-4 text-emerald-600" /> Tasks</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><CheckSquare className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> Tasks</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           {loading ? (
             <div className="py-12 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" /></div>
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50">
+                <TableRow className="bg-muted/40">
                   <TableHead>Task</TableHead>
                   {isOwner ? <TableHead>Assigned Employee</TableHead> : null}
                   <TableHead>Due Date</TableHead>
@@ -135,7 +135,7 @@ function TasksInner() {
                 ) : tasks.map(t => (
                   <TableRow key={t.id}>
                     <TableCell>
-                      <div className="font-medium text-slate-900">{t.title}</div>
+                      <div className="font-medium text-foreground">{t.title}</div>
                       {t.description ? <div className="text-xs text-muted-foreground">{t.description}</div> : null}
                     </TableCell>
                     {isOwner ? (
@@ -149,7 +149,7 @@ function TasksInner() {
                       <Badge className={
                         t.priority === 'Urgent' ? 'bg-red-100 text-red-700 hover:bg-red-100'
                         : t.priority === 'High' ? 'bg-amber-100 text-amber-800 hover:bg-amber-100'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-100'
+                        : 'bg-muted text-slate-700 hover:bg-muted'
                       }>{t.priority}</Badge>
                     </TableCell>
                     <TableCell>

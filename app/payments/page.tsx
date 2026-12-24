@@ -17,7 +17,7 @@ function PaymentsContent() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#16875D] dark:text-[#2DBF91]">
             <CreditCard className="h-4 w-4" /> Cashfree Payments
           </div>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground">Payments &amp; Receipts</h1>

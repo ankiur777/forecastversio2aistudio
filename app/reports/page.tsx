@@ -170,7 +170,7 @@ function ReportsDashboard() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
             <BarChart3 className="h-6 w-6 text-primary" /> Reports &amp; Analytics
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -184,7 +184,7 @@ function ReportsDashboard() {
           {canExport ? (
             <>
               <Button size="sm" variant="outline" onClick={() => handleExport('xlsx')} disabled={Boolean(exporting)}>
-                <FileSpreadsheet className="mr-1.5 h-3.5 w-3.5 text-emerald-700" /> {exporting === 'xlsx' ? '...' : 'Excel'}
+                <FileSpreadsheet className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" /> {exporting === 'xlsx' ? '...' : 'Excel'}
               </Button>
               <Button size="sm" variant="outline" onClick={() => handleExport('csv')} disabled={Boolean(exporting)}>
                 <Download className="mr-1.5 h-3.5 w-3.5" /> {exporting === 'csv' ? '...' : 'CSV'}
@@ -215,7 +215,7 @@ function ReportsDashboard() {
       ) : null}
 
       {/* Global Filter Bar */}
-      <Card className="border-slate-200">
+      <Card className="border-border">
         <CardContent className="space-y-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -326,7 +326,7 @@ function ReportsDashboard() {
       ) : data ? (
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
           <div className="overflow-x-auto pb-1">
-            <TabsList className="inline-flex h-auto w-max flex-nowrap gap-1 bg-slate-100 p-1">
+            <TabsList className="inline-flex h-auto w-max flex-nowrap gap-1 bg-muted p-1">
               <TabsTrigger value="overview" className="text-xs">Overview</TabsTrigger>
               <TabsTrigger value="lead_sources" className="text-xs">Lead Sources</TabsTrigger>
               <TabsTrigger value="products" className="text-xs">Loan Products</TabsTrigger>
@@ -394,7 +394,7 @@ function ReportsDashboard() {
           </DialogHeader>
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Date</TableHead>
                 <TableHead>Customer</TableHead>
                 <TableHead>Category</TableHead>

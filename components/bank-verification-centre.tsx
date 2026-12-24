@@ -82,7 +82,7 @@ const KEY_LOAN_CATEGORIES = [
 
 function linkStatusBadge(status?: string) {
   if (!status) return <Badge variant="secondary" className="text-[10px]">Unchecked</Badge>;
-  if (status === 'ok') return <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-[10px] text-emerald-700">Live &amp; Verified</Badge>;
+  if (status === 'ok') return <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-[10px] text-[#16875D] dark:text-[#2DBF91]">Live &amp; Verified</Badge>;
   if (status === 'redirect_ok') return <Badge variant="outline" className="border-sky-200 bg-sky-50 text-[10px] text-sky-700">Redirect OK</Badge>;
   if (status === 'login_required') return <Badge variant="outline" className="border-amber-200 bg-amber-50 text-[10px] text-amber-800">Login Required</Badge>;
   if (status === 'blocked') return <Badge variant="outline" className="border-amber-200 bg-amber-50 text-[10px] text-amber-800">Bot Protection</Badge>;
@@ -562,12 +562,12 @@ export function BankVerificationCentre() {
   const pendingItems = pending.filter(p => p.status === 'pending');
 
   return (
-    <Card className="border-slate-200 shadow-sm">
+    <Card className="border-border shadow-sm">
       <CardHeader className="space-y-2">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <ShieldCheck className="h-5 w-5 text-emerald-600" />
+              <ShieldCheck className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" />
               Bank Data Verification Centre
             </CardTitle>
             <CardDescription>
@@ -585,7 +585,7 @@ export function BankVerificationCentre() {
             </Button>
             <Button
               size="sm"
-              className="bg-emerald-600 text-white hover:bg-emerald-700"
+              className="bg-[#16875D] text-white hover:bg-[#0B3D2E]"
               disabled={Boolean(busyAction) || loading}
               onClick={scanPriorityRates}
             >
@@ -598,7 +598,7 @@ export function BankVerificationCentre() {
         {/* KPI Freshness Summary */}
         <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-4 lg:grid-cols-7">
           {[
-            { label: 'Verified Today', value: counts.verifiedToday, tone: 'text-emerald-700' },
+            { label: 'Verified Today', value: counts.verifiedToday, tone: 'text-[#16875D] dark:text-[#2DBF91]' },
             { label: 'Recently Verified', value: counts.recentlyVerified, tone: 'text-sky-700' },
             { label: 'Verification Req.', value: counts.verificationRequired, tone: 'text-amber-700' },
             { label: 'Outdated', value: counts.outdated, tone: 'text-orange-700' },
@@ -606,7 +606,7 @@ export function BankVerificationCentre() {
             { label: 'Broken Links', value: counts.brokenLinks, tone: 'text-red-700' },
             { label: 'Pending Approvals', value: counts.pendingApprovals, tone: 'text-primary' },
           ].map(k => (
-            <div key={k.label} className="rounded-lg border bg-slate-50/60 px-2.5 py-2">
+            <div key={k.label} className="rounded-lg border bg-muted/40/60 px-2.5 py-2">
               <div className="text-[10px] font-medium text-muted-foreground">{k.label}</div>
               <div className={`text-lg font-bold ${k.tone}`}>{k.value}</div>
             </div>
@@ -631,7 +631,7 @@ export function BankVerificationCentre() {
             }
           >
             {notice.tone === 'ok' ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
             ) : (
               <AlertTriangle className="h-4 w-4" />
             )}
@@ -687,7 +687,7 @@ export function BankVerificationCentre() {
             <div className="overflow-x-auto rounded-lg border">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-slate-50 text-xs">
+                  <TableRow className="bg-muted/40 text-xs">
                     <TableHead>Bank &amp; Product</TableHead>
                     <TableHead>Interest Rate</TableHead>
                     <TableHead>Fee</TableHead>
@@ -708,7 +708,7 @@ export function BankVerificationCentre() {
                       return (
                         <TableRow key={row.product.id} className="text-xs">
                           <TableCell>
-                            <div className="font-medium text-slate-900">
+                            <div className="font-medium text-foreground">
                               {row.lender.brand_name || row.lender.legal_name}
                             </div>
                             <div className="text-[11px] text-muted-foreground">{row.product.product_name}</div>
@@ -784,7 +784,7 @@ export function BankVerificationCentre() {
           <TabsContent value="approvals" className="mt-4 space-y-3">
             {pendingItems.length === 0 ? (
               <Alert>
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <CheckCircle2 className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
                 <AlertTitle className="text-sm">All clear — no pending changes</AlertTitle>
                 <AlertDescription className="text-xs">
                   Run &ldquo;Check Broken Links&rdquo; or &ldquo;Scan Bank Websites&rdquo; to discover updated official bank links and interest rates. Existing verified data is never overwritten without Admin approval.
@@ -795,7 +795,7 @@ export function BankVerificationCentre() {
                 <div key={item.id} className="rounded-xl border border-amber-200 bg-amber-50/30 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <div className="text-sm font-semibold text-slate-900">
+                      <div className="text-sm font-semibold text-foreground">
                         {item.lender_name} — {item.product_name}
                       </div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -816,7 +816,7 @@ export function BankVerificationCentre() {
                       </Button>
                       <Button
                         size="sm"
-                        className="h-8 bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="h-8 bg-[#16875D] text-white hover:bg-[#0B3D2E]"
                         disabled={Boolean(approvalBusy[item.id])}
                         onClick={() => decidePending(item, 'approve')}
                       >
@@ -852,7 +852,7 @@ export function BankVerificationCentre() {
                   <div className="mt-3 overflow-x-auto rounded-lg border bg-white">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-slate-50 text-xs">
+                        <TableRow className="bg-muted/40 text-xs">
                           <TableHead>Field</TableHead>
                           <TableHead>Previous Value (Old)</TableHead>
                           <TableHead>Discovered Value (New)</TableHead>
@@ -861,11 +861,11 @@ export function BankVerificationCentre() {
                       <TableBody>
                         {item.changes.map((c, idx) => (
                           <TableRow key={`${item.id}-${idx}`} className="text-xs">
-                            <TableCell className="font-medium text-slate-800">{c.label}</TableCell>
+                            <TableCell className="font-medium text-foreground">{c.label}</TableCell>
                             <TableCell className="max-w-xs break-all text-muted-foreground">
                               {c.old_value || 'Not Available'}
                             </TableCell>
-                            <TableCell className="max-w-xs break-all font-medium text-emerald-700">
+                            <TableCell className="max-w-xs break-all font-medium text-[#16875D] dark:text-[#2DBF91]">
                               {c.new_value || 'Not Available'}
                             </TableCell>
                           </TableRow>
@@ -883,7 +883,7 @@ export function BankVerificationCentre() {
             <div className="overflow-x-auto rounded-lg border">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-slate-50 text-xs">
+                  <TableRow className="bg-muted/40 text-xs">
                     <TableHead>Bank &amp; Product</TableHead>
                     <TableHead>Link Type</TableHead>
                     <TableHead>HTTP</TableHead>
@@ -910,14 +910,14 @@ export function BankVerificationCentre() {
                           <TableCell>{linkStatusBadge(c.status)}</TableCell>
                           <TableCell>
                             {c.domain_match ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                              <CheckCircle2 className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
                             ) : (
                               <XCircle className="h-4 w-4 text-red-600" />
                             )}
                           </TableCell>
                           <TableCell>
                             {c.product_match ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                              <CheckCircle2 className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
                             ) : (
                               <AlertTriangle className="h-4 w-4 text-amber-600" />
                             )}
@@ -960,14 +960,14 @@ export function BankVerificationCentre() {
                             <TableCell>{linkStatusBadge(c.status)}</TableCell>
                             <TableCell>
                               {c.domain_match ? (
-                                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                                <CheckCircle2 className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
                               ) : (
                                 <XCircle className="h-4 w-4 text-red-600" />
                               )}
                             </TableCell>
                             <TableCell>
                               {c.product_match ? (
-                                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                                <CheckCircle2 className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
                               ) : (
                                 <AlertTriangle className="h-4 w-4 text-amber-600" />
                               )}
@@ -1004,7 +1004,7 @@ export function BankVerificationCentre() {
               <div className="overflow-x-auto rounded-lg border">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-slate-50 text-xs">
+                    <TableRow className="bg-muted/40 text-xs">
                       <TableHead>When</TableHead>
                       <TableHead>Lender / Product</TableHead>
                       <TableHead>Decision</TableHead>
@@ -1027,10 +1027,10 @@ export function BankVerificationCentre() {
                             variant="outline"
                             className={
                               h.action === 'approved'
-                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                ? 'border-emerald-200 bg-emerald-50 text-[#16875D] dark:text-[#2DBF91]'
                                 : h.action === 'rejected'
                                 ? 'border-red-200 bg-red-50 text-red-700'
-                                : 'border-slate-200 text-slate-700'
+                                : 'border-border text-slate-700'
                             }
                           >
                             {h.action}
@@ -1053,7 +1053,7 @@ export function BankVerificationCentre() {
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <Clock className="h-4 w-4 text-emerald-600" />
+                  <Clock className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
                   Automatic Verification Schedule
                 </div>
                 <p className="text-xs text-muted-foreground">

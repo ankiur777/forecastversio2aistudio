@@ -70,7 +70,7 @@ export function AiReportsPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4 w-4 text-[#2563EB]" />
+              <Sparkles className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
               AI Business &amp; Sales Insights
             </CardTitle>
             <CardDescription className="text-xs">
@@ -79,11 +79,11 @@ export function AiReportsPanel({
           </div>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => run('business')}>
-              {busy === 'business' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <BarChart3 className="mr-1.5 h-3.5 w-3.5 text-[#2563EB]" />}
+              {busy === 'business' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <BarChart3 className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />}
               Business Summary
             </Button>
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => run('sales')}>
-              {busy === 'sales' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Users className="mr-1.5 h-3.5 w-3.5 text-[#0F9D91]" />}
+              {busy === 'sales' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Users className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />}
               Sales Analysis
             </Button>
           </div>
@@ -124,7 +124,7 @@ export function AiReportsPanel({
                 </ul>
               </div>
               <div>
-                <div className="font-semibold text-[#0F9D91]">Suggested Actions</div>
+                <div className="font-semibold text-[#16875D] dark:text-[#2DBF91]">Suggested Actions</div>
                 <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted-foreground">
                   {business.suggested_actions.map((a) => <li key={a}>{a}</li>)}
                 </ul>
@@ -175,7 +175,7 @@ export function AiReportsPanel({
             ) : null}
             {sales.recommended_coaching_actions.length > 0 ? (
               <div>
-                <div className="font-semibold text-[#0F9D91]">Recommended Coaching Actions</div>
+                <div className="font-semibold text-[#16875D] dark:text-[#2DBF91]">Recommended Coaching Actions</div>
                 <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted-foreground">
                   {sales.recommended_coaching_actions.map((a) => <li key={a}>{a}</li>)}
                 </ul>

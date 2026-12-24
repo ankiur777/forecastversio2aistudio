@@ -45,7 +45,7 @@ export function FieldStatusBadge({ status }: { status?: FieldSourceStatus }) {
   if (!status) return null;
   if (status === 'extracted') {
     return (
-      <span className="ml-1.5 inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+      <span className="ml-1.5 inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-[#16875D] dark:text-[#2DBF91] ring-1 ring-inset ring-emerald-200">
         Extracted
       </span>
     );
@@ -59,7 +59,7 @@ export function FieldStatusBadge({ status }: { status?: FieldSourceStatus }) {
   }
   if (status === 'manual') {
     return (
-      <span className="ml-1.5 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+      <span className="ml-1.5 inline-flex items-center rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
         Manual
       </span>
     );
@@ -379,7 +379,7 @@ export function DocumentAutofill({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Sparkles className="h-5 w-5 text-emerald-600" />
+            <Sparkles className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" />
             Upload Documents &amp; Auto-Fill Existing Form
           </CardTitle>
           <CardDescription>
@@ -389,7 +389,7 @@ export function DocumentAutofill({
         <CardContent className="space-y-5">
           {leadId ? (
             <Alert className="border-emerald-200 bg-emerald-50 text-emerald-900">
-              <ShieldCheck className="h-4 w-4 text-emerald-700" />
+              <ShieldCheck className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
               <AlertTitle className="text-sm font-semibold">Linked to CRM Customer Record</AlertTitle>
               <AlertDescription className="text-xs">
                 Documents uploaded here will be stored privately under{' '}
@@ -421,9 +421,9 @@ export function DocumentAutofill({
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 md:col-span-2">
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+              <div className="rounded-lg border border-border bg-muted/40/70 p-3">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-800">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-foreground">
                     Mandatory Documents
                   </span>
                   <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-[10px] text-emerald-800">
@@ -433,14 +433,14 @@ export function DocumentAutofill({
                 <ul className="space-y-1.5 text-xs text-slate-700">
                   {currentChecklist.mandatory.map(doc => (
                     <li key={doc} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16875D] dark:text-[#2DBF91]" />
                       <span>{doc}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
+              <div className="rounded-lg border border-border bg-white p-3">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                     Optional Documents
@@ -479,7 +479,7 @@ export function DocumentAutofill({
             className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
               dragActive
                 ? 'border-emerald-500 bg-emerald-50/70'
-                : 'border-slate-300 bg-slate-50/50 hover:border-slate-400'
+                : 'border-input bg-muted/40/50 hover:border-slate-400'
             }`}
           >
             <input
@@ -494,7 +494,7 @@ export function DocumentAutofill({
               }}
             />
             <FileUp className="mx-auto h-9 w-9 text-slate-400" />
-            <p className="mt-2 text-sm font-medium text-slate-800">
+            <p className="mt-2 text-sm font-medium text-foreground">
               Drag &amp; drop PDF or image documents here
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -536,9 +536,9 @@ export function DocumentAutofill({
                     className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <FileText className="h-4 w-4 shrink-0 text-emerald-600" />
+                      <FileText className="h-4 w-4 shrink-0 text-[#16875D] dark:text-[#2DBF91]" />
                       <div className="min-w-0">
-                        <div className="truncate font-medium text-slate-800">{item.file.name}</div>
+                        <div className="truncate font-medium text-foreground">{item.file.name}</div>
                         <div className="text-xs text-muted-foreground">
                           {formatFileSize(item.file.size)}
                           {item.storedInBucket ? ' · Stored privately' : ''}
@@ -589,7 +589,7 @@ export function DocumentAutofill({
             </div>
           ) : null}
 
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+          <div className="rounded-lg border border-border bg-muted/40 p-3.5">
             <div className="flex items-start gap-3">
               <Checkbox
                 id="doc-consent"
@@ -598,7 +598,7 @@ export function DocumentAutofill({
                 className="mt-0.5"
               />
               <div className="space-y-1">
-                <Label htmlFor="doc-consent" className="cursor-pointer text-xs font-medium leading-snug text-slate-900">
+                <Label htmlFor="doc-consent" className="cursor-pointer text-xs font-medium leading-snug text-foreground">
                   Customer consent confirmed for document reading and loan eligibility assessment *
                 </Label>
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
@@ -623,7 +623,7 @@ export function DocumentAutofill({
               <p className="text-xs text-muted-foreground">{statusMessage || 'Processing documents...'}</p>
             </div>
           ) : statusMessage ? (
-            <p className="text-xs font-medium text-emerald-700">{statusMessage}</p>
+            <p className="text-xs font-medium text-[#16875D] dark:text-[#2DBF91]">{statusMessage}</p>
           ) : null}
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
@@ -634,7 +634,7 @@ export function DocumentAutofill({
               type="button"
               onClick={runExtraction}
               disabled={processing || queued.length === 0 || !consent}
-              className="bg-emerald-600 text-white hover:bg-emerald-700"
+              className="bg-[#16875D] text-white hover:bg-[#0B3D2E]"
             >
               {processing ? (
                 <>

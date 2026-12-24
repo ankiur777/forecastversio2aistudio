@@ -101,8 +101,8 @@ export default function PipelinePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900">
-            <Columns3 className="h-6 w-6 text-emerald-600" /> Lead Pipeline
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
+            <Columns3 className="h-6 w-6 text-[#16875D] dark:text-[#2DBF91]" /> Lead Pipeline
           </h1>
           <p className="text-sm text-muted-foreground">{leads.length} leads across {PIPELINE_STATUSES.length} pipeline stages — change a stage from any card; every move is recorded in history.</p>
         </div>
@@ -134,7 +134,7 @@ export default function PipelinePage() {
                   <span className="text-xs font-semibold">{status}</span>
                   <Badge variant="outline" className="text-xs">{items.length}</Badge>
                 </div>
-                <div className="space-y-2 rounded-lg bg-slate-50 p-2 min-h-24">
+                <div className="space-y-2 rounded-lg bg-muted/40 p-2 min-h-24">
                   {items.length === 0 ? (
                     <p className="py-4 text-center text-xs text-muted-foreground">Empty</p>
                   ) : items.map(l => (
@@ -147,7 +147,7 @@ export default function PipelinePage() {
                           l.priority === 'Hot' ? 'bg-red-100 text-red-700 hover:bg-red-100 text-[10px]'
                           : l.priority === 'Urgent' ? 'bg-purple-100 text-purple-700 hover:bg-purple-100 text-[10px]'
                           : l.priority === 'Warm' ? 'bg-amber-100 text-amber-700 hover:bg-amber-100 text-[10px]'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-100 text-[10px]'
+                          : 'bg-muted text-slate-600 hover:bg-muted text-[10px]'
                         }>{l.priority}</Badge>
                         <span className="text-[10px] text-muted-foreground">{l.assigned_to ? teamById.get(l.assigned_to) || '—' : 'Unassigned'}</span>
                       </div>

@@ -178,7 +178,7 @@ export function WhatsAppPanel({
       <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-2">
         <div>
           <CardTitle className="flex items-center gap-2 text-base">
-            <MessageSquare className="h-4 w-4 text-emerald-600" /> WhatsApp Business Conversation
+            <MessageSquare className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> WhatsApp Business Conversation
           </CardTitle>
           <CardDescription>Official WhatsApp Cloud API messaging for {lead.customer_name} ({lead.mobile}).</CardDescription>
         </div>
@@ -211,7 +211,7 @@ export function WhatsAppPanel({
                 key={m.id}
                 className={`max-w-[85%] rounded-lg border p-2.5 text-xs ${
                   m.direction === 'outgoing'
-                    ? 'ml-auto border-emerald-200 bg-emerald-50 text-slate-900'
+                    ? 'ml-auto border-emerald-200 bg-emerald-50 text-foreground'
                     : 'mr-auto border-border bg-card text-foreground'
                 }`}
               >
@@ -219,7 +219,7 @@ export function WhatsAppPanel({
                 <div className="mt-1 flex items-center justify-between gap-3 text-[10px] text-muted-foreground">
                   <span>{m.employee_name || (m.direction === 'incoming' ? 'Customer' : 'Staff')} · {new Date(m.created_at).toLocaleString('en-IN')}</span>
                   <span className="inline-flex items-center gap-1 font-medium capitalize">
-                    {m.status === 'read' || m.status === 'delivered' ? <CheckCheck className="h-3 w-3 text-emerald-600" /> : null}
+                    {m.status === 'read' || m.status === 'delivered' ? <CheckCheck className="h-3 w-3 text-[#16875D] dark:text-[#2DBF91]" /> : null}
                     {m.status}
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export function WhatsAppPanel({
 
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] text-muted-foreground">Messages are only sent after your approval.</span>
-          <Button onClick={handleSend} disabled={sending || !optIn || !draft.trim()} className="bg-emerald-600 text-white hover:bg-emerald-700">
+          <Button onClick={handleSend} disabled={sending || !optIn || !draft.trim()} className="bg-[#16875D] text-white hover:bg-[#0B3D2E]">
             {sending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
             Send WhatsApp
           </Button>

@@ -10,8 +10,13 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans',
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Vidhata Finance — Operating System for Indian DSA Loan Agencies',
-  description: 'Multi-tenant fintech SaaS platform for Indian DSA agencies: lead CRM, AI loan eligibility matching, lender policy database, team tracking, commission reconciliation, and business analytics.',
+  title: 'VITTVEDA — Enterprise Fintech Operating System for Indian DSA Loan Agencies',
+  description: 'Modern fintech SaaS platform for Indian DSA agencies: lead CRM, automatic lead capture, AI loan eligibility matching, lender policy database, WhatsApp automation, team tracking, commission reconciliation, and business analytics.',
+  icons: {
+    icon: '/assets/aistudio/image_9b409e9f.png',
+    apple: '/assets/aistudio/image_9b409e9f.png',
+  },
+  themeColor: '#0B3D2E',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

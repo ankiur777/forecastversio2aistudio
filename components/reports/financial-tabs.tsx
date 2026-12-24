@@ -140,7 +140,7 @@ export function CacTab({ data, onRefresh }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Lead Source</TableHead>
                 <TableHead className="text-right">Expense</TableHead>
                 <TableHead className="text-right">Leads</TableHead>
@@ -175,7 +175,7 @@ export function CacTab({ data, onRefresh }: Props) {
           <CardContent className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50">
+                <TableRow className="bg-muted/40">
                   <TableHead>Month</TableHead>
                   <TableHead>Source</TableHead>
                   <TableHead>Type</TableHead>
@@ -301,14 +301,14 @@ export function BranchesTab({ data, onRefresh, onDrilldown }: Props) {
           {rows.length === 0 ? <NoDataNote /> : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rows}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                 <Tooltip formatter={(val: number) => inr(val)} />
                 <Bar
                   dataKey="disbursement_amount"
                   name="Disbursed Amount"
-                  fill="#0f172a"
+                  fill="#0B3D2E"
                   radius={[4, 4, 0, 0]}
                   onClick={(e) => e?.name && onDrilldown({ title: `Branch: ${e.name}`, key: 'branch_name', value: e.name })}
                   className="cursor-pointer"
@@ -324,7 +324,7 @@ export function BranchesTab({ data, onRefresh, onDrilldown }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Branch</TableHead>
                 <TableHead>City</TableHead>
                 <TableHead className="text-right">Staff</TableHead>
@@ -344,7 +344,7 @@ export function BranchesTab({ data, onRefresh, onDrilldown }: Props) {
               ) : rows.map((b) => (
                 <TableRow
                   key={b.id}
-                  className="cursor-pointer hover:bg-slate-50"
+                  className="cursor-pointer hover:bg-accent/50"
                   onClick={() => onDrilldown({ title: `Branch: ${b.name}`, key: 'branch_name', value: b.name })}
                 >
                   <TableCell className="font-medium">{b.name} {b.code ? <span className="text-xs text-muted-foreground">({b.code})</span> : null}</TableCell>
@@ -455,10 +455,10 @@ export function SubDsasTab({ data, onRefresh }: Props) {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
         {[
           { label: 'Business Generated', value: inr(sub.total_business_generated) },
-          { label: 'Bank Comm Received', value: inr(sub.total_commission_received), cls: 'text-emerald-700' },
+          { label: 'Bank Comm Received', value: inr(sub.total_commission_received), cls: 'text-[#16875D] dark:text-[#2DBF91]' },
           { label: 'Sub-DSA Payable', value: inr(sub.total_commission_payable), cls: 'text-amber-700' },
           { label: 'Other Expenses', value: inr(sub.total_expenses) },
-          { label: 'Net Profit', value: inr(sub.net_profit), cls: sub.net_profit < 0 ? 'text-red-700' : 'text-emerald-700' },
+          { label: 'Net Profit', value: inr(sub.net_profit), cls: sub.net_profit < 0 ? 'text-red-700' : 'text-[#16875D] dark:text-[#2DBF91]' },
           { label: 'Profit Margin', value: pctStr(sub.profit_margin_pct) },
         ].map((k) => (
           <Card key={k.label}>
@@ -521,14 +521,14 @@ export function SubDsasTab({ data, onRefresh }: Props) {
           {sub.by_dsa.length === 0 ? <NoDataNote /> : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={sub.by_dsa}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                 <Tooltip formatter={(val: number) => inr(val)} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="bank_commission_received" name="Bank Comm" fill="#1e40af" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="sub_dsa_commission_payable" name="Payable" fill="#d97706" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="net_profit" name="Net Profit" fill="#059669" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="bank_commission_received" name="Bank Comm" fill="#0B3D2E" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="sub_dsa_commission_payable" name="Payable" fill="#D99A32" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="net_profit" name="Net Profit" fill="#2DBF91" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -540,7 +540,7 @@ export function SubDsasTab({ data, onRefresh }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Sub-DSA</TableHead>
                 <TableHead>Manager</TableHead>
                 <TableHead className="text-right">Apps</TableHead>
@@ -565,10 +565,10 @@ export function SubDsasTab({ data, onRefresh }: Props) {
                   <TableCell className="text-right">{d.sanctions}</TableCell>
                   <TableCell className="text-right">{d.disbursements}</TableCell>
                   <TableCell className="text-right">{inr(d.disbursement_amount)}</TableCell>
-                  <TableCell className="text-right text-blue-700">{inr(d.bank_commission_received)}</TableCell>
+                  <TableCell className="text-right font-mono tabular-nums text-[#16875D] dark:text-[#2DBF91]">{inr(d.bank_commission_received)}</TableCell>
                   <TableCell className="text-right text-amber-700">{inr(d.sub_dsa_commission_payable)}</TableCell>
                   <TableCell className="text-right">{inr(d.other_expenses)}</TableCell>
-                  <TableCell className={`text-right font-semibold ${d.net_profit < 0 ? 'text-red-600' : 'text-emerald-700'}`}>{inr(d.net_profit)}</TableCell>
+                  <TableCell className={`text-right font-semibold ${d.net_profit < 0 ? 'text-red-600' : 'text-[#16875D] dark:text-[#2DBF91]'}`}>{inr(d.net_profit)}</TableCell>
                   <TableCell className="text-right">{pctStr(d.profit_margin_pct)}</TableCell>
                 </TableRow>
               ))}
@@ -680,7 +680,7 @@ export function PermissionsTab() {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead className="min-w-[160px]">User</TableHead>
                 {PERM_KEYS.map((k) => (
                   <TableHead key={k.key} className="text-center text-[11px]">{k.label}</TableHead>

@@ -205,7 +205,7 @@ function ManagementDashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Management Dashboard</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Management Dashboard</h1>
           <p className="text-sm text-muted-foreground">Company-wide performance from real CRM activity — updated live.</p>
         </div>
         <div className="flex gap-2">
@@ -218,7 +218,7 @@ function ManagementDashboard() {
               <SelectItem value="yearly">Yearly</SelectItem>
             </SelectContent>
           </Select>
-          <button onClick={exportCsv} className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-slate-50">
+          <button onClick={exportCsv} className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-accent/50">
             <Download className="h-4 w-4" /> Export CSV
           </button>
         </div>
@@ -235,7 +235,7 @@ function ManagementDashboard() {
           { href: '/tasks', label: 'Tasks' },
           { href: '/settings', label: 'System Settings' },
         ].map(link => (
-          <Link key={link.href} href={link.href} className="rounded-md border bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+          <Link key={link.href} href={link.href} className="rounded-md border bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-accent/50">
             {link.label}
           </Link>
         ))}
@@ -278,9 +278,9 @@ function ManagementDashboard() {
                 <span className="text-xs text-muted-foreground">{k.pct}% · {k.remaining} left</span>
                 <Badge className={
                   k.status === 'Target Achieved' ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100'
-                  : k.status === 'On Track' ? 'bg-blue-100 text-blue-700 hover:bg-blue-100'
+                  : k.status === 'On Track' ? 'bg-[#E5F7F0] text-[#0B3D2E] hover:bg-[#E5F7F0] dark:bg-[#2DBF91]/15 dark:text-[#86E6C6]'
                   : k.status === 'Behind Target' ? 'bg-amber-100 text-amber-800 hover:bg-amber-100'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-100'
+                  : 'bg-muted text-slate-600 hover:bg-muted'
                 }>{k.status}</Badge>
               </div>
             </div>
@@ -317,7 +317,7 @@ function ManagementDashboard() {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>#</TableHead>
                 <TableHead>Salesperson</TableHead>
                 <TableHead>Leads</TableHead>
@@ -357,7 +357,7 @@ function ManagementDashboard() {
                     <span className="text-xs text-muted-foreground">{p.targetPct}%</span>
                   </TableCell>
                   <TableCell>
-                    <Badge className={p.member.is_active ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100' : 'bg-slate-100 text-slate-600 hover:bg-slate-100'}>
+                    <Badge className={p.member.is_active ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100' : 'bg-muted text-slate-600 hover:bg-muted'}>
                       {p.member.is_active ? 'Active' : 'Inactive'}
                     </Badge>
                   </TableCell>

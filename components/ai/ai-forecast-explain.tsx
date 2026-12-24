@@ -47,7 +47,7 @@ export function AiForecastExplain({ profile }: { profile: CustomerProfile }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4 w-4 text-[#2563EB]" />
+              <Sparkles className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
               AI Eligibility &amp; Lender Explanation
             </CardTitle>
             <CardDescription className="text-xs">
@@ -56,11 +56,11 @@ export function AiForecastExplain({ profile }: { profile: CustomerProfile }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => run('eligibility')}>
-              {busy === 'eligibility' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Scale className="mr-1.5 h-3.5 w-3.5 text-[#0F9D91]" />}
+              {busy === 'eligibility' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Scale className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />}
               Explain Eligibility
             </Button>
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => run('lenders')}>
-              {busy === 'lenders' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Landmark className="mr-1.5 h-3.5 w-3.5 text-[#2563EB]" />}
+              {busy === 'lenders' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Landmark className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />}
               Explain Lender Matches
             </Button>
           </div>

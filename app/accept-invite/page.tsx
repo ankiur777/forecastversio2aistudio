@@ -56,7 +56,7 @@ function AcceptInviteInner() {
     return (
       <Card className="mx-auto my-12 max-w-md text-center">
         <CardHeader>
-          <CheckCircle2 className="mx-auto mb-2 h-10 w-10 text-emerald-600" />
+          <CheckCircle2 className="mx-auto mb-2 h-10 w-10 text-[#16875D] dark:text-[#2DBF91]" />
           <CardTitle>Password Activated</CardTitle>
           <CardDescription>
             Your account <span className="font-mono font-semibold">{done.login_id}</span> is ready.
@@ -77,7 +77,7 @@ function AcceptInviteInner() {
     <div className="mx-auto max-w-md py-8">
       <Card>
         <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-[#16875D] dark:text-[#2DBF91]">
             <KeyRound className="h-6 w-6" />
           </div>
           <CardTitle>Activate Account / Reset Password</CardTitle>
@@ -98,7 +98,7 @@ function AcceptInviteInner() {
               <Input id="inv-cfm" type="password" required minLength={8} value={confirm} onChange={e => setConfirm(e.target.value)} />
             </div>
             {error ? <p className="rounded-md bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p> : null}
-            <Button type="submit" disabled={submitting} className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+            <Button type="submit" disabled={submitting} className="w-full bg-[#16875D] text-white hover:bg-[#0B3D2E]">
               {submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Save Password &amp; Activate
             </Button>

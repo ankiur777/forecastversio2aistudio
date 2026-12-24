@@ -115,7 +115,7 @@ function AttendanceInner() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Attendance Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Attendance Management</h1>
           <p className="text-sm text-muted-foreground">
             {isOwner ? 'View and manage daily attendance across all employees.' : 'Track your daily check-in, check-out, and working hours.'}
           </p>
@@ -127,13 +127,13 @@ function AttendanceInner() {
         <Card className="border-primary/20 bg-primary/5">
           <CardContent className="flex flex-wrap items-center justify-between gap-4 py-4">
             <div>
-              <div className="text-sm font-semibold text-slate-900">Today ({today})</div>
+              <div className="text-sm font-semibold text-foreground">Today ({today})</div>
               <div className="text-xs text-muted-foreground">
                 Check-in: {fmtTime(myToday?.check_in_at || null)} · Check-out: {fmtTime(myToday?.check_out_at || null)} · Hours: {myToday?.working_hours ?? '—'}
               </div>
             </div>
             <div className="flex gap-2">
-              <Button disabled={acting || Boolean(myToday?.check_in_at)} onClick={() => punch('check_in')} className="bg-emerald-600 text-white hover:bg-emerald-700">
+              <Button disabled={acting || Boolean(myToday?.check_in_at)} onClick={() => punch('check_in')} className="bg-[#16875D] text-white hover:bg-[#0B3D2E]">
                 <LogIn className="mr-2 h-4 w-4" /> Check In
               </Button>
               <Button disabled={acting || !myToday?.check_in_at || Boolean(myToday?.check_out_at)} variant="outline" onClick={() => punch('check_out')}>
@@ -178,14 +178,14 @@ function AttendanceInner() {
       )}
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Clock className="h-4 w-4 text-emerald-600" /> Attendance Log ({month})</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Clock className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> Attendance Log ({month})</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           {loading ? (
             <div className="py-12 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" /></div>
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50">
+                <TableRow className="bg-muted/40">
                   <TableHead>Date</TableHead>
                   {isOwner ? <TableHead>Employee</TableHead> : null}
                   <TableHead>Check-In</TableHead>
@@ -214,7 +214,7 @@ function AttendanceInner() {
                       <Badge className={
                         r.status === 'Present' ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100'
                         : r.status === 'Half Day' ? 'bg-amber-100 text-amber-800 hover:bg-amber-100'
-                        : r.status === 'Leave' ? 'bg-blue-100 text-blue-700 hover:bg-blue-100'
+                        : r.status === 'Leave' ? 'bg-[#E5F7F0] text-[#0B3D2E] hover:bg-[#E5F7F0] dark:bg-[#2DBF91]/15 dark:text-[#86E6C6]'
                         : 'bg-red-100 text-red-700 hover:bg-red-100'
                       }>{r.status}</Badge>
                     </TableCell>

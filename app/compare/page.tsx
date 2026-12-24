@@ -53,7 +53,7 @@ export default function ComparePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Loan Comparison</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Loan Comparison</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Compare published rates across all lenders for a product, amount and tenure. Estimated
           EMI uses the midpoint of each lender&apos;s advertised rate band.
@@ -99,7 +99,7 @@ export default function ComparePage() {
       <div className="overflow-x-auto rounded-xl border bg-white">
         <Table>
           <TableHeader>
-            <TableRow className="bg-slate-50">
+            <TableRow className="bg-muted/40">
               <TableHead>Lender</TableHead>
               <TableHead>Category</TableHead>
               <TableHead>Interest Band</TableHead>
@@ -135,9 +135,9 @@ export default function ComparePage() {
                   applyCheck && ['broken', 'soft_404', 'unreachable', 'domain_mismatch'].includes(applyCheck.status)
                 );
                 return (
-                  <TableRow key={o.product.id} className="hover:bg-slate-50/60">
+                  <TableRow key={o.product.id} className="hover:bg-accent/50/60">
                     <TableCell>
-                      <div className="font-medium text-slate-900">{o.lender.brand_name || o.lender.legal_name}</div>
+                      <div className="font-medium text-foreground">{o.lender.brand_name || o.lender.legal_name}</div>
                       <div className="text-xs text-muted-foreground">{o.lender.legal_name}</div>
                     </TableCell>
                     <TableCell className="text-sm">{o.lender.category}</TableCell>
@@ -176,7 +176,7 @@ export default function ComparePage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Scale className="h-4 w-4 text-emerald-600" /> How to read this table
+            <Scale className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> How to read this table
           </CardTitle>
           <CardDescription>
             Rates shown are each lender&apos;s published range; your final rate depends on credit

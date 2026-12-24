@@ -184,7 +184,7 @@ export default function CustomerProfilePage() {
           <Button variant="ghost" size="sm" onClick={() => router.push('/crm/leads')} className="mb-1 -ml-2">
             <ArrowLeft className="mr-1 h-4 w-4" /> All Leads
           </Button>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">{lead.customer_name}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">{lead.customer_name}</h1>
           <p className="text-sm text-muted-foreground">
             {lead.mobile} · {lead.city || '—'}, {lead.state || '—'} · Source: {lead.lead_source}
           </p>
@@ -203,7 +203,7 @@ export default function CustomerProfilePage() {
               <FileUp className="mr-2 h-4 w-4" /> Upload &amp; Forecast
             </a>
           </Button>
-          <Button asChild size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700">
+          <Button asChild size="sm" className="bg-[#16875D] text-white hover:bg-[#0B3D2E]">
             <a href={`/calculators?lead=${lead.id}&calc=home-eligibility`}>
               <Wallet className="mr-2 h-4 w-4" /> Open Loan Calculators
             </a>
@@ -447,7 +447,7 @@ function CallsTab({
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Total Calls</div><div className="text-lg font-bold">{calls.length}</div></div>
-          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Connected</div><div className="text-lg font-bold text-emerald-700">{connected}</div></div>
+          <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Connected</div><div className="text-lg font-bold text-[#16875D] dark:text-[#2DBF91]">{connected}</div></div>
           <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Missed / Unanswered</div><div className="text-lg font-bold text-amber-700">{missed}</div></div>
           <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Last Contact</div><div className="text-xs font-semibold">{latest ? new Date(latest.call_date).toLocaleDateString('en-IN') : '—'}</div></div>
           <div className="rounded-lg border p-2.5"><div className="text-[11px] text-muted-foreground">Next Follow-up</div><div className="text-xs font-semibold">{nextFollowup?.next_follow_up_date ? new Date(nextFollowup.next_follow_up_date).toLocaleDateString('en-IN') : '—'}</div></div>

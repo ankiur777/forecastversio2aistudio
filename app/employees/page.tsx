@@ -259,7 +259,7 @@ function EmployeesInner() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Employee Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Employee Management</h1>
           <p className="text-sm text-muted-foreground">
             Create employee logins (VF-EMP-001+), assign teams &amp; reporting managers, reset passwords, and preserve full history on deactivation.
           </p>
@@ -271,7 +271,7 @@ function EmployeesInner() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Total Accounts</div><div className="text-2xl font-bold">{employees.length}</div></CardContent></Card>
-        <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Active / Invited</div><div className="text-2xl font-bold text-emerald-700">{activeCount}</div></CardContent></Card>
+        <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Active / Invited</div><div className="text-2xl font-bold text-[#16875D] dark:text-[#2DBF91]">{activeCount}</div></CardContent></Card>
         <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Inactive / Suspended</div><div className="text-2xl font-bold text-slate-600">{employees.length - activeCount}</div></CardContent></Card>
         <Card><CardContent className="py-3"><div className="text-xs text-muted-foreground">Teams</div><div className="text-2xl font-bold">{teams.length}</div></CardContent></Card>
       </div>
@@ -290,7 +290,7 @@ function EmployeesInner() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50">
+                <TableRow className="bg-muted/40">
                   <TableHead>Employee / Login ID</TableHead>
                   <TableHead>Role &amp; Designation</TableHead>
                   <TableHead>Team / Manager</TableHead>
@@ -309,7 +309,7 @@ function EmployeesInner() {
                   return (
                     <TableRow key={emp.out_id}>
                       <TableCell>
-                        <div className="font-medium text-slate-900">{emp.out_name || 'Main Admin'}</div>
+                        <div className="font-medium text-foreground">{emp.out_name || 'Main Admin'}</div>
                         <div className="font-mono text-xs text-primary">{emp.out_login_id}</div>
                       </TableCell>
                       <TableCell>
@@ -333,8 +333,8 @@ function EmployeesInner() {
                       <TableCell>
                         <Badge className={
                           emp.out_account_status === 'Active' ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-100'
-                          : emp.out_account_status === 'Invited' ? 'bg-blue-100 text-blue-700 hover:bg-blue-100'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-100'
+                          : emp.out_account_status === 'Invited' ? 'bg-[#E5F7F0] text-[#0B3D2E] hover:bg-[#E5F7F0] dark:bg-[#2DBF91]/15 dark:text-[#86E6C6]'
+                          : 'bg-muted text-slate-600 hover:bg-muted'
                         }>
                           {emp.out_account_status}
                         </Badge>
@@ -353,7 +353,7 @@ function EmployeesInner() {
                                 <KeyRound className="mr-1 h-3 w-3" /> Reset PW
                               </Button>
                               {emp.out_account_status === 'Inactive' || emp.out_account_status === 'Suspended' ? (
-                                <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-emerald-700" onClick={() => changeStatus(emp, 'activate')}>
+                                <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-[#16875D] dark:text-[#2DBF91]" onClick={() => changeStatus(emp, 'activate')}>
                                   <UserCheck className="mr-1 h-3 w-3" /> Activate
                                 </Button>
                               ) : (
@@ -387,7 +387,7 @@ function EmployeesInner() {
           ) : auditLogs.slice(0, 12).map(log => (
             <div key={log.id} className="flex flex-wrap items-center justify-between border-b py-1.5 last:border-0">
               <span>
-                <span className="font-medium text-slate-900">{log.action}</span>
+                <span className="font-medium text-foreground">{log.action}</span>
                 {log.entity_id ? <span className="ml-2 font-mono text-primary">{log.entity_id}</span> : null}
                 <span className="ml-2 text-muted-foreground">by {log.actor_login_id || 'system'}</span>
               </span>
@@ -552,7 +552,7 @@ function EmployeesInner() {
                 }
               }}
             >
-              {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> : <Copy className="h-4 w-4" />}
             </Button>
           </div>
         </DialogContent>

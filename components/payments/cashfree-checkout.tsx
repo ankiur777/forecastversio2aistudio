@@ -254,7 +254,7 @@ export function CashfreeCheckout({
             </div>
             {!loadingConfig && gateway ? (
               <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 font-mono text-[11px] font-medium uppercase text-foreground">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#0F9D91]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />
                 {gateway.environment === 'production' ? 'Live' : 'Sandbox'}
               </span>
             ) : null}
@@ -414,7 +414,7 @@ export function CashfreeCheckout({
             <Button
               type="submit"
               disabled={submitting || loadingConfig || (gateway !== null && !gateway.configured)}
-              className="h-11 w-full bg-[#10233F] text-sm font-semibold text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+              className="h-11 w-full bg-[#0B3D2E] text-sm font-semibold text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]"
             >
               {submitting ? (
                 <>
@@ -474,7 +474,7 @@ export function CashfreeCheckout({
               </div>
               <div className="flex items-center justify-between border-t border-border pt-2.5 text-sm font-bold">
                 <span className="text-foreground">Total Payable</span>
-                <span className="font-mono tabular-nums text-[#10233F] dark:text-[#60A5FA]">
+                <span className="font-mono tabular-nums text-[#0B3D2E] dark:text-[#E5F7F0] dark:text-[#2DBF91]">
                   {summary.total !== null ? formatINR(summary.total) : '—'}
                 </span>
               </div>
@@ -488,19 +488,19 @@ export function CashfreeCheckout({
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-2.5 text-xs text-muted-foreground">
             <div className="flex items-center gap-2 rounded-md border border-border bg-muted/20 px-2.5 py-2">
-              <Smartphone className="h-3.5 w-3.5 text-[#0F9D91]" />
+              <Smartphone className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />
               <span>UPI / QR</span>
             </div>
             <div className="flex items-center gap-2 rounded-md border border-border bg-muted/20 px-2.5 py-2">
-              <CreditCard className="h-3.5 w-3.5 text-[#2563EB]" />
+              <CreditCard className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />
               <span>Debit &amp; Credit Cards</span>
             </div>
             <div className="flex items-center gap-2 rounded-md border border-border bg-muted/20 px-2.5 py-2">
-              <Building2 className="h-3.5 w-3.5 text-[#10233F] dark:text-slate-300" />
+              <Building2 className="h-3.5 w-3.5 text-[#0B3D2E] dark:text-[#E5F7F0] dark:text-slate-300" />
               <span>Net Banking</span>
             </div>
             <div className="flex items-center gap-2 rounded-md border border-border bg-muted/20 px-2.5 py-2">
-              <Wallet className="h-3.5 w-3.5 text-[#0F9D91]" />
+              <Wallet className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />
               <span>Supported Wallets</span>
             </div>
           </CardContent>

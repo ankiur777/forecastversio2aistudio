@@ -257,7 +257,7 @@ export function AdminPaymentsDashboard() {
         <div className="flex flex-wrap items-center gap-2">
           {data ? (
             <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#0F9D91]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />
               {data.environment} {data.gateway_configured ? '· Ready' : '· Unconfigured'}
             </span>
           ) : null}

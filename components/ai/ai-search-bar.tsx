@@ -66,7 +66,7 @@ export function AiSearchBar({ compact = false }: { compact?: boolean }) {
     <Card className="border-border">
       <CardHeader className={compact ? 'pb-3' : undefined}>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Sparkles className="h-4 w-4 text-[#2563EB]" />
+          <Sparkles className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
           Natural Language CRM Search
         </CardTitle>
         <CardDescription className="text-xs">
@@ -87,7 +87,7 @@ export function AiSearchBar({ compact = false }: { compact?: boolean }) {
           <Button
             type="submit"
             disabled={loading}
-            className="bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+            className="bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]"
           >
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Search className="mr-2 h-4 w-4" />}
             Search
@@ -103,7 +103,7 @@ export function AiSearchBar({ compact = false }: { compact?: boolean }) {
                 setQuery(ex);
                 runSearch(ex);
               }}
-              className="rounded-md border border-border bg-muted/40 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-[#2563EB]/40 hover:text-foreground"
+              className="rounded-md border border-border bg-muted/40 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-[#2DBF91]/50 hover:text-foreground"
             >
               {ex}
             </button>
@@ -124,7 +124,7 @@ export function AiSearchBar({ compact = false }: { compact?: boolean }) {
                 <span className="ml-2 font-mono text-muted-foreground">({result.total} result{result.total === 1 ? '' : 's'})</span>
               </div>
               <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#0F9D91]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />
                 {result.scope_note}
               </span>
             </div>
@@ -155,7 +155,7 @@ export function AiSearchBar({ compact = false }: { compact?: boolean }) {
                         <td className="py-2 pr-3"><Badge variant="outline" className="text-[10px]">{a.application_status}</Badge></td>
                         <td className="py-2 pr-3 text-right font-mono tabular-nums">{a.pending_days}d</td>
                         <td className="py-2 text-right">
-                          <Link href={`/crm/leads/${a.lead_id}`} className="inline-flex items-center text-[11px] font-medium text-[#2563EB] hover:underline">
+                          <Link href={`/crm/leads/${a.lead_id}`} className="inline-flex items-center text-[11px] font-medium text-[#16875D] dark:text-[#2DBF91] hover:underline">
                             Open <ArrowRight className="ml-1 h-3 w-3" />
                           </Link>
                         </td>
@@ -191,7 +191,7 @@ export function AiSearchBar({ compact = false }: { compact?: boolean }) {
                         <td className="py-2 pr-3 text-muted-foreground">{l.status}</td>
                         <td className="py-2 pr-3 font-mono text-[11px] text-muted-foreground">{l.next_follow_up_date || '—'}</td>
                         <td className="py-2 text-right">
-                          <Link href={`/crm/leads/${l.id}`} className="inline-flex items-center text-[11px] font-medium text-[#2563EB] hover:underline">
+                          <Link href={`/crm/leads/${l.id}`} className="inline-flex items-center text-[11px] font-medium text-[#16875D] dark:text-[#2DBF91] hover:underline">
                             View <ArrowRight className="ml-1 h-3 w-3" />
                           </Link>
                         </td>

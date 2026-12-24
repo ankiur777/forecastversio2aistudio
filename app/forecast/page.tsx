@@ -356,7 +356,7 @@ function ForecastPageInner() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">New Loan Forecast</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">New Loan Forecast</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Enter the customer&apos;s details to forecast matching lenders, eligibility and estimated EMIs.
         </p>
@@ -376,14 +376,14 @@ function ForecastPageInner() {
           className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
             entryMode === 'manual'
               ? 'border-primary bg-primary/5 ring-1 ring-primary/20'
-              : 'border-slate-200 bg-white hover:border-slate-300'
+              : 'border-border bg-white hover:border-input'
           }`}
         >
-          <div className={`rounded-lg p-2 ${entryMode === 'manual' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600'}`}>
+          <div className={`rounded-lg p-2 ${entryMode === 'manual' ? 'bg-primary text-white' : 'bg-muted text-slate-600'}`}>
             <ClipboardEdit className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-semibold text-slate-900">
+            <div className="text-sm font-semibold text-foreground">
               Option A: Fill Customer Details Manually
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -398,14 +398,14 @@ function ForecastPageInner() {
           className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
             entryMode === 'upload'
               ? 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-500/20'
-              : 'border-slate-200 bg-white hover:border-slate-300'
+              : 'border-border bg-white hover:border-input'
           }`}
         >
-          <div className={`rounded-lg p-2 ${entryMode === 'upload' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
+          <div className={`rounded-lg p-2 ${entryMode === 'upload' ? 'bg-[#16875D] text-white' : 'bg-muted text-slate-600'}`}>
             <FileUp className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-semibold text-slate-900">
+            <div className="text-sm font-semibold text-foreground">
               Option B: Upload Documents &amp; Auto-Fill Details
             </div>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -440,7 +440,7 @@ function ForecastPageInner() {
             <CardHeader className="pb-3">
               <CardTitle className="flex flex-wrap items-center justify-between gap-2 text-base text-emerald-950">
                 <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                  <CheckCircle2 className="h-5 w-5 text-[#16875D] dark:text-[#2DBF91]" />
                   Auto-Fill Ready — {mappedCount} field{mappedCount === 1 ? '' : 's'} populated in existing form
                 </span>
                 <span className="flex items-center gap-1.5 text-xs font-normal text-emerald-800">
@@ -460,17 +460,17 @@ function ForecastPageInner() {
 
               <div className="flex flex-wrap gap-2">
                 {extraction.extracted_fields.pan_masked ? (
-                  <Badge variant="outline" className="bg-white text-slate-800">
+                  <Badge variant="outline" className="bg-white text-foreground">
                     PAN: {extraction.extracted_fields.pan_masked}
                   </Badge>
                 ) : null}
                 {extraction.extracted_fields.aadhaar_masked ? (
-                  <Badge variant="outline" className="bg-white text-slate-800">
+                  <Badge variant="outline" className="bg-white text-foreground">
                     Aadhaar: {extraction.extracted_fields.aadhaar_masked}
                   </Badge>
                 ) : null}
                 {extraction.extracted_fields.bank_account_masked ? (
-                  <Badge variant="outline" className="bg-white text-slate-800">
+                  <Badge variant="outline" className="bg-white text-foreground">
                     Bank A/C: {extraction.extracted_fields.bank_account_masked}
                   </Badge>
                 ) : null}
@@ -486,7 +486,7 @@ function ForecastPageInner() {
                   {extraction.documents.map((doc, idx) => (
                     <div key={`${doc.file_name}-${idx}`} className="rounded-lg border border-emerald-200/70 bg-white p-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate font-medium text-slate-800">{doc.file_name}</span>
+                        <span className="truncate font-medium text-foreground">{doc.file_name}</span>
                         <Badge variant="outline" className="shrink-0 text-[10px]">
                           {doc.detected_type}
                         </Badge>
@@ -498,7 +498,7 @@ function ForecastPageInner() {
               ) : null}
 
               {extraction.extracted_fields.bank_transaction_summary ? (
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-700">
+                <div className="rounded-lg border border-border bg-white p-2.5 text-slate-700">
                   <span className="font-semibold">Bank Transaction Summary: </span>
                   {extraction.extracted_fields.bank_transaction_summary}
                 </div>
@@ -534,7 +534,7 @@ function ForecastPageInner() {
                   return (
                     <div key={conflict.field} className="rounded-lg border border-amber-200 bg-white p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-slate-900">{conflict.label}</span>
+                        <span className="font-semibold text-foreground">{conflict.label}</span>
                         {chosen ? (
                           <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">
                             Confirmed: {chosen}
@@ -570,7 +570,7 @@ function ForecastPageInner() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-white p-4 shadow-sm">
             <div>
-              <div className="text-sm font-semibold text-slate-900">Ready to run the existing forecasting engine?</div>
+              <div className="text-sm font-semibold text-foreground">Ready to run the existing forecasting engine?</div>
               <p className="text-xs text-muted-foreground">
                 Validates all required fields and submits the exact same customer profile to the existing bank matching &amp; scoring engine.
               </p>
@@ -579,7 +579,7 @@ function ForecastPageInner() {
               type="button"
               onClick={analyse}
               disabled={analysing || dataLoading}
-              className="bg-emerald-600 px-6 text-white hover:bg-emerald-700"
+              className="bg-[#16875D] px-6 text-white hover:bg-[#0B3D2E]"
             >
               {analysing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <SearchCheck className="mr-2 h-4 w-4" />}
               {analysing ? 'Forecasting...' : 'START LOAN FORECASTING'}
@@ -595,7 +595,7 @@ function ForecastPageInner() {
               key={label}
               onClick={() => (i < step || autoFillApplied) && setStep(i)}
               className={`flex min-w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                i === step ? 'bg-primary text-white' : i < step || autoFillApplied ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500'
+                i === step ? 'bg-primary text-white' : i < step || autoFillApplied ? 'bg-emerald-50 text-[#16875D] dark:text-[#2DBF91] hover:bg-emerald-100' : 'bg-muted text-slate-500'
               }`}
             >
               <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${i === step ? 'bg-white/20' : 'bg-black/5'}`}>
@@ -1004,7 +1004,7 @@ function ForecastPageInner() {
             </Button>
             <div className="flex flex-wrap items-center gap-2">
               {autoFillApplied && step < STEPS.length - 1 ? (
-                <Button onClick={analyse} disabled={analysing || dataLoading} className="bg-emerald-600 text-white hover:bg-emerald-700">
+                <Button onClick={analyse} disabled={analysing || dataLoading} className="bg-[#16875D] text-white hover:bg-[#0B3D2E]">
                   {analysing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <SearchCheck className="mr-2 h-4 w-4" />}
                   {analysing ? 'Forecasting...' : 'START LOAN FORECASTING'}
                 </Button>
@@ -1014,7 +1014,7 @@ function ForecastPageInner() {
                   Next <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               ) : (
-                <Button onClick={analyse} disabled={analysing || dataLoading} className="bg-emerald-600 text-white hover:bg-emerald-700">
+                <Button onClick={analyse} disabled={analysing || dataLoading} className="bg-[#16875D] text-white hover:bg-[#0B3D2E]">
                   {analysing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <SearchCheck className="mr-2 h-4 w-4" />}
                   {analysing ? 'Analysing...' : autoFillApplied ? 'START LOAN FORECASTING' : 'ANALYSE CUSTOMER PROFILE'}
                 </Button>

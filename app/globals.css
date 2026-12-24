@@ -4,78 +4,122 @@
 
 @layer base {
   :root {
-    --background: 216 45% 98%;
-    --foreground: 220 38% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 38% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 38% 15%;
-    --primary: 216 59% 15%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 214 35% 94%;
-    --secondary-foreground: 216 59% 15%;
-    --muted: 214 32% 94%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 214 35% 94%;
-    --accent-foreground: 220 38% 15%;
-    --destructive: 0 68% 58%;
+    /* VITTVEDA Official Brand Palette */
+    --brand-forest: #0B3D2E;
+    --brand-forest-dark: #073629;
+    --brand-mint: #2DBF91;
+    --brand-mint-light: #E5F7F0;
+
+    --background: 140 20% 97%;          /* #F5F8F6 */
+    --foreground: 162 30% 13%;          /* #172B25 */
+    --card: 0 0% 100%;                  /* #FFFFFF */
+    --card-foreground: 162 30% 13%;     /* #172B25 */
+    --popover: 0 0% 100%;               /* #FFFFFF */
+    --popover-foreground: 162 30% 13%;  /* #172B25 */
+    --primary: 162 69% 14%;             /* #0B3D2E */
+    --primary-foreground: 0 0% 100%;    /* #FFFFFF */
+    --secondary: 157 55% 93%;           /* #E5F7F0 */
+    --secondary-foreground: 162 69% 14%;/* #0B3D2E */
+    --muted: 147 22% 94%;               /* soft mint-gray */
+    --muted-foreground: 148 6% 47%;     /* #718078 */
+    --accent: 157 55% 93%;              /* #E5F7F0 */
+    --accent-foreground: 162 69% 14%;   /* #0B3D2E */
+    --destructive: 0 64% 59%;           /* #D95353 */
     --destructive-foreground: 0 0% 100%;
-    --border: 215 28% 90%;
-    --input: 215 25% 86%;
-    --ring: 221 83% 53%;
-    --success: 156 76% 36%;
+    --border: 140 16% 91%;              /* #E6ECE8 */
+    --input: 145 16% 86%;
+    --ring: 161 62% 46%;                /* #2DBF91 */
+    --success: 158 72% 31%;             /* #16875D */
     --success-foreground: 0 0% 100%;
-    --warning: 36 80% 57%;
-    --warning-foreground: 220 38% 15%;
-    --chart-1: 221 83% 53%;
-    --chart-2: 175 83% 34%;
-    --chart-3: 216 59% 25%;
-    --chart-4: 36 80% 57%;
-    --chart-5: 156 76% 36%;
-    --radius: 0.5rem;
+    --warning: 37 69% 52%;              /* #D99A32 */
+    --warning-foreground: 162 30% 13%;
+    --chart-1: 162 69% 14%;             /* #0B3D2E */
+    --chart-2: 161 62% 46%;             /* #2DBF91 */
+    --chart-3: 158 72% 31%;             /* #16875D */
+    --chart-4: 37 69% 52%;              /* #D99A32 */
+    --chart-5: 148 6% 47%;              /* #718078 */
+    --radius: 0.625rem;
   }
 
   .dark {
-    --background: 220 49% 8%;
-    --foreground: 216 33% 96%;
-    --card: 219 48% 13%;
-    --card-foreground: 216 33% 96%;
-    --popover: 219 48% 13%;
-    --popover-foreground: 216 33% 96%;
-    --primary: 221 83% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 219 36% 19%;
-    --secondary-foreground: 216 33% 96%;
-    --muted: 219 36% 18%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 219 36% 20%;
-    --accent-foreground: 216 33% 96%;
-    --destructive: 0 68% 56%;
+    --brand-forest: #0B3D2E;
+    --brand-forest-dark: #073629;
+    --brand-mint: #2DBF91;
+    --brand-mint-light: #103A2D;
+
+    --background: 162 63% 6%;           /* #061A14 */
+    --foreground: 150 28% 95%;          /* #EFF5F2 */
+    --card: 162 65% 10%;                /* #092A20 */
+    --card-foreground: 150 28% 95%;
+    --popover: 162 64% 12%;             /* #0B3327 */
+    --popover-foreground: 150 28% 95%;
+    --primary: 161 62% 46%;             /* #2DBF91 */
+    --primary-foreground: 162 71% 8%;   /* #06241B */
+    --secondary: 162 52% 16%;
+    --secondary-foreground: 150 28% 95%;
+    --muted: 162 52% 14%;
+    --muted-foreground: 158 13% 63%;    /* #94ACA3 */
+    --accent: 162 50% 17%;
+    --accent-foreground: 150 28% 95%;
+    --destructive: 0 64% 58%;
     --destructive-foreground: 0 0% 100%;
-    --border: 218 32% 22%;
-    --input: 218 32% 24%;
-    --ring: 221 83% 58%;
-    --success: 156 68% 44%;
+    --border: 163 48% 18%;
+    --input: 163 42% 22%;
+    --ring: 161 62% 46%;
+    --success: 158 60% 42%;
     --success-foreground: 0 0% 100%;
-    --warning: 36 82% 58%;
-    --warning-foreground: 220 49% 8%;
-    --chart-1: 221 83% 60%;
-    --chart-2: 175 76% 42%;
-    --chart-3: 214 55% 68%;
-    --chart-4: 36 82% 58%;
-    --chart-5: 156 68% 44%;
+    --warning: 37 76% 56%;
+    --warning-foreground: 162 71% 8%;
+    --chart-1: 161 62% 46%;
+    --chart-2: 157 55% 70%;
+    --chart-3: 158 60% 42%;
+    --chart-4: 37 76% 56%;
+    --chart-5: 158 13% 63%;
   }
 
-  * { @apply border-border; }
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased selection:bg-[#E5F7F0] selection:text-[#0B3D2E] dark:selection:bg-[#2DBF91]/25 dark:selection:text-[#E5F7F0];
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Refined scrollbars for data tables and sidebar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.45);
   }
 }
 
 @layer utilities {
-  .tabular-nums { font-variant-numeric: tabular-nums; }
-  .text-balance { text-wrap: balance; }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .surface-card {
+    @apply rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(11,61,46,0.04)];
+  }
+  .sticky-table-header thead th {
+    @apply sticky top-0 z-10 bg-muted/85 backdrop-blur-sm;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

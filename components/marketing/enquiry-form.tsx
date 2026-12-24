@@ -52,8 +52,8 @@ export function EnquiryForm({
 
   if (submittedRef) {
     return (
-      <div className="rounded-lg border border-[#16A36A]/30 bg-[#16A36A]/5 p-6 text-center">
-        <CheckCircle2 className="mx-auto h-9 w-9 text-[#16A36A]" />
+      <div className="rounded-lg border border-[#16A36A]/30 bg-[#16875D]/5 p-6 text-center">
+        <CheckCircle2 className="mx-auto h-9 w-9 text-[#16875D] dark:text-[#2DBF91]" />
         <h3 className="mt-3 text-lg font-semibold text-foreground">Request received</h3>
         <p className="mt-1.5 text-sm text-muted-foreground">Thank you for reaching out. Our team will review your request and respond shortly.</p>
         <p className="mt-2 font-mono text-xs text-muted-foreground">Reference: {submittedRef}</p>
@@ -81,7 +81,7 @@ export function EnquiryForm({
       <div className="space-y-1.5"><Label htmlFor={`${enquiryType}-subject`}>Subject</Label><Input id={`${enquiryType}-subject`} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={subjectPlaceholder} /></div>
       <div className="space-y-1.5"><Label htmlFor={`${enquiryType}-message`}>{messageLabel}</Label><Textarea id={`${enquiryType}-message`} rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={messagePlaceholder} /></div>
       {error ? <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">{error}</p> : null}
-      <Button type="submit" disabled={submitting} className="w-full bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8] sm:w-auto sm:px-7">{submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}{submitLabel}</Button>
+      <Button type="submit" disabled={submitting} className="w-full bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82] sm:w-auto sm:px-7">{submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}{submitLabel}</Button>
     </form>
   );
 }

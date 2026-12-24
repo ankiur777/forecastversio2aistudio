@@ -52,10 +52,10 @@ export function OverviewTab({ data, onDrilldown }: Props) {
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {kpis.map((k) => (
-          <Card key={k.label} className="border-slate-200">
+          <Card key={k.label} className="border-border">
             <CardContent className="p-4">
               <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{k.label}</div>
-              <div className="mt-1 text-xl font-bold tracking-tight text-slate-900">{k.value}</div>
+              <div className="mt-1 text-xl font-bold tracking-tight text-foreground">{k.value}</div>
               <div className="mt-0.5 text-xs text-muted-foreground">{k.sub}</div>
             </CardContent>
           </Card>
@@ -74,14 +74,14 @@ export function OverviewTab({ data, onDrilldown }: Props) {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={topProducts}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                   <XAxis dataKey="category" tick={{ fontSize: 11 }} />
                   <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                   <Tooltip formatter={(val: number) => inr(val)} />
                   <Bar
                     dataKey="disbursement_amount"
                     name="Disbursed"
-                    fill="#0f172a"
+                    fill="#0B3D2E"
                     radius={[4, 4, 0, 0]}
                     onClick={(entry) => entry?.category && onDrilldown({ title: `Category: ${entry.category}`, key: 'loan_category', value: entry.category })}
                     className="cursor-pointer"
@@ -147,7 +147,7 @@ export function LeadSourcesTab({ data, onDrilldown }: Props) {
             {chartData.length === 0 ? <NoDataNote /> : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                   <XAxis dataKey="source" tick={{ fontSize: 10 }} angle={-20} textAnchor="end" height={55} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
@@ -155,7 +155,7 @@ export function LeadSourcesTab({ data, onDrilldown }: Props) {
                   <Bar
                     dataKey="leads"
                     name="Leads"
-                    fill="#1e40af"
+                    fill="#0B3D2E"
                     radius={[3, 3, 0, 0]}
                     onClick={(e) => e?.source && onDrilldown({ title: `Source: ${e.source}`, key: 'lead_source', value: e.source })}
                     className="cursor-pointer"
@@ -163,7 +163,7 @@ export function LeadSourcesTab({ data, onDrilldown }: Props) {
                   <Bar
                     dataKey="disbursements"
                     name="Disbursed"
-                    fill="#059669"
+                    fill="#2DBF91"
                     radius={[3, 3, 0, 0]}
                     onClick={(e) => e?.source && onDrilldown({ title: `Source: ${e.source}`, key: 'lead_source', value: e.source })}
                     className="cursor-pointer"
@@ -183,14 +183,14 @@ export function LeadSourcesTab({ data, onDrilldown }: Props) {
             {chartData.length === 0 ? <NoDataNote /> : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                   <XAxis type="number" tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                   <YAxis type="category" dataKey="source" width={115} tick={{ fontSize: 11 }} />
                   <Tooltip formatter={(val: number) => inr(val)} />
                   <Bar
                     dataKey="disbursement_amount"
                     name="Disbursement Amount"
-                    fill="#0f172a"
+                    fill="#0B3D2E"
                     radius={[0, 4, 4, 0]}
                     onClick={(e) => e?.source && onDrilldown({ title: `Source: ${e.source}`, key: 'lead_source', value: e.source })}
                     className="cursor-pointer"
@@ -207,7 +207,7 @@ export function LeadSourcesTab({ data, onDrilldown }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Source</TableHead>
                 <TableHead className="text-right">Leads</TableHead>
                 <TableHead className="text-right">Qualified</TableHead>
@@ -228,7 +228,7 @@ export function LeadSourcesTab({ data, onDrilldown }: Props) {
               {rows.map((r) => (
                 <TableRow
                   key={r.source}
-                  className="cursor-pointer hover:bg-slate-50"
+                  className="cursor-pointer hover:bg-accent/50"
                   onClick={() => onDrilldown({ title: `Source: ${r.source}`, key: 'lead_source', value: r.source })}
                 >
                   <TableCell className="font-medium">{r.source}</TableCell>
@@ -266,15 +266,15 @@ export function ProductsTab({ data, onDrilldown }: Props) {
         <Card className="border-emerald-200 bg-emerald-50">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
-              <Award className="h-6 w-6 text-emerald-700" />
+              <Award className="h-6 w-6 text-[#16875D] dark:text-[#2DBF91]" />
               <div>
-                <div className="text-xs font-medium uppercase tracking-wide text-emerald-700">Top Performing Loan Category</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-[#16875D] dark:text-[#2DBF91]">Top Performing Loan Category</div>
                 <div className="text-lg font-bold text-emerald-950">{top.category}</div>
               </div>
             </div>
             <div className="flex gap-6 text-sm">
-              <div><div className="text-xs text-emerald-700">Disbursed</div><div className="font-bold text-emerald-950">{inr(top.disbursement_amount)}</div></div>
-              <div><div className="text-xs text-emerald-700">Conversion</div><div className="font-bold text-emerald-950">{pctStr(top.conversion_rate)}</div></div>
+              <div><div className="text-xs text-[#16875D] dark:text-[#2DBF91]">Disbursed</div><div className="font-bold text-emerald-950">{inr(top.disbursement_amount)}</div></div>
+              <div><div className="text-xs text-[#16875D] dark:text-[#2DBF91]">Conversion</div><div className="font-bold text-emerald-950">{pctStr(top.conversion_rate)}</div></div>
             </div>
           </CardContent>
         </Card>
@@ -288,7 +288,7 @@ export function ProductsTab({ data, onDrilldown }: Props) {
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={rows}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
               <XAxis dataKey="category" tick={{ fontSize: 11 }} />
               <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(val: number) => inr(val)} />
@@ -296,13 +296,13 @@ export function ProductsTab({ data, onDrilldown }: Props) {
               <Bar
                 dataKey="disbursement_amount"
                 name="Disbursement Amount"
-                fill="#0f172a"
+                fill="#0B3D2E"
                 radius={[4, 4, 0, 0]}
                 onClick={(e) => e?.category && onDrilldown({ title: `Category: ${e.category}`, key: 'loan_category', value: e.category })}
                 className="cursor-pointer"
               />
               {data.is_admin ? (
-                <Bar dataKey="revenue" name="Revenue" fill="#059669" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="revenue" name="Revenue" fill="#2DBF91" radius={[4, 4, 0, 0]} />
               ) : null}
             </BarChart>
           </ResponsiveContainer>
@@ -314,7 +314,7 @@ export function ProductsTab({ data, onDrilldown }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Category</TableHead>
                 <TableHead className="text-right">Leads</TableHead>
                 <TableHead className="text-right">Apps</TableHead>
@@ -330,7 +330,7 @@ export function ProductsTab({ data, onDrilldown }: Props) {
               {rows.map((r) => (
                 <TableRow
                   key={r.category}
-                  className="cursor-pointer hover:bg-slate-50"
+                  className="cursor-pointer hover:bg-accent/50"
                   onClick={() => onDrilldown({ title: `Category: ${r.category}`, key: 'loan_category', value: r.category })}
                 >
                   <TableCell className="font-medium">{r.category}</TableCell>
@@ -367,7 +367,7 @@ export function BanksTab({ data, onDrilldown }: Props) {
           {rows.length === 0 ? <NoDataNote /> : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rows}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                 <XAxis dataKey="bank_name" tick={{ fontSize: 11 }} />
                 <YAxis unit="%" domain={[0, 100]} tick={{ fontSize: 11 }} />
                 <Tooltip formatter={(val: number) => `${val}%`} />
@@ -375,7 +375,7 @@ export function BanksTab({ data, onDrilldown }: Props) {
                 <Bar
                   dataKey="approval_rate"
                   name="Approval %"
-                  fill="#059669"
+                  fill="#2DBF91"
                   radius={[3, 3, 0, 0]}
                   onClick={(e) => e?.bank_name && onDrilldown({ title: `Bank: ${e.bank_name}`, key: 'bank_name', value: e.bank_name })}
                   className="cursor-pointer"
@@ -383,7 +383,7 @@ export function BanksTab({ data, onDrilldown }: Props) {
                 <Bar
                   dataKey="rejection_rate"
                   name="Rejection %"
-                  fill="#dc2626"
+                  fill="#D95353"
                   radius={[3, 3, 0, 0]}
                   onClick={(e) => e?.bank_name && onDrilldown({ title: `Bank: ${e.bank_name}`, key: 'bank_name', value: e.bank_name })}
                   className="cursor-pointer"
@@ -399,7 +399,7 @@ export function BanksTab({ data, onDrilldown }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Bank Name</TableHead>
                 <TableHead className="text-right">Apps</TableHead>
                 <TableHead className="text-right">In Process</TableHead>
@@ -419,7 +419,7 @@ export function BanksTab({ data, onDrilldown }: Props) {
               ) : rows.map((b) => (
                 <TableRow
                   key={b.bank_name}
-                  className="cursor-pointer hover:bg-slate-50"
+                  className="cursor-pointer hover:bg-accent/50"
                   onClick={() => onDrilldown({ title: `Bank: ${b.bank_name}`, key: 'bank_name', value: b.bank_name })}
                 >
                   <TableCell className="font-medium">{b.bank_name}</TableCell>
@@ -430,7 +430,7 @@ export function BanksTab({ data, onDrilldown }: Props) {
                   <TableCell className="text-right">{b.disbursements}</TableCell>
                   <TableCell className="text-right">{inr(b.sanction_amount)}</TableCell>
                   <TableCell className="text-right font-semibold">{inr(b.disbursement_amount)}</TableCell>
-                  <TableCell className="text-right text-emerald-700">{pctStr(b.approval_rate)}</TableCell>
+                  <TableCell className="text-right text-[#16875D] dark:text-[#2DBF91]">{pctStr(b.approval_rate)}</TableCell>
                   <TableCell className="text-right text-red-600">{pctStr(b.rejection_rate)}</TableCell>
                   <TableCell className="text-right">{b.avg_processing_days === null ? '—' : `${b.avg_processing_days}d`}</TableCell>
                 </TableRow>
@@ -458,14 +458,14 @@ export function EmployeesTab({ data, onDrilldown }: Props) {
           {rows.length === 0 ? <NoDataNote /> : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rows.slice(0, 12)}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                 <Tooltip formatter={(val: number) => inr(val)} />
                 <Bar
                   dataKey="disbursement_amount"
                   name="Disbursed Amount"
-                  fill="#1e40af"
+                  fill="#0B3D2E"
                   radius={[4, 4, 0, 0]}
                   onClick={(e) => e?.name && onDrilldown({ title: `Employee: ${e.name}`, key: 'employee_name', value: e.name })}
                   className="cursor-pointer"
@@ -481,7 +481,7 @@ export function EmployeesTab({ data, onDrilldown }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>#</TableHead>
                 <TableHead>Employee</TableHead>
                 <TableHead>Branch</TableHead>
@@ -504,7 +504,7 @@ export function EmployeesTab({ data, onDrilldown }: Props) {
               ) : rows.map((e, i) => (
                 <TableRow
                   key={e.id}
-                  className="cursor-pointer hover:bg-slate-50"
+                  className="cursor-pointer hover:bg-accent/50"
                   onClick={() => onDrilldown({ title: `Employee: ${e.name}`, key: 'employee_name', value: e.name })}
                 >
                   <TableCell>{i + 1}</TableCell>
@@ -564,13 +564,13 @@ export function MonthlyTab({ data }: Props) {
             {rows.length === 0 ? <NoDataNote /> : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={rows}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                   <Tooltip formatter={(val: number) => inr(val)} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="disbursement_amount" name="Disbursed" stroke="#0f172a" strokeWidth={2.5} dot={{ r: 3 }} />
-                  {data.is_admin ? <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#059669" strokeWidth={2} /> : null}
+                  <Line type="monotone" dataKey="disbursement_amount" name="Disbursed" stroke="#0B3D2E" strokeWidth={2.5} dot={{ r: 3 }} />
+                  {data.is_admin ? <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#2DBF91" strokeWidth={2} /> : null}
                 </LineChart>
               </ResponsiveContainer>
             )}
@@ -586,11 +586,11 @@ export function MonthlyTab({ data }: Props) {
             {yearly.length === 0 ? <NoDataNote /> : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={yearly}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6ECE8" />
                   <XAxis dataKey="year" tick={{ fontSize: 11 }} />
                   <YAxis tickFormatter={(v) => inrCompact(v)} tick={{ fontSize: 11 }} />
                   <Tooltip formatter={(val: number) => inr(val)} />
-                  <Bar dataKey="amount" name="Disbursed Amount" fill="#1e40af" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="amount" name="Disbursed Amount" fill="#0B3D2E" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -603,7 +603,7 @@ export function MonthlyTab({ data }: Props) {
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-muted/40">
                 <TableHead>Month</TableHead>
                 <TableHead className="text-right">Disbursements</TableHead>
                 <TableHead className="text-right">Total Amount</TableHead>
@@ -651,9 +651,9 @@ export function FunnelTab({ data }: Props) {
       <div className="grid gap-3 sm:grid-cols-2">
         <Card className="border-emerald-200 bg-emerald-50">
           <CardContent className="flex items-center gap-3 py-4">
-            <TrendingUp className="h-6 w-6 text-emerald-700" />
+            <TrendingUp className="h-6 w-6 text-[#16875D] dark:text-[#2DBF91]" />
             <div>
-              <div className="text-xs font-medium uppercase tracking-wide text-emerald-700">Overall Lead-to-Disbursement Rate</div>
+              <div className="text-xs font-medium uppercase tracking-wide text-[#16875D] dark:text-[#2DBF91]">Overall Lead-to-Disbursement Rate</div>
               <div className="text-2xl font-bold text-emerald-950">{pctStr(funnel.overall_conversion_pct)}</div>
             </div>
           </CardContent>
@@ -684,11 +684,11 @@ export function FunnelTab({ data }: Props) {
                 <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-sm">
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="font-mono text-xs">{idx + 1}</Badge>
-                    <span className="font-medium text-slate-900">{s.stage}</span>
+                    <span className="font-medium text-foreground">{s.stage}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-xs">
-                    <span className="font-bold text-slate-900">{s.count.toLocaleString('en-IN')}</span>
-                    <span className="text-emerald-700">Stage Conv: {pctStr(s.stage_conversion_pct)}</span>
+                    <span className="font-bold text-foreground">{s.count.toLocaleString('en-IN')}</span>
+                    <span className="text-[#16875D] dark:text-[#2DBF91]">Stage Conv: {pctStr(s.stage_conversion_pct)}</span>
                     <span className="text-slate-500">Overall: {pctStr(s.overall_pct)}</span>
                     {idx > 0 && s.drop_off_count > 0 ? (
                       <Badge className="bg-red-100 text-red-700 hover:bg-red-100">
@@ -697,7 +697,7 @@ export function FunnelTab({ data }: Props) {
                     ) : null}
                   </div>
                 </div>
-                <div className="h-5 w-full overflow-hidden rounded bg-slate-100">
+                <div className="h-5 w-full overflow-hidden rounded bg-muted">
                   <div
                     className="h-full rounded transition-all"
                     style={{ width: `${s.count === 0 ? 0 : widthPct}%`, backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
@@ -714,7 +714,7 @@ export function FunnelTab({ data }: Props) {
 
 export function EmptyPermission({ label }: { label: string }) {
   return (
-    <Card className="border-slate-200">
+    <Card className="border-border">
       <CardContent className="py-12 text-center text-sm text-muted-foreground">
         You do not have permission to view the <strong>{label}</strong> report. Contact the Main Admin if you need access.
       </CardContent>

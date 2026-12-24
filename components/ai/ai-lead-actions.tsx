@@ -41,7 +41,7 @@ const fmtINR = (n: number | null | undefined) =>
 const PRIORITY_BADGE: Record<string, string> = {
   Hot: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-950/40 dark:text-red-300',
   Warm: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300',
-  Cold: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300',
+  Cold: 'bg-muted text-slate-700 border-border dark:bg-slate-800 dark:text-slate-300',
 };
 
 export function AiLeadActions({ leadId, customerName }: { leadId: string; customerName?: string }) {
@@ -154,7 +154,7 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
       <Card className="border-border">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-[#2563EB]" />
+            <Sparkles className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
             AI Copilot {customerName ? `— ${customerName}` : ''}
           </CardTitle>
           <CardDescription className="text-xs">
@@ -168,15 +168,15 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
               Lead Priority
             </Button>
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={handleSummarize}>
-              {busy === 'summary' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <FileText className="mr-1.5 h-3.5 w-3.5 text-[#2563EB]" />}
+              {busy === 'summary' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <FileText className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />}
               Summarize Enquiry
             </Button>
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={handleEligibility}>
-              {busy === 'eligibility' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Scale className="mr-1.5 h-3.5 w-3.5 text-[#0F9D91]" />}
+              {busy === 'eligibility' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Scale className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" />}
               Eligibility Check
             </Button>
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={handleLenders}>
-              {busy === 'lenders' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Landmark className="mr-1.5 h-3.5 w-3.5 text-[#10233F] dark:text-slate-300" />}
+              {busy === 'lenders' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Landmark className="mr-1.5 h-3.5 w-3.5 text-[#0B3D2E] dark:text-[#E5F7F0] dark:text-slate-300" />}
               Explain Lender Matches
             </Button>
           </div>
@@ -242,7 +242,7 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
             <div><div className="text-muted-foreground">Requirement</div><p className="mt-0.5 font-medium text-foreground">{summary.customer_requirement}</p></div>
             <div><div className="text-muted-foreground">Loan Type &amp; Amount</div><p className="mt-0.5 font-medium text-foreground">{summary.loan_type_and_amount}</p></div>
             <div><div className="text-muted-foreground">Customer Interest</div><p className="mt-0.5 text-foreground">{summary.customer_interest}</p></div>
-            <div><div className="text-muted-foreground">Next Action</div><p className="mt-0.5 font-medium text-[#0F9D91]">{summary.next_action}</p></div>
+            <div><div className="text-muted-foreground">Next Action</div><p className="mt-0.5 font-medium text-[#16875D] dark:text-[#2DBF91]">{summary.next_action}</p></div>
             <div>
               <div className="text-muted-foreground">Key Concerns</div>
               {summary.key_concerns.length > 0 ? (
@@ -262,7 +262,7 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
       <Card className="border-border">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-sm">
-            <MessageSquare className="h-4 w-4 text-[#0F9D91]" />
+            <MessageSquare className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" />
             Follow-Up Message Generator
           </CardTitle>
           <CardDescription className="text-xs">
@@ -299,7 +299,7 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
             </div>
           </div>
 
-          <Button size="sm" disabled={busy !== null} onClick={handleDraft} className="bg-[#10233F] text-white hover:bg-[#19355F] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]">
+          <Button size="sm" disabled={busy !== null} onClick={handleDraft} className="bg-[#0B3D2E] text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]">
             {busy === 'followup' ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : channel === 'email' ? <Mail className="mr-1.5 h-3.5 w-3.5" /> : <MessageSquare className="mr-1.5 h-3.5 w-3.5" />}
             Generate {channel.toUpperCase()} Draft
           </Button>
@@ -321,7 +321,7 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
                   {draft.notes.join(' · ') || 'Verify details before sending to customer.'}
                 </span>
                 <Button size="sm" variant="outline" onClick={copyMessage}>
-                  {copied ? <Check className="mr-1.5 h-3.5 w-3.5 text-[#0F9D91]" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
+                  {copied ? <Check className="mr-1.5 h-3.5 w-3.5 text-[#16875D] dark:text-[#2DBF91]" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
                   {copied ? 'Copied' : 'Copy Message'}
                 </Button>
               </div>
@@ -341,7 +341,7 @@ export function AiLeadActions({ leadId, customerName }: { leadId: string; custom
               <div className="rounded-md border border-border p-2.5"><div className="text-[10px] text-muted-foreground">Monthly Income</div><div className="font-mono font-bold">{fmtINR(eligibility.metrics.monthly_income)}</div></div>
               <div className="rounded-md border border-border p-2.5"><div className="text-[10px] text-muted-foreground">Existing EMI</div><div className="font-mono font-bold">{fmtINR(eligibility.metrics.existing_emi)}</div></div>
               <div className="rounded-md border border-border p-2.5"><div className="text-[10px] text-muted-foreground">FOIR (Current / Proj.)</div><div className="font-mono font-bold">{eligibility.metrics.foir_current_pct}% / {eligibility.metrics.foir_projected_pct}%</div></div>
-              <div className="rounded-md border border-border p-2.5"><div className="text-[10px] text-muted-foreground">Est. Max Loan</div><div className="font-mono font-bold text-[#0F9D91]">{fmtINR(eligibility.metrics.max_affordable_loan)}</div></div>
+              <div className="rounded-md border border-border p-2.5"><div className="text-[10px] text-muted-foreground">Est. Max Loan</div><div className="font-mono font-bold text-[#16875D] dark:text-[#2DBF91]">{fmtINR(eligibility.metrics.max_affordable_loan)}</div></div>
             </div>
             <p><strong>Income Assessment:</strong> {eligibility.income_assessment}</p>
             <p><strong>EMI &amp; FOIR:</strong> {eligibility.emi_and_foir_note}</p>

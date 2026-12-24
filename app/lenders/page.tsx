@@ -49,7 +49,7 @@ export default function LendersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Lender Database</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Lender Database</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {lenders.length} institutions · {products.length} product policies. Fields marked
           &ldquo;Not Disclosed&rdquo; are not published by the lender and need verification.
@@ -88,7 +88,7 @@ export default function LendersPage() {
       <div className="overflow-x-auto rounded-xl border bg-white">
         <Table>
           <TableHeader>
-            <TableRow className="bg-slate-50">
+            <TableRow className="bg-muted/40">
               <TableHead>Lender</TableHead>
               <TableHead>Category</TableHead>
               <TableHead>Product</TableHead>
@@ -123,9 +123,9 @@ export default function LendersPage() {
                   applyCheck && ['broken', 'soft_404', 'unreachable', 'domain_mismatch'].includes(applyCheck.status)
                 );
                 return (
-                  <TableRow key={p.id} className="hover:bg-slate-50/60">
+                  <TableRow key={p.id} className="hover:bg-accent/50/60">
                     <TableCell>
-                      <div className="font-medium text-slate-900">{lender.brand_name || lender.legal_name}</div>
+                      <div className="font-medium text-foreground">{lender.brand_name || lender.legal_name}</div>
                       <div className="text-xs text-muted-foreground">{lender.legal_name}</div>
                     </TableCell>
                     <TableCell className="text-sm">{lender.category}</TableCell>

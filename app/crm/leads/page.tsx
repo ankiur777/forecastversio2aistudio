@@ -415,11 +415,11 @@ export default function LeadsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">All Leads</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">All Leads</h1>
           <p className="text-sm text-muted-foreground">{filtered.length} active leads</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => setShowAiSearch(s => !s)}><Sparkles className="mr-2 h-4 w-4 text-[#2563EB]" /> AI Search</Button>
+          <Button size="sm" variant="outline" onClick={() => setShowAiSearch(s => !s)}><Sparkles className="mr-2 h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> AI Search</Button>
           <Button asChild size="sm" variant="outline"><Link href="/ai-assistant?tab=leads">AI Prioritize</Link></Button>
           <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}><Upload className="mr-2 h-4 w-4" /> Import CSV</Button>
           <Button size="sm" variant="outline" onClick={exportCsv}><Download className="mr-2 h-4 w-4" /> Export</Button>
@@ -485,7 +485,7 @@ export default function LeadsPage() {
       <div className="overflow-x-auto rounded-xl border bg-white">
         <Table>
           <TableHeader>
-            <TableRow className="bg-slate-50">
+            <TableRow className="bg-muted/40">
               <TableHead><input type="checkbox" aria-label="Select all" className="h-4 w-4" checked={bulkIds.size === filtered.length && filtered.length > 0} onChange={e => setBulkIds(e.target.checked ? new Set(filtered.map(l => l.id)) : new Set())} /></TableHead>
               <TableHead><button className="flex items-center gap-1 font-medium" onClick={() => toggleSort('customer_name')}>Customer <ArrowUpDown className="h-3 w-3" /></button></TableHead>
               <TableHead>Loan</TableHead>
@@ -510,7 +510,7 @@ export default function LeadsPage() {
               </TableRow>
             ) : (
               filtered.map(l => (
-                <TableRow key={l.id} className="hover:bg-slate-50/60">
+                <TableRow key={l.id} className="hover:bg-accent/50/60">
                   <TableCell>
                     <input
                       type="checkbox"
@@ -538,7 +538,7 @@ export default function LeadsPage() {
                       l.priority === 'Hot' ? 'bg-red-100 text-red-700 hover:bg-red-100'
                       : l.priority === 'Urgent' ? 'bg-purple-100 text-purple-700 hover:bg-purple-100'
                       : l.priority === 'Warm' ? 'bg-amber-100 text-amber-700 hover:bg-amber-100'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-100'
+                      : 'bg-muted text-slate-600 hover:bg-muted'
                     }>{l.priority}</Badge>
                   </TableCell>
                   <TableCell className="text-sm">{l.status}</TableCell>

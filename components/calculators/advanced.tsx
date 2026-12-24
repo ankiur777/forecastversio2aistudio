@@ -177,7 +177,7 @@ export function BusinessLoanCalculator() {
             <ResultTile label="Obligation Ratio (proposed)" value={`${eligibility.foirProposedPct}%`} tone="amber" />
           </div>
           {remarks.length > 0 ? (
-            <div className="rounded-lg bg-slate-50 p-3">
+            <div className="rounded-lg bg-muted/40 p-3">
               <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Eligibility Remarks</div>
               <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-muted-foreground">
                 {remarks.map((r, i) => <li key={i}>{r}</li>)}
@@ -536,7 +536,7 @@ export function RateComparisonCalculator({ lenderRates }: { lenderRates?: { name
       <div className="overflow-x-auto rounded-xl border bg-white">
         <Table>
           <TableHeader>
-            <TableRow className="bg-slate-50">
+            <TableRow className="bg-muted/40">
               <TableHead>Lender</TableHead>
               <TableHead>Rate (%)</TableHead>
               <TableHead>Fee (%)</TableHead>
@@ -583,7 +583,7 @@ export function RateComparisonCalculator({ lenderRates }: { lenderRates?: { name
       </div>
       {cheapest ? (
         <p className="text-sm text-muted-foreground">
-          Lowest total cost: <span className="font-semibold text-slate-900">{cheapest.name}</span> at {cheapest.rate}% —
+          Lowest total cost: <span className="font-semibold text-foreground">{cheapest.name}</span> at {cheapest.rate}% —
           effective total cost {inr(cheapest.effectiveCost)} including fees.
         </p>
       ) : null}
@@ -628,19 +628,19 @@ export function PrepaymentCalculator() {
             <div className="rounded-lg border p-3">
               <div className="text-sm font-semibold text-primary">Scenario A — Keep EMI, Reduce Tenure</div>
               <div className="mt-2 space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-muted-foreground">Interest saved</span><span className="font-semibold text-emerald-700">{inr(a.interestSaved)}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Interest saved</span><span className="font-semibold text-[#16875D] dark:text-[#2DBF91]">{inr(a.interestSaved)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">Tenure reduced by</span><span className="font-semibold">{formatMonths(a.tenureReductionMonths)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">New tenure</span><span className="font-semibold">{formatMonths(a.newTenureMonths)}</span></div>
-                <div className="flex justify-between"><span className="text-muted-foreground">Total saving</span><span className="font-semibold text-emerald-700">{inr(a.totalSaving)}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Total saving</span><span className="font-semibold text-[#16875D] dark:text-[#2DBF91]">{inr(a.totalSaving)}</span></div>
               </div>
             </div>
             <div className="rounded-lg border p-3">
               <div className="text-sm font-semibold text-primary">Scenario B — Keep Tenure, Reduce EMI</div>
               <div className="mt-2 space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-muted-foreground">Interest saved</span><span className="font-semibold text-emerald-700">{inr(b.interestSaved)}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Interest saved</span><span className="font-semibold text-[#16875D] dark:text-[#2DBF91]">{inr(b.interestSaved)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">New EMI</span><span className="font-semibold">{b.newEmi ? inr(b.newEmi) : '₹0 (loan closed)'}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">EMI reduction</span><span className="font-semibold">{b.newEmi ? inr(Math.max(0, Number(emi || 0) - b.newEmi)) : inr(Number(emi || 0))}</span></div>
-                <div className="flex justify-between"><span className="text-muted-foreground">Total saving</span><span className="font-semibold text-emerald-700">{inr(b.totalSaving)}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Total saving</span><span className="font-semibold text-[#16875D] dark:text-[#2DBF91]">{inr(b.totalSaving)}</span></div>
               </div>
             </div>
             <div className="sm:col-span-2">
