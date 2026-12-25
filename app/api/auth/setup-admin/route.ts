@@ -1,5 +1,14 @@
 import { NextResponse } from 'next/server';
 import {
+  checkRateLimit,
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  rateLimitResponse,
+  safeErrorMessage,
+  validateStrongPassword,
+} from '@/lib/security';
+import {
   createAnonSupabase,
   createSessionToken,
   isMissingRpcError,
@@ -15,6 +24,14 @@ export async function POST(req: Request) {
   if (!verifyCsrf(req)) {
     return NextResponse.json({ error: 'Request origin check failed.' }, { status: 403 });
   }
+
+  const ip = getClientIp(req);
+  const ua = getUserAgent(req);
+  const limit = checkRateLimit('auth:setup_admin', ip, 8, 60 * 60 * 1000);
+  if (!limit.allowed) {
+    return rateLimitResponse(limit, 'Too many setup attempts. Please wait before trying again.');
+  }
+
   const body = (await req.json().catch(() => null)) as {
     name?: string;
     email?: string;
@@ -22,16 +39,17 @@ export async function POST(req: Request) {
     password?: string;
   } | null;
 
-  const name = typeof body?.name === 'string' ? body.name.trim() : '';
-  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const mobile = typeof body?.mobile === 'string' ? body.mobile.trim() : '';
+  const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 120) : '';
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase().slice(0, 160) : '';
+  const mobile = typeof body?.mobile === 'string' ? body.mobile.trim().slice(0, 20) : '';
   const password = typeof body?.password === 'string' ? body.password : '';
 
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: 'Enter a valid full name and email address.' }, { status: 400 });
   }
-  if (password.length < 8) {
-    return NextResponse.json({ error: 'Password must be at least 8 characters long.' }, { status: 400 });
+  const pwCheck = validateStrongPassword(password);
+  if (!pwCheck.valid) {
+    return NextResponse.json({ error: pwCheck.error }, { status: 400 });
   }
 
   const supabase = createAnonSupabase();
@@ -57,7 +75,7 @@ export async function POST(req: Request) {
         { status: 503 }
       );
     }
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json({ error: safeErrorMessage(error, 'Could not initialize Main Admin.') }, { status: 400 });
   }
 
   const row = Array.isArray(data) ? data[0] : data;
@@ -68,6 +86,17 @@ export async function POST(req: Request) {
         : row?.out_error || 'Could not create Main Admin account.';
     return NextResponse.json({ error: msg }, { status: row?.out_error === 'already-initialized' ? 409 : 400 });
   }
+
+  await logSecurityEvent({
+    db: supabase,
+    actorEmail: email,
+    actorRole: 'Super Admin',
+    action: 'auth.setup_main_admin',
+    resourceType: 'app_user',
+    result: 'success',
+    ipAddress: ip,
+    userAgent: ua,
+  });
 
   // Automatically sign in the newly initialized Main Admin
   const signIn = await supabase.auth.signInWithPassword({ email, password });

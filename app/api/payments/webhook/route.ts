@@ -7,6 +7,8 @@ import {
   verifyCashfreeWebhookSignature,
 } from '@/lib/cashfree';
 
+import { readBoundedTextBody } from '@/lib/security';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +29,9 @@ export async function POST(req: Request) {
   }
 
   // Must read exact raw text BEFORE parsing JSON for valid HMAC-SHA256 verification
-  const rawBody = await req.text();
+  const bounded = await readBoundedTextBody(req, 256 * 1024);
+  if (!bounded.ok) return bounded.response;
+  const rawBody = bounded.text;
   const signature = req.headers.get('x-webhook-signature');
   const timestamp = req.headers.get('x-webhook-timestamp');
   const idempotencyHeader = req.headers.get('x-idempotency-key');

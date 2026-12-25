@@ -7,7 +7,7 @@ import {
   Banknote, BarChart3, Bell, Building2, Calculator, CalendarCheck, CheckSquare,
   ChevronDown, ChevronRight, CreditCard, FileSearch, GitBranch, HelpCircle,
   KeyRound, Landmark, LayoutDashboard, LogOut, Menu, MessageSquare, PanelLeftClose,
-  PanelLeftOpen, Plug, Plus, Search, Settings, Shield, Sparkles, Target,
+  PanelLeftOpen, Plug, Plus, Search, Settings, Shield, ShieldCheck, Sparkles, Target,
   UserCheck, Users, Wallet,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -64,6 +64,7 @@ const SIDEBAR_GROUPS: NavGroup[] = [
       { href: '/management', label: 'Management', icon: LayoutDashboard, adminOnly: true },
       { href: '/admin/payments', label: 'Payment Management', icon: CreditCard, adminOnly: true },
       { href: '/settings', label: 'Settings', icon: Settings, adminOnly: true },
+      { href: '/security-activity', label: 'Security Activity', icon: ShieldCheck, adminOnly: true },
       { href: '/super-admin', label: 'Super Admin', icon: Shield, adminOnly: true },
     ],
   },

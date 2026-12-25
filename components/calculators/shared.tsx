@@ -279,21 +279,32 @@ export function CalcCard({
   );
 }
 
+function escapePrintHtml(raw: string): string {
+  return String(raw)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function printSection(title: string, lines: string[]) {
   const win = window.open('', '_blank', 'width=800,height=600');
   if (!win) return;
+  const safeTitle = escapePrintHtml(title);
+  const safeLines = lines.map((l) => `<li>${escapePrintHtml(l)}</li>`).join('');
   win.document.write(`
-    <html><head><title>${title}</title><style>
+    <html><head><title>${safeTitle}</title><style>
       body { font-family: system-ui, sans-serif; padding: 32px; color: #0f172a; }
       h1 { font-size: 20px; margin-bottom: 4px; }
-      .brand { color: #1e3a5f; font-weight: 700; }
+      .brand { color: #0B3D2E; font-weight: 700; }
       .date { color: #64748b; font-size: 12px; margin-bottom: 20px; }
       li { font-size: 14px; margin: 6px 0; }
     </style></head><body>
-    <div class="brand">VIDHATA FINANCE</div>
-    <h1>${title}</h1>
-    <div class="date">Generated on ${new Date().toLocaleString('en-IN')}</div>
-    <ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>
+    <div class="brand">VITTVEDA</div>
+    <h1>${safeTitle}</h1>
+    <div class="date">Generated on ${escapePrintHtml(new Date().toLocaleString('en-IN'))}</div>
+    <ul>${safeLines}</ul>
     <p style="font-size:11px;color:#64748b;margin-top:24px">Calculations are indicative estimates using standard formulas. Final terms are decided by the lender.</p>
     </body></html>`);
   win.document.close();

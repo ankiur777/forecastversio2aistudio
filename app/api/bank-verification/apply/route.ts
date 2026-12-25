@@ -10,6 +10,14 @@ import {
   type VerificationMetaMap,
 } from '@/lib/bank-verification';
 
+import {
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  safeErrorMessage,
+} from '@/lib/security';
+import { requireAdmin } from '@/lib/server-auth';
+
 export const runtime = 'nodejs';
 
 const NUMERIC_PRODUCT_FIELDS = new Set([
@@ -41,13 +49,15 @@ function getServerSupabase() {
 }
 
 export async function POST(req: Request) {
+  const auth = requireAdmin(req);
+  if ('response' in auth) return auth.response;
+
   try {
     const body = await req.json().catch(() => null);
     const action = body?.action as 'approve' | 'reject' | undefined;
     const update = body?.update as PendingBankUpdate | undefined;
-    const reviewer = typeof body?.reviewer === 'string' && body.reviewer.trim()
-      ? body.reviewer.trim().slice(0, 80)
-      : 'admin';
+    // Derive reviewer strictly from verified authenticated session (ignore client-supplied spoofed names)
+    const reviewer = (auth.session.login_id || auth.session.email || 'admin').slice(0, 80);
 
     if (!action || !['approve', 'reject'].includes(action) || !update || !update.product_id) {
       return NextResponse.json({ error: 'Invalid approval payload.' }, { status: 400 });
@@ -233,10 +243,24 @@ export async function POST(req: Request) {
         .upsert({ key: SETTINGS_KEYS.history, value: nextHistory, updated_at: nowIso }, { onConflict: 'key' }),
     ]);
 
+    await logSecurityEvent({
+      db: supabase,
+      actorUserId: auth.session.uid,
+      actorEmail: auth.session.email,
+      actorRole: auth.session.role,
+      action: action === 'approve' ? 'bank_verification.approve' : 'bank_verification.reject',
+      resourceType: 'loan_product',
+      resourceId: update.product_id,
+      result: 'success',
+      ipAddress: getClientIp(req),
+      userAgent: getUserAgent(req),
+      metadata: { change_count: (update.changes || []).length, lender_name: update.lender_name },
+    });
+
     return NextResponse.json({ ok: true, action, pending: nextPending, history: nextHistory, meta: metaMap });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to apply verification update.' },
+      { error: safeErrorMessage(err, 'Failed to apply verification update.') },
       { status: 500 }
     );
   }

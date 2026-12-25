@@ -8,12 +8,12 @@ export async function GET() {
   const cfg = getCashfreeConfig();
   const dbReady = isServiceSupabaseConfigured();
   const serviceKeyStatus = getServiceRoleKeyStatus();
+  const databaseWriteReady = dbReady && serviceKeyStatus !== 'anon_or_publishable';
   return NextResponse.json(
     {
-      configured: cfg.configured && dbReady && serviceKeyStatus !== 'anon_or_publishable',
+      configured: cfg.configured && databaseWriteReady,
       cashfree_configured: cfg.configured,
-      database_write_configured: dbReady && serviceKeyStatus !== 'anon_or_publishable',
-      service_role_key_status: serviceKeyStatus,
+      database_write_configured: databaseWriteReady,
       environment: cfg.environment,
       api_version: cfg.apiVersion,
     },

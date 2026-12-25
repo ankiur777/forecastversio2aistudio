@@ -2,6 +2,13 @@ import { NextResponse } from 'next/server';
 import { safeVerifyBankLink, type LinkCheckResult } from '@/lib/url-safety';
 import { findUrlCandidatesForLender } from '@/lib/bank-verification';
 
+import {
+  checkRateLimit,
+  rateLimitResponse,
+  safeErrorMessage,
+} from '@/lib/security';
+import { requireAuth } from '@/lib/server-auth';
+
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
@@ -51,6 +58,12 @@ async function runWithConcurrency<T, R>(items: T[], limit: number, worker: (item
 }
 
 export async function POST(req: Request) {
+  const auth = requireAuth(req);
+  if ('response' in auth) return auth.response;
+
+  const limit = checkRateLimit('bank_verify:links', auth.session.uid, 20, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit);
+
   try {
     const body = await req.json().catch(() => null);
     const items = Array.isArray(body?.items) ? (body.items as CheckItemInput[]).slice(0, MAX_BATCH) : [];
@@ -144,7 +157,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ results, checked_count: results.length });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Link verification failed unexpectedly.' },
+      { error: safeErrorMessage(err, 'Link verification failed unexpectedly.') },
       { status: 500 }
     );
   }

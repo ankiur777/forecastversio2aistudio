@@ -40,13 +40,13 @@ export function HeroVisual() {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-28px_rgba(11,61,46,0.3)]">
       {/* Top chrome bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs">
-          <span className="font-semibold tracking-tight text-[#0B3D2E] dark:text-[#2DBF91]">VITTVEDA</span>
-          <span className="text-muted-foreground/40">/</span>
-          <span className="text-muted-foreground">Agency Workspace</span>
+      <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/40 px-3 py-2.5 sm:px-4">
+        <div className="flex min-w-0 items-center gap-1.5 text-xs sm:gap-2">
+          <span className="shrink-0 font-semibold tracking-tight text-[#0B3D2E] dark:text-[#2DBF91]">VITTVEDA</span>
+          <span className="shrink-0 text-muted-foreground/40">/</span>
+          <span className="truncate text-muted-foreground">Agency Workspace</span>
         </div>
-        <span className="font-mono text-[10px] text-muted-foreground">Illustrative preview</span>
+        <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-muted-foreground">Illustrative preview</span>
       </div>
 
       <div className="grid sm:grid-cols-12">
@@ -86,7 +86,7 @@ export function HeroVisual() {
         </div>
 
         {/* Interactive visual viewport */}
-        <div className="p-4 sm:col-span-9 sm:p-5">
+        <div className="min-w-0 p-3.5 sm:col-span-9 sm:p-5">
           {/* Mobile switcher */}
           <div className="mb-4 flex items-center gap-1 rounded-lg bg-muted/60 p-1 sm:hidden">
             {LENSES.map((l) => (
@@ -105,30 +105,30 @@ export function HeroVisual() {
 
           {active === 'pipeline' ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="rounded-lg border border-border bg-background p-3">
-                  <div className="text-[10px] text-muted-foreground">Active Files</div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">148</div>
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div className="min-w-0 rounded-lg border border-border bg-background p-2.5 sm:p-3">
+                  <div className="truncate text-[10px] text-muted-foreground">Active Files</div>
+                  <div className="mt-1 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-foreground sm:text-lg">148</div>
                 </div>
-                <div className="rounded-lg border border-[#2DBF91]/35 bg-[#E5F7F0]/60 p-3 dark:bg-[#2DBF91]/15">
-                  <div className="text-[10px] text-[#0B3D2E]/75 dark:text-[#86E6C6]">Disbursed</div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91]">₹4.8 Cr</div>
+                <div className="min-w-0 rounded-lg border border-[#2DBF91]/35 bg-[#E5F7F0]/60 p-2.5 dark:bg-[#2DBF91]/15 sm:p-3">
+                  <div className="truncate text-[10px] text-[#0B3D2E]/75 dark:text-[#86E6C6]">Disbursed</div>
+                  <div className="mt-1 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91] sm:text-lg">₹4.8 Cr</div>
                 </div>
-                <div className="rounded-lg border border-border bg-background p-3">
-                  <div className="text-[10px] text-muted-foreground">Conversion</div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">28.4%</div>
+                <div className="min-w-0 rounded-lg border border-border bg-background p-2.5 sm:p-3">
+                  <div className="truncate text-[10px] text-muted-foreground">Conversion</div>
+                  <div className="mt-1 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-foreground sm:text-lg">28.4%</div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-border bg-background p-4">
-                <div className="mb-3 flex items-center justify-between text-[11px]">
+              <div className="rounded-xl border border-border bg-background p-3 sm:p-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-[11px]">
                   <span className="font-semibold text-foreground">Monthly Applications vs Disbursements</span>
-                  <div className="flex items-center gap-3 text-muted-foreground">
+                  <div className="flex shrink-0 items-center gap-3 text-muted-foreground">
                     <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#0B3D2E] dark:bg-[#2DBF91]/45" />Apps</span>
                     <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#2DBF91]" />Disbursed</span>
                   </div>
                 </div>
-                <div className="flex h-36 items-end justify-between gap-2.5 pt-2">
+                <div className="flex h-36 items-end justify-between gap-1.5 pt-2 sm:gap-2.5">
                   {MONTHLY_BARS.map((b) => (
                     <div key={b.m} className="group flex flex-1 flex-col items-center gap-1.5">
                       <div className="flex h-28 w-full items-end justify-center gap-1">
@@ -179,24 +179,24 @@ export function HeroVisual() {
 
           {active === 'match' ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between rounded-lg border border-border bg-background px-3.5 py-2.5 text-xs">
-                <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2.5 text-xs sm:px-3.5">
+                <div className="min-w-0">
                   <div className="font-semibold text-foreground">Sample Borrower · Home Loan</div>
                   <div className="text-[11px] tabular-nums text-muted-foreground">₹50L request · Net income ₹1.45L/mo · CIBIL 782</div>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#16875D] dark:text-[#2DBF91]">FOIR 38%</span>
+                <span className="shrink-0 font-mono text-xs font-semibold text-[#16875D] dark:text-[#2DBF91]">FOIR 38%</span>
               </div>
 
               <div className="space-y-2.5">
                 {LENDER_FITS.map((l) => (
                   <div key={l.name} className="rounded-xl border border-border bg-background p-3">
-                    <div className="flex items-center justify-between text-xs">
-                      <div>
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
+                      <div className="min-w-0">
                         <span className="font-semibold text-foreground">{l.name}</span>
-                        <span className="mx-1.5 text-muted-foreground/40">·</span>
-                        <span className="text-[11px] text-muted-foreground">{l.note}</span>
+                        <span className="mx-1.5 hidden text-muted-foreground/40 sm:inline">·</span>
+                        <span className="block text-[11px] text-muted-foreground sm:inline">{l.note}</span>
                       </div>
-                      <span className="font-mono font-semibold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91]">{l.rate}</span>
+                      <span className="shrink-0 font-mono font-semibold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91]">{l.rate}</span>
                     </div>
                     <div className="mt-2 flex items-center gap-2.5">
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
@@ -205,7 +205,7 @@ export function HeroVisual() {
                           style={{ width: `${l.score}%` }}
                         />
                       </div>
-                      <span className="w-14 text-right font-mono text-[11px] tabular-nums text-muted-foreground">{l.score}% fit</span>
+                      <span className="w-12 shrink-0 text-right font-mono text-[11px] tabular-nums text-muted-foreground sm:w-14">{l.score}% fit</span>
                     </div>
                   </div>
                 ))}
@@ -215,22 +215,22 @@ export function HeroVisual() {
 
           {active === 'payout' ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="rounded-lg border border-border bg-background p-3">
-                  <div className="text-[10px] text-muted-foreground">Expected</div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">₹6.4L</div>
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div className="min-w-0 rounded-lg border border-border bg-background p-2.5 sm:p-3">
+                  <div className="truncate text-[10px] text-muted-foreground">Expected</div>
+                  <div className="mt-1 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-foreground sm:text-lg">₹6.4L</div>
                 </div>
-                <div className="rounded-lg border border-[#2DBF91]/35 bg-[#E5F7F0]/60 p-3 dark:bg-[#2DBF91]/15">
-                  <div className="text-[10px] text-[#0B3D2E]/75 dark:text-[#86E6C6]">Received</div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91]">₹5.5L</div>
+                <div className="min-w-0 rounded-lg border border-[#2DBF91]/35 bg-[#E5F7F0]/60 p-2.5 dark:bg-[#2DBF91]/15 sm:p-3">
+                  <div className="truncate text-[10px] text-[#0B3D2E]/75 dark:text-[#86E6C6]">Received</div>
+                  <div className="mt-1 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-[#0B3D2E] dark:text-[#2DBF91] sm:text-lg">₹5.5L</div>
                 </div>
-                <div className="rounded-lg border border-[#D99A32]/30 bg-[#D99A32]/10 p-3">
-                  <div className="text-[10px] text-[#8F6012] dark:text-[#F0C87A]">Pending</div>
-                  <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#8F6012] dark:text-[#F0C87A]">₹0.9L</div>
+                <div className="min-w-0 rounded-lg border border-[#D99A32]/30 bg-[#D99A32]/10 p-2.5 sm:p-3">
+                  <div className="truncate text-[10px] text-[#8F6012] dark:text-[#F0C87A]">Pending</div>
+                  <div className="mt-1 whitespace-nowrap font-mono text-sm font-bold tabular-nums text-[#8F6012] dark:text-[#F0C87A] sm:text-lg">₹0.9L</div>
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-border bg-background p-4">
+              <div className="space-y-3 rounded-xl border border-border bg-background p-3 sm:p-4">
                 <div className="text-[11px] font-semibold text-foreground">Expected vs Received by Product</div>
                 {PAYOUT_ROWS.map((r) => (
                   <div key={r.label} className="space-y-1">

@@ -14,6 +14,7 @@ import {
   DEFAULT_DOCUMENT_CHECKLISTS,
   type DocumentExtractionResponse,
 } from '@/lib/document-extraction';
+import { useAuth } from '@/lib/auth-context';
 
 const FIELD_LABELS: Record<string, string> = {
   customer_name: 'Customer Name',
@@ -47,6 +48,7 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 export function AiDocumentClassifier({ defaultLoanCategory = 'Personal Loan' }: { defaultLoanCategory?: string }) {
+  const { apiFetch } = useAuth();
   const initialCat = CHECKLIST_LOAN_CATEGORIES.includes(
     defaultLoanCategory as (typeof CHECKLIST_LOAN_CATEGORIES)[number]
   )
@@ -82,7 +84,7 @@ export function AiDocumentClassifier({ defaultLoanCategory = 'Personal Loan' }: 
       files.forEach((f) => formData.append('files', f));
 
       // Reuses existing server-side OCR, magic-byte validation, and PII masking endpoint
-      const res = await fetch('/api/documents/extract', {
+      const res = await apiFetch('/api/documents/extract', {
         method: 'POST',
         body: formData,
       });

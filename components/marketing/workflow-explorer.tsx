@@ -109,7 +109,7 @@ function StepVisual({ num }: { num: string }) {
     return (
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {cols.map((c, idx) => (
-          <div key={c.stage} className="rounded-lg border border-border bg-card p-2.5">
+          <div key={c.stage} className="min-w-0 rounded-lg border border-border bg-card p-2.5">
             <div className="mb-2 flex items-center justify-between text-[11px]">
               <span className="font-semibold text-foreground">{c.stage}</span>
               <span className="font-mono tabular-nums text-muted-foreground">{c.count}</span>
@@ -143,12 +143,12 @@ function StepVisual({ num }: { num: string }) {
     return (
       <div className="space-y-2">
         {rows.map((r) => (
-          <div key={r.ref} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 text-xs">
+          <div key={r.ref} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-xs sm:px-3.5">
             <div>
               <div className="font-semibold text-foreground">{r.lender}</div>
               <div className="font-mono text-[10px] text-muted-foreground">{r.ref}</div>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
               <div className="text-right font-mono tabular-nums">
                 <div className="text-[10px] text-muted-foreground">Exp {r.exp}</div>
                 <div className="font-semibold text-foreground">Rec {r.rec}</div>
@@ -176,17 +176,17 @@ function StepVisual({ num }: { num: string }) {
     { city: 'Delhi NCR', vol: '₹1.7 Cr', pct: 68 },
   ];
   return (
-    <div className="flex h-44 items-end justify-between gap-3 rounded-lg border border-border bg-card px-4 pb-4 pt-6">
+    <div className="flex h-44 items-end justify-between gap-1.5 rounded-lg border border-border bg-card px-2.5 pb-4 pt-6 sm:gap-3 sm:px-4">
       {branches.map((b) => (
-        <div key={b.city} className="flex flex-1 flex-col items-center gap-1.5">
-          <span className="font-mono text-[10px] font-semibold tabular-nums text-foreground">{b.vol}</span>
+        <div key={b.city} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+          <span className="whitespace-nowrap font-mono text-[9px] font-semibold tabular-nums text-foreground sm:text-[10px]">{b.vol}</span>
           <div className="flex h-24 w-full items-end justify-center">
             <div
               className="w-full max-w-[48px] rounded-t-md bg-gradient-to-t from-[#0B3D2E] to-[#2DBF91] transition-[height] duration-300"
               style={{ height: `${b.pct}%` }}
             />
           </div>
-          <span className="truncate text-[10px] text-muted-foreground">{b.city}</span>
+          <span className="max-w-full truncate text-[9px] text-muted-foreground sm:text-[10px]">{b.city}</span>
         </div>
       ))}
     </div>
@@ -198,8 +198,8 @@ export function WorkflowExplorer() {
   const current = STEPS[activeIdx] || STEPS[0];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div className="space-y-2 lg:col-span-5">
+    <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+      <div className="min-w-0 space-y-2 lg:col-span-5">
         {STEPS.map((step, idx) => {
           const active = idx === activeIdx;
           return (
@@ -207,7 +207,7 @@ export function WorkflowExplorer() {
               key={step.num}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-all duration-150 ${
+              className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-all duration-150 sm:px-4 sm:py-3.5 ${
                 active
                   ? 'border-[#0B3D2E] bg-[#0B3D2E] text-white shadow-[0_8px_20px_-12px_rgba(11,61,46,0.45)] dark:border-[#2DBF91] dark:bg-[#0B3D2E]'
                   : 'border-border bg-card text-foreground hover:border-[#2DBF91]/50 hover:bg-accent/50'
@@ -230,16 +230,16 @@ export function WorkflowExplorer() {
         })}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_16px_rgba(11,61,46,0.06)] lg:col-span-7">
-        <div className="border-b border-border bg-[#F5F8F6] p-6 dark:bg-[#073629]/70">
-          <div className="mb-4 flex items-center justify-between text-xs text-muted-foreground">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_16px_rgba(11,61,46,0.06)] lg:col-span-7">
+        <div className="border-b border-border bg-[#F5F8F6] p-4 dark:bg-[#073629]/70 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span className="font-mono font-semibold text-[#16875D] dark:text-[#2DBF91]">Step {current.num} of 05</span>
             <span>{current.visualTitle}</span>
           </div>
           <StepVisual num={current.num} />
         </div>
-        <div className="p-6">
-          <h3 className="text-xl font-semibold tracking-tight text-foreground">{current.title}</h3>
+        <div className="p-4 sm:p-6">
+          <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">{current.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{current.detail}</p>
           <ul className="mt-5 grid gap-2 sm:grid-cols-3">
             {current.highlights.map((h) => (

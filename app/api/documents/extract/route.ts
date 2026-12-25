@@ -11,6 +11,16 @@ import {
   type DocumentExtractionResponse,
 } from '@/lib/document-extraction';
 
+import {
+  checkRateLimit,
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  rateLimitResponse,
+  sanitizeFilename,
+} from '@/lib/security';
+import { createUserSupabase, requireAuth } from '@/lib/server-auth';
+
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
@@ -193,6 +203,12 @@ function sanitizeBool(v: unknown): boolean | null {
 }
 
 export async function POST(req: Request) {
+  const auth = requireAuth(req);
+  if ('response' in auth) return auth.response;
+
+  const limit = checkRateLimit('documents:extract', auth.session.uid, 12, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit, 'Document extraction rate limit reached. Please wait a few minutes.');
+
   try {
     const formData = await req.formData();
 
@@ -244,16 +260,17 @@ export async function POST(req: Request) {
     const preparedFiles: { name: string; mimeType: string; base64: string }[] = [];
 
     for (const file of files) {
+      const safeName = sanitizeFilename(file.name, 120);
       const mimeType = file.type.toLowerCase();
       if (!ALLOWED_SET.has(mimeType)) {
         return NextResponse.json(
-          { error: `Unsupported file type for "${file.name}". Upload PDF, JPG, PNG, or WEBP files only.` },
+          { error: `Unsupported file type for "${safeName}". Upload PDF, JPG, PNG, or WEBP files only.` },
           { status: 400 }
         );
       }
       if (file.size > MAX_FILE_SIZE_BYTES) {
         return NextResponse.json(
-          { error: `File "${file.name}" exceeds the 10 MB size limit.` },
+          { error: `File "${safeName}" exceeds the 10 MB size limit.` },
           { status: 400 }
         );
       }
@@ -268,24 +285,37 @@ export async function POST(req: Request) {
       const buffer = Buffer.from(await file.arrayBuffer());
       if (!matchesMagicBytes(buffer, mimeType)) {
         return NextResponse.json(
-          { error: `File "${file.name}" content does not match its declared type (${mimeType}).` },
+          { error: `File "${safeName}" content does not match its declared type.` },
           { status: 400 }
         );
       }
 
       preparedFiles.push({
-        name: file.name.slice(0, 120),
+        name: safeName,
         mimeType,
         base64: buffer.toString('base64'),
       });
     }
+
+    await logSecurityEvent({
+      db: createUserSupabase(auth.session.sb_at),
+      actorUserId: auth.session.uid,
+      actorEmail: auth.session.email,
+      actorRole: auth.session.role,
+      action: 'document.extract',
+      resourceType: 'customer_document',
+      result: 'success',
+      ipAddress: getClientIp(req),
+      userAgent: getUserAgent(req),
+      metadata: { file_count: preparedFiles.length, total_bytes: totalBytes, loan_category: loanCategory },
+    });
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey || !apiKey.trim()) {
       return NextResponse.json(
         {
           error:
-            'AI extraction is not configured on the server (GEMINI_API_KEY is missing). Add GEMINI_API_KEY in Settings > Secrets and restart the server.',
+            'AI extraction is not configured on the server.',
         },
         { status: 503 }
       );
@@ -466,10 +496,10 @@ export async function POST(req: Request) {
     }
     const isInvalidKey = status === 403 || /api key not valid/i.test(rawMsg);
     const safeMsg = isInvalidKey
-      ? 'The server could not authenticate with the AI extraction service. Please verify GEMINI_API_KEY in Settings > Secrets.'
+      ? 'Document extraction service is temporarily unavailable.'
       : status === 429
       ? 'AI extraction rate limit or quota reached. Please wait a moment and try again.'
-      : redactSensitiveInline(rawMsg);
+      : 'Document extraction could not complete. Please verify the file clarity and try again.';
 
     return NextResponse.json({ error: safeMsg }, { status: isInvalidKey ? 503 : status });
   }

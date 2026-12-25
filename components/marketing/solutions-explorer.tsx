@@ -81,13 +81,13 @@ export function SolutionsExplorer() {
     <div className="space-y-8">
       {/* Interactive Role & Branch Hierarchy Visual */}
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_12px_rgba(11,61,46,0.05)] lg:grid lg:grid-cols-12">
-        <div className="border-b border-border bg-[#0B3D2E] p-6 text-white sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r lg:border-[#073629]">
-          <div className="mb-5 flex items-center justify-between text-xs">
+        <div className="border-b border-border bg-[#0B3D2E] p-4 text-white sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r lg:border-[#073629]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:mb-5">
             <span className="font-medium text-[#2DBF91]">Role &amp; Access Topology</span>
             <span className="font-mono text-[10px] text-white/55">Click a role to inspect</span>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
             {ROLES.map((r) => {
               const Icon = r.icon;
               const isAct = r.id === roleId;
@@ -96,7 +96,7 @@ export function SolutionsExplorer() {
                   key={r.id}
                   type="button"
                   onClick={() => setRoleId(r.id)}
-                  className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all duration-150 ${
+                  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-all duration-150 sm:p-4 ${
                     isAct
                       ? 'border-[#2DBF91] bg-[#2DBF91]/18 text-white'
                       : 'border-white/10 bg-[#073629]/80 text-white/75 hover:border-white/25 hover:text-white'
@@ -115,16 +115,16 @@ export function SolutionsExplorer() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between p-4 sm:p-8 lg:col-span-5">
           <div>
             <p className="font-mono text-xs font-semibold text-[#16875D] dark:text-[#2DBF91]">{activeRole.code}</p>
-            <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground">{activeRole.label}</h3>
+            <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{activeRole.label}</h3>
             <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{activeRole.scope}</p>
           </div>
-          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5">
+          <div className="mt-6 grid grid-cols-3 gap-2 border-t border-border pt-5 sm:gap-3">
             {activeRole.metrics.map((m) => (
-              <div key={m.label}>
-                <div className="font-mono text-sm font-bold text-foreground">{m.val}</div>
+              <div key={m.label} className="min-w-0">
+                <div className="break-words font-mono text-xs font-bold text-foreground sm:text-sm">{m.val}</div>
                 <div className="mt-0.5 text-[11px] text-muted-foreground">{m.label}</div>
               </div>
             ))}
@@ -132,7 +132,7 @@ export function SolutionsExplorer() {
         </div>
       </div>
 
-      <div className="flex w-fit flex-wrap items-center gap-1 rounded-lg border border-border/70 bg-muted/60 p-1">
+      <div className="flex w-full flex-wrap items-center gap-1 rounded-lg border border-border/70 bg-muted/60 p-1 sm:w-fit">
         {FILTERS.map((f) => {
           const active = filter === f.id;
           return (
@@ -140,7 +140,7 @@ export function SolutionsExplorer() {
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 sm:px-3.5 ${
                 active
                   ? 'bg-card text-[#0B3D2E] shadow-sm dark:text-[#2DBF91]'
                   : 'text-muted-foreground hover:text-foreground'

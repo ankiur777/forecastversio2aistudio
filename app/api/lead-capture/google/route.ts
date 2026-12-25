@@ -6,6 +6,7 @@ import {
   ingestCapturedLead,
   timingSafeEqualStr,
 } from '@/lib/lead-capture-server';
+import { checkRateLimit, getClientIp, rateLimitResponse, readBoundedTextBody } from '@/lib/security';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,18 @@ type GoogleLeadPayload = {
 };
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as GoogleLeadPayload | null;
+  const limit = checkRateLimit('lead_capture:google', getClientIp(req), 90, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit);
+
+  const bounded = await readBoundedTextBody(req, 128 * 1024);
+  if (!bounded.ok) return bounded.response;
+
+  let body: GoogleLeadPayload | null = null;
+  try {
+    body = JSON.parse(bounded.text) as GoogleLeadPayload;
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+  }
   if (!body) return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
 
   const cfg = await getLeadIntegrationConfig('google');

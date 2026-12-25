@@ -1,6 +1,13 @@
 import ExcelJS from 'exceljs';
 import { NextResponse } from 'next/server';
 import { safeCsvCell } from '@/lib/commission-math';
+import {
+  checkRateLimit,
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  rateLimitResponse,
+} from '@/lib/security';
 import { createUserSupabase, isAdmin, requireAuth } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
@@ -13,6 +20,9 @@ export async function GET(req: Request) {
   if ('response' in auth) return auth.response;
   const { session } = auth;
   const adminCaller = isAdmin(session);
+
+  const limit = checkRateLimit('export:commissions', session.uid, 20, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit, 'Export limit reached. Please wait a few minutes.');
 
   const url = new URL(req.url);
   const report = (url.searchParams.get('report') || 'bank') as ReportKey;
@@ -32,7 +42,8 @@ export async function GET(req: Request) {
     const { data } = await sb
       .from('sub_dsa_transactions')
       .select('*, sub_dsas(name, code)')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(5000);
     headers = ['Sub-DSA', 'Code', 'Customer / Note', 'Disbursed Amount', 'Share %', 'Commission Payable', 'Paid', 'Status', 'Date'];
     rows = (data || []).map((t: Record<string, unknown>) => {
       const s = (t.sub_dsas as { name?: string; code?: string } | null) || {};
@@ -52,7 +63,8 @@ export async function GET(req: Request) {
     const { data } = await sb
       .from('commission_reconciliations')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(5000);
     headers = [
       'Batch ID',
       'Partner',
@@ -87,7 +99,8 @@ export async function GET(req: Request) {
     let q = sb
       .from('commission_records')
       .select('*, loan_applications(bank_name, product_name, disbursement_date, leads(customer_name, loan_category)), team_members(name, employee_id)')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(5000);
     if (!adminCaller) {
       q = q.eq('salesperson_id', session.team_member_id || '00000000-0000-0000-0000-000000000000');
     }
@@ -194,6 +207,20 @@ export async function GET(req: Request) {
       rows = Array.from(map.entries()).map(([partner, v]) => [partner, v.cases, v.vol, v.exp, v.app, v.rec, v.tds, Math.max(0, v.exp - v.rec - v.tds)]);
     }
   }
+
+  await logSecurityEvent({
+    db: sb,
+    actorUserId: session.uid,
+    actorEmail: session.email,
+    actorRole: session.role,
+    action: 'commission.export',
+    resourceType: 'commission_report',
+    resourceId: report,
+    result: 'success',
+    ipAddress: getClientIp(req),
+    userAgent: getUserAgent(req),
+    metadata: { format, row_count: rows.length },
+  });
 
   const stamp = new Date().toISOString().slice(0, 10);
   if (format === 'xlsx') {

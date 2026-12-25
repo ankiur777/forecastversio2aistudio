@@ -67,17 +67,17 @@ export function InteractiveEstimator() {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_12px_rgba(11,61,46,0.05)]">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-4 py-4 sm:px-6">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E5F7F0] text-[#0B3D2E] dark:bg-[#2DBF91]/15 dark:text-[#2DBF91]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E5F7F0] text-[#0B3D2E] dark:bg-[#2DBF91]/15 dark:text-[#2DBF91]">
             <Calculator className="h-4 w-4" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-foreground">Interactive EMI &amp; DSA Payout Estimator</h3>
             <p className="text-xs text-muted-foreground">Slide values to preview monthly borrower EMI and estimated agency payout.</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border/70 bg-muted/60 p-0.5">
+        <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-border/70 bg-muted/60 p-0.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {PRESETS.map((p) => {
             const active = activePreset === p.id;
             return (
@@ -85,7 +85,7 @@ export function InteractiveEstimator() {
                 key={p.id}
                 type="button"
                 onClick={() => applyPreset(p)}
-                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-center text-xs font-medium transition-colors duration-150 ${
                   active
                     ? 'bg-card text-[#0B3D2E] shadow-sm dark:text-[#2DBF91]'
                     : 'text-muted-foreground hover:text-foreground'
@@ -98,8 +98,8 @@ export function InteractiveEstimator() {
         </div>
       </div>
 
-      <div className="grid gap-8 p-6 lg:grid-cols-12 lg:p-8">
-        <div className="space-y-6 lg:col-span-7">
+      <div className="grid gap-6 p-4 sm:gap-8 sm:p-6 lg:grid-cols-12 lg:p-8">
+        <div className="min-w-0 space-y-6 lg:col-span-7">
           <div>
             <div className="mb-2 flex items-center justify-between text-xs">
               <label htmlFor="est-amount" className="font-medium text-foreground">Loan Amount</label>
@@ -181,10 +181,10 @@ export function InteractiveEstimator() {
               onChange={(e) => { setPayout(Number(e.target.value)); setActivePreset(''); }}
               className="h-2 w-full cursor-pointer appearance-none rounded-full bg-muted accent-[#2DBF91]"
             />
-            <div className="mt-1 flex justify-between text-[11px] tabular-nums text-muted-foreground">
-              <span>0.25%</span>
-              <span>Illustrative DSA commission %</span>
-              <span>3.50%</span>
+            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] tabular-nums text-muted-foreground sm:text-[11px]">
+              <span className="shrink-0">0.25%</span>
+              <span className="text-center">Illustrative DSA commission %</span>
+              <span className="shrink-0">3.50%</span>
             </div>
           </div>
 
@@ -206,23 +206,23 @@ export function InteractiveEstimator() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-background p-5 lg:col-span-5">
+        <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-border bg-background p-4 sm:p-5 lg:col-span-5">
           <div className="space-y-4">
             <div className="rounded-lg bg-[#E5F7F0] p-4 dark:bg-[#2DBF91]/15">
               <div className="text-xs font-medium text-[#0B3D2E]/80 dark:text-[#86E6C6]">Estimated Monthly EMI</div>
-              <div className="mt-1 font-mono text-3xl font-bold tabular-nums tracking-tight text-[#0B3D2E] dark:text-[#2DBF91]">
+              <div className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-[#0B3D2E] dark:text-[#2DBF91] sm:text-3xl">
                 {fmtINR(calc.emi)}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-border bg-card p-3.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="min-w-0 rounded-lg border border-border bg-card p-3 sm:p-3.5">
                 <div className="text-[11px] text-muted-foreground">Total Interest</div>
                 <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
                   {fmtCompact(calc.totalInterest)}
                 </div>
               </div>
-              <div className="rounded-lg border border-border bg-card p-3.5">
+              <div className="min-w-0 rounded-lg border border-border bg-card p-3 sm:p-3.5">
                 <div className="text-[11px] text-muted-foreground">Total Payable</div>
                 <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-foreground">
                   {fmtCompact(calc.totalPayable)}
@@ -230,12 +230,12 @@ export function InteractiveEstimator() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#2DBF91]/35 bg-card p-4">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <div className="rounded-lg border border-[#2DBF91]/35 bg-card p-3.5 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
                 <span>Est. Agency Commission</span>
                 <span className="font-mono tabular-nums">{payout.toFixed(2)}% of loan</span>
               </div>
-              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-[#16875D] dark:text-[#2DBF91]">
+              <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#16875D] dark:text-[#2DBF91] sm:text-xl">
                 {fmtINR(calc.estCommission)}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">

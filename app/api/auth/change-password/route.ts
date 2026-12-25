@@ -1,5 +1,14 @@
 import { NextResponse } from 'next/server';
 import {
+  checkRateLimit,
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  rateLimitResponse,
+  safeErrorMessage,
+  validateStrongPassword,
+} from '@/lib/security';
+import {
   createSessionToken,
   createUserSupabase,
   requireAuth,
@@ -13,6 +22,13 @@ export async function POST(req: Request) {
   const auth = requireAuth(req);
   if ('response' in auth) return auth.response;
 
+  const ip = getClientIp(req);
+  const ua = getUserAgent(req);
+  const limit = checkRateLimit('auth:change_pw', auth.session.uid, 8, 15 * 60 * 1000);
+  if (!limit.allowed) {
+    return rateLimitResponse(limit, 'Too many password change attempts. Please wait and try again.');
+  }
+
   const body = (await req.json().catch(() => null)) as {
     current_password?: string;
     new_password?: string;
@@ -21,11 +37,12 @@ export async function POST(req: Request) {
   const currentPassword = typeof body?.current_password === 'string' ? body.current_password : '';
   const newPassword = typeof body?.new_password === 'string' ? body.new_password : '';
 
-  if (!currentPassword || newPassword.length < 8) {
-    return NextResponse.json(
-      { error: 'Current password is required and new password must be at least 8 characters.' },
-      { status: 400 }
-    );
+  if (!currentPassword) {
+    return NextResponse.json({ error: 'Current password is required.' }, { status: 400 });
+  }
+  const pwCheck = validateStrongPassword(newPassword);
+  if (!pwCheck.valid) {
+    return NextResponse.json({ error: pwCheck.error }, { status: 400 });
   }
   if (currentPassword === newPassword) {
     return NextResponse.json(
@@ -45,12 +62,37 @@ export async function POST(req: Request) {
   });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json({ error: safeErrorMessage(error, 'Could not update password.') }, { status: 400 });
   }
   const row = Array.isArray(data) ? data[0] : data;
   if (row?.out_error) {
+    await logSecurityEvent({
+      db: sb,
+      actorUserId: auth.session.uid,
+      actorEmail: auth.session.email,
+      actorRole: auth.session.role,
+      action: 'auth.change_password',
+      resourceType: 'app_user',
+      resourceId: auth.session.uid,
+      result: 'failure',
+      ipAddress: ip,
+      userAgent: ua,
+    });
     return NextResponse.json({ error: row.out_error }, { status: 400 });
   }
+
+  await logSecurityEvent({
+    db: sb,
+    actorUserId: auth.session.uid,
+    actorEmail: auth.session.email,
+    actorRole: auth.session.role,
+    action: 'auth.change_password',
+    resourceType: 'app_user',
+    resourceId: auth.session.uid,
+    result: 'success',
+    ipAddress: ip,
+    userAgent: ua,
+  });
 
   const updatedUser = {
     ...toPublicUser(auth.session),

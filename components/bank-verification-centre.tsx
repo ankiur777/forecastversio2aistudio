@@ -30,6 +30,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { FreshnessBadge, SafeExternalLink } from '@/components/freshness-badge';
 import { getSupabase } from '@/lib/supabase';
+import { useAuth } from '@/lib/auth-context';
 import {
   DEFAULT_VERIFICATION_SCHEDULE,
   SETTINGS_KEYS,
@@ -93,6 +94,7 @@ function linkStatusBadge(status?: string) {
 }
 
 export function BankVerificationCentre() {
+  const { apiFetch } = useAuth();
   const [loading, setLoading] = useState(true);
   const [lenders, setLenders] = useState<Lender[]>([]);
   const [products, setProducts] = useState<LoanProduct[]>([]);
@@ -137,7 +139,7 @@ export function BankVerificationCentre() {
     setSchedule(sched);
 
     try {
-      const sRes = await fetch('/api/bank-verification/schedule');
+      const sRes = await apiFetch('/api/bank-verification/schedule');
       if (sRes.ok) {
         const sd = await sRes.json();
         if (sd?.due) setDueStatus(sd.due);
@@ -146,7 +148,7 @@ export function BankVerificationCentre() {
       // Non-blocking
     }
     setLoading(false);
-  }, []);
+  }, [apiFetch]);
 
   useEffect(() => {
     loadAll();
@@ -247,7 +249,7 @@ export function BankVerificationCentre() {
       const batchSize = 15;
       for (let i = 0; i < targets.length; i += batchSize) {
         const chunk = targets.slice(i, i + batchSize);
-        const res = await fetch('/api/bank-verification/check-links', {
+        const res = await apiFetch('/api/bank-verification/check-links', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -328,7 +330,7 @@ export function BankVerificationCentre() {
 
       const nextSched = { ...schedule, last_links_check_at: new Date().toISOString() };
       setSchedule(nextSched);
-      await fetch('/api/bank-verification/schedule', {
+      await apiFetch('/api/bank-verification/schedule', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(nextSched),
@@ -351,7 +353,7 @@ export function BankVerificationCentre() {
     setRowBusy(prev => ({ ...prev, [row.product.id]: true }));
     setNotice(null);
     try {
-      const res = await fetch('/api/bank-verification/research', {
+      const res = await apiFetch('/api/bank-verification/research', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -443,7 +445,7 @@ export function BankVerificationCentre() {
     for (let i = 0; i < targets.length; i++) {
       const row = targets[i];
       try {
-        const res = await fetch('/api/bank-verification/research', {
+        const res = await apiFetch('/api/bank-verification/research', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -494,7 +496,7 @@ export function BankVerificationCentre() {
       last_products_check_at: new Date().toISOString(),
     };
     setSchedule(nextSched);
-    await fetch('/api/bank-verification/schedule', {
+    await apiFetch('/api/bank-verification/schedule', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(nextSched),
@@ -513,7 +515,7 @@ export function BankVerificationCentre() {
     setApprovalBusy(prev => ({ ...prev, [item.id]: true }));
     setNotice(null);
     try {
-      const res = await fetch('/api/bank-verification/apply', {
+      const res = await apiFetch('/api/bank-verification/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action, update: item, reviewer: 'admin' }),
@@ -543,7 +545,7 @@ export function BankVerificationCentre() {
   async function saveScheduleConfig() {
     setBusyAction('Saving schedule...');
     try {
-      const res = await fetch('/api/bank-verification/schedule', {
+      const res = await apiFetch('/api/bank-verification/schedule', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(schedule),

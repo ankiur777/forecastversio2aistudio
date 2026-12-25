@@ -10,6 +10,7 @@ import {
   writePaymentAudit,
 } from '@/lib/cashfree';
 import { PAYMENT_PURPOSE_LABELS, type PaymentPurpose } from '@/lib/payment-types';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/security';
 import { createUserSupabase, getSessionFromRequest, verifyCsrf } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
@@ -30,6 +31,11 @@ function round2(n: number): number {
 export async function POST(req: Request) {
   if (!verifyCsrf(req)) {
     return NextResponse.json({ error: 'Request origin check failed.' }, { status: 403 });
+  }
+
+  const limit = checkRateLimit('payments:create_order', getClientIp(req), 20, 10 * 60 * 1000);
+  if (!limit.allowed) {
+    return rateLimitResponse(limit, 'Too many payment attempts. Please wait a few minutes and try again.');
   }
 
   const cfg = getCashfreeConfig();
@@ -239,19 +245,10 @@ export async function POST(req: Request) {
     .single();
 
   if (insertErr) {
-    console.error('[payments/create-order] payment_transactions insert failed:', insertErr);
-    const code = insertErr.code || '';
-    const detail = insertErr.message || 'Unknown database error';
-    const hint =
-      code === '42501' || /permission denied/i.test(detail)
-        ? 'Verify that SUPABASE_SERVICE_ROLE_KEY in Settings > Secrets is your Supabase service_role (secret) key, not the anon/publishable key.'
-        : code === 'PGRST204' || code === '42703' || /schema cache/i.test(detail)
-          ? 'Run NOTIFY pgrst, \'reload schema\'; in Supabase SQL Editor and re-run 20261223000000_cashfree_payments.sql.'
-          : 'Check Supabase logs or re-run 20261223000000_cashfree_payments.sql.';
+    console.error('[payments/create-order] transaction insert failed:', insertErr.code || 'DB_ERR');
     return NextResponse.json(
       {
-        error: `Could not save payment order (${code || 'DB_ERR'}: ${detail}). ${hint}`,
-        code,
+        error: 'Could not record payment order right now. Please try again or contact support.',
       },
       { status: 500 }
     );

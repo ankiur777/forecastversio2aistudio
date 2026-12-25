@@ -148,12 +148,12 @@ export function ProductShowcase() {
         })}
       </div>
 
-      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-5 lg:items-center">
-        <div className="lg:col-span-2">
+      <div className="grid gap-6 p-4 sm:gap-8 sm:p-8 lg:grid-cols-5 lg:items-center">
+        <div className="min-w-0 lg:col-span-2">
           <p className="text-xs font-medium text-[#16875D] dark:text-[#2DBF91]">
             Interactive Preview · Illustrative Structure
           </p>
-          <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">{current.title}</h3>
+          <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">{current.title}</h3>
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{current.description}</p>
           <div className="mt-5 rounded-lg border border-border bg-background p-3.5 text-xs leading-relaxed text-muted-foreground">
             <span className="font-semibold text-foreground">{current.rows[selectedRow]?.[0]}: </span>
@@ -161,8 +161,8 @@ export function ProductShowcase() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-border bg-background lg:col-span-3">
-          <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2.5 text-xs font-medium text-muted-foreground">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-background lg:col-span-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 border-b border-border bg-card px-3.5 py-2.5 text-xs font-medium text-muted-foreground sm:px-4">
             <span>VITTVEDA Workspace · {current.label}</span>
             <span className="font-mono text-[11px]">Click row to inspect</span>
           </div>
@@ -171,7 +171,7 @@ export function ProductShowcase() {
               <thead className="border-b border-border bg-muted/35 text-muted-foreground">
                 <tr>
                   {current.columns.map((c) => (
-                    <th key={c} className="whitespace-nowrap px-4 py-2.5 font-semibold">{c}</th>
+                    <th key={c} className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">{c}</th>
                   ))}
                 </tr>
               </thead>
@@ -189,7 +189,7 @@ export function ProductShowcase() {
                       {r.map((cell, ci) => (
                         <td
                           key={ci}
-                          className={`whitespace-nowrap px-4 py-3 tabular-nums ${
+                          className={`whitespace-nowrap px-3 py-3 tabular-nums sm:px-4 ${
                             ci === 0
                               ? 'font-semibold text-foreground'
                               : ci === r.length - 1 && isSelected

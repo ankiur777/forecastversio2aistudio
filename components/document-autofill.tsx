@@ -22,6 +22,7 @@ import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { getSupabase } from '@/lib/supabase';
+import { useAuth } from '@/lib/auth-context';
 import {
   ALLOWED_UPLOAD_MIME_TYPES,
   CHECKLIST_LOAN_CATEGORIES,
@@ -115,6 +116,7 @@ export function DocumentAutofill({
   onExtractionComplete,
   onUploadedDocsChange,
 }: Props) {
+  const { apiFetch } = useAuth();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [checklists, setChecklists] = useState<DocumentChecklistsConfig>(DEFAULT_DOCUMENT_CHECKLISTS);
   const [retention, setRetention] = useState<DocumentRetentionPolicy>(DEFAULT_RETENTION_POLICY);
@@ -318,7 +320,7 @@ export function DocumentAutofill({
         fd.append('files', item.file);
       }
 
-      const res = await fetch('/api/documents/extract', {
+      const res = await apiFetch('/api/documents/extract', {
         method: 'POST',
         body: fd,
       });

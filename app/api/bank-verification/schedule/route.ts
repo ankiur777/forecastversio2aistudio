@@ -6,6 +6,13 @@ import {
   isIntervalDue,
   type VerificationScheduleConfig,
 } from '@/lib/bank-verification';
+import {
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  safeErrorMessage,
+} from '@/lib/security';
+import { requireAdmin, requireAuth } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
 
@@ -16,7 +23,10 @@ function getServerSupabase() {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = requireAuth(req);
+  if ('response' in auth) return auth.response;
+
   try {
     const supabase = getServerSupabase();
     if (!supabase) {
@@ -43,13 +53,16 @@ export async function GET() {
     return NextResponse.json({ schedule, due });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to load schedule.' },
+      { error: safeErrorMessage(err, 'Failed to load schedule.') },
       { status: 500 }
     );
   }
 }
 
 export async function POST(req: Request) {
+  const auth = requireAdmin(req);
+  if ('response' in auth) return auth.response;
+
   try {
     const body = await req.json().catch(() => null);
     const supabase = getServerSupabase();
@@ -84,12 +97,26 @@ export async function POST(req: Request) {
         { key: SETTINGS_KEYS.schedule, value: schedule, updated_at: new Date().toISOString() },
         { onConflict: 'key' }
       );
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) return NextResponse.json({ error: safeErrorMessage(error, 'Failed to save schedule.') }, { status: 500 });
+
+    await logSecurityEvent({
+      db: supabase,
+      actorUserId: auth.session.uid,
+      actorEmail: auth.session.email,
+      actorRole: auth.session.role,
+      action: 'bank_verification.schedule_update',
+      resourceType: 'app_settings',
+      resourceId: SETTINGS_KEYS.schedule,
+      result: 'success',
+      ipAddress: getClientIp(req),
+      userAgent: getUserAgent(req),
+      metadata: { enabled: schedule.enabled },
+    });
 
     return NextResponse.json({ ok: true, schedule });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to save schedule.' },
+      { error: safeErrorMessage(err, 'Failed to save schedule.') },
       { status: 500 }
     );
   }

@@ -1,11 +1,23 @@
 import { NextResponse } from 'next/server';
+import { checkRateLimit, getClientIp, rateLimitResponse, safeErrorMessage } from '@/lib/security';
 import { createAnonSupabase, isMissingRpcError } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const limit = checkRateLimit('public:enquiry', ip, 15, 10 * 60 * 1000);
+  if (!limit.allowed) {
+    return rateLimitResponse(limit, 'Too many submissions. Please wait a few minutes and try again.');
+  }
+
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+
+  // Honeypot spam protection
+  if (typeof body.website_url === 'string' && body.website_url.trim().length > 0) {
+    return NextResponse.json({ ok: true, reference_id: 'RECEIVED' });
+  }
 
   const enquiryType = String(body.enquiry_type || 'contact');
   if (!['contact', 'demo', 'support'].includes(enquiryType)) return NextResponse.json({ error: 'Invalid enquiry type.' }, { status: 400 });
@@ -31,9 +43,9 @@ export async function POST(req: Request) {
 
   if (error) {
     if (isMissingRpcError(error) || /does not exist|schema cache/i.test(error.message || '')) {
-      return NextResponse.json({ error: 'Run supabase/migrations/20261221020000_saas_platform_schema.sql in Supabase SQL Editor to activate enquiry submissions.', setup_required: true }, { status: 503 });
+      return NextResponse.json({ error: 'Enquiry submissions are temporarily unavailable.', setup_required: true }, { status: 503 });
     }
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json({ error: safeErrorMessage(error, 'Could not submit your enquiry.') }, { status: 400 });
   }
   // Mirror contact/demo enquiries into CRM leads automatically (non-blocking)
   if (enquiryType === 'contact' || enquiryType === 'demo') {

@@ -27,29 +27,29 @@ const SECONDARY_MODULES = [
 
 export default function HomePage() {
   return (
-    <div className="bg-background">
+    <div className="overflow-x-clip bg-background">
       {/* 1. Hero Section */}
       <section className="border-b border-border bg-card">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-6">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-20">
+          <div className="min-w-0 lg:col-span-6">
             <p className="text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">
               Built for Indian DSA Loan Agencies
             </p>
-            <h1 className="mt-3 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+            <h1 className="mt-3 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl sm:leading-[1.08]">
               The Operating System for Modern Loan Agencies
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-5 sm:text-base">
               Manage borrower leads, match multi-bank eligibility with AI document extraction, track applications to disbursement, run team targets, and reconcile lender commissions in one secure platform.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="bg-[#0B3D2E] px-6 text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82]">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button asChild size="lg" className="w-full bg-[#0B3D2E] px-6 text-white hover:bg-[#073629] dark:bg-[#2DBF91] dark:text-[#06241B] dark:hover:bg-[#25AD82] sm:w-auto">
                 <Link href="/register">Start Free Trial <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="px-6">
+              <Button asChild size="lg" variant="outline" className="w-full px-6 sm:w-auto">
                 <Link href="/book-demo">Book a Live Demo</Link>
               </Button>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+            <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground sm:mt-8 sm:gap-x-6">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-[#16875D] dark:text-[#2DBF91]" /> Role-based access
               </span>
@@ -62,7 +62,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <HeroVisual />
           </div>
         </div>
@@ -72,7 +72,7 @@ export default function HomePage() {
       <section className="border-b border-border bg-background">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 text-xs text-muted-foreground sm:px-6 lg:px-8">
           <span className="font-semibold text-foreground">Core Lending Workflows</span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-x-5">
             {LOAN_CATEGORIES.map((cat) => (
               <span key={cat} className="whitespace-nowrap">{cat}</span>
             ))}
@@ -81,11 +81,11 @@ export default function HomePage() {
       </section>
 
       {/* 3. Visual Asymmetric Bento Capabilities */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">Platform Capabilities</p>
-            <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
               Visual clarity across leads, eligibility, and bank payouts
             </h2>
           </div>
@@ -94,16 +94,16 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-12">
           {/* Featured wide visual card */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_10px_rgba(11,61,46,0.04)] lg:col-span-7">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_10px_rgba(11,61,46,0.04)] lg:col-span-7">
             <LeadRoutingVisual />
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-mono font-semibold text-[#16875D] dark:text-[#2DBF91]">01</span>
                 <span>Acquisition &amp; CRM</span>
               </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 Automated Lead Capture &amp; Smart Routing
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -113,14 +113,14 @@ export default function HomePage() {
           </div>
 
           {/* Right tall visual card */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_10px_rgba(11,61,46,0.04)] lg:col-span-5">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_10px_rgba(11,61,46,0.04)] lg:col-span-5">
             <DocumentFlowVisual />
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-mono font-semibold text-[#16875D] dark:text-[#2DBF91]">02</span>
                 <span>Intelligence</span>
               </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 AI Document Extraction &amp; Eligibility
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -130,14 +130,14 @@ export default function HomePage() {
           </div>
 
           {/* Bottom left visual card */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_10px_rgba(11,61,46,0.04)] lg:col-span-5">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_10px_rgba(11,61,46,0.04)] lg:col-span-5">
             <CommissionWaterfallVisual />
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-mono font-semibold text-[#16875D] dark:text-[#2DBF91]">03</span>
                 <span>Finance &amp; Payouts</span>
               </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 Commission Reconciliation &amp; Margins
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -147,19 +147,19 @@ export default function HomePage() {
           </div>
 
           {/* Bottom right stacked capability rows */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-7">
             {SECONDARY_MODULES.map((m) => {
               const Icon = m.icon;
               return (
                 <div
                   key={m.num}
-                  className="flex flex-1 items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-[#2DBF91]/45"
+                  className="flex flex-1 items-start gap-3.5 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-[#2DBF91]/45 sm:gap-4 sm:p-5"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5F7F0] text-[#0B3D2E] dark:bg-[#2DBF91]/15 dark:text-[#2DBF91]">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
                       <span className="font-mono font-semibold text-[#16875D] dark:text-[#2DBF91]">{m.num}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-semibold text-foreground">{m.title}</span>
@@ -174,13 +174,13 @@ export default function HomePage() {
       </section>
 
       {/* 4. Interactive Loan EMI & DSA Payout Estimator */}
-      <section className="border-y border-border bg-card/60 py-16 lg:py-24">
+      <section className="border-y border-border bg-card/60 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-2xl">
+          <div className="mb-6 max-w-2xl sm:mb-8">
             <p className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">
               <Sparkles className="h-3.5 w-3.5" /> Try It Live
             </p>
-            <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
               Model borrower EMI and agency commission in seconds
             </h2>
           </div>
@@ -189,10 +189,10 @@ export default function HomePage() {
       </section>
 
       {/* 5. Interactive Product Showcase */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mb-8 max-w-2xl">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div className="mb-6 max-w-2xl sm:mb-8">
           <p className="text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">Inside the Product</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
             Explore every workspace module
           </h2>
         </div>
@@ -200,11 +200,11 @@ export default function HomePage() {
       </section>
 
       {/* 6. Interactive 5-Step Workflow Explorer */}
-      <section className="border-y border-border bg-card/60 py-16 lg:py-24">
+      <section className="border-y border-border bg-card/60 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 max-w-2xl">
+          <div className="mb-8 max-w-2xl sm:mb-10">
             <p className="text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">How It Works</p>
-            <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
               From first enquiry to reconciled commission
             </h2>
           </div>
@@ -213,11 +213,11 @@ export default function HomePage() {
       </section>
 
       {/* 7. Solutions Filter & Team Showcase */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">Solutions</p>
-            <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
               Designed for every stage of DSA growth
             </h2>
           </div>
@@ -229,13 +229,13 @@ export default function HomePage() {
       </section>
 
       {/* 8. FAQ Accordion */}
-      <section className="border-t border-border bg-card py-16 lg:py-20">
+      <section className="border-t border-border bg-card py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-medium tracking-wide text-[#16875D] dark:text-[#2DBF91]">FAQ</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Frequently asked questions</h2>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Frequently asked questions</h2>
           </div>
-          <Accordion type="single" collapsible className="mt-10 rounded-xl border border-border bg-background px-5">
+          <Accordion type="single" collapsible className="mt-8 rounded-xl border border-border bg-background px-4 sm:mt-10 sm:px-5">
             {FAQ_ITEMS.map((item, idx) => (
               <AccordionItem key={item.q} value={`item-${idx}`} className={idx === FAQ_ITEMS.length - 1 ? 'border-b-0' : ''}>
                 <AccordionTrigger className="text-left text-sm font-medium text-foreground">{item.q}</AccordionTrigger>
@@ -247,7 +247,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. Final Forest-Green CTA */}
-      <section className="border-t border-[#073629] bg-[#0B3D2E] py-16 text-white dark:bg-[#061A14]">
+      <section className="border-t border-[#073629] bg-[#0B3D2E] py-12 text-white dark:bg-[#061A14] sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">
@@ -257,11 +257,11 @@ export default function HomePage() {
               Start a free trial workspace or request a tailored walkthrough for your loan products and team size.
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-[#2DBF91] text-[#06241B] hover:bg-[#25AD82]">
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            <Button asChild size="lg" className="w-full bg-[#2DBF91] text-[#06241B] hover:bg-[#25AD82] sm:w-auto">
               <Link href="/register">Start Free Trial <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white">
+            <Button asChild size="lg" variant="outline" className="w-full border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white sm:w-auto">
               <Link href="/pricing">View Plans</Link>
             </Button>
           </div>

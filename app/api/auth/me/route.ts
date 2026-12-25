@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import {
+  clearSessionCookie,
   createAnonSupabase,
+  createUserSupabase,
   getSessionFromRequest,
   isMissingRpcError,
   toPublicUser,
@@ -34,8 +36,57 @@ export async function GET(req: Request) {
   }
 
   const session = getSessionFromRequest(req);
+  if (!session) {
+    return NextResponse.json({
+      user: null,
+      db_setup_required: dbSetupRequired,
+      admin_initialized: adminInitialized,
+    });
+  }
+
+  // Live session check against DB: immediately revoke deactivated/suspended accounts
+  const userSb = createUserSupabase(session.sb_at);
+  if (userSb && !dbSetupRequired) {
+    const profileRes = await userSb.rpc('vf_get_my_profile');
+    if (!profileRes.error) {
+      const profile = Array.isArray(profileRes.data) ? profileRes.data[0] : profileRes.data;
+      if (
+        profile &&
+        (profile.account_status === 'Inactive' || profile.account_status === 'Suspended')
+      ) {
+        const res = NextResponse.json({
+          user: null,
+          db_setup_required: dbSetupRequired,
+          admin_initialized: adminInitialized,
+          revoked: true,
+        });
+        clearSessionCookie(res);
+        return res;
+      }
+      if (profile && profile.role) {
+        return NextResponse.json({
+          user: {
+            ...toPublicUser(session),
+            role: profile.role,
+            must_change_password: Boolean(profile.must_change_password),
+          },
+          db_setup_required: dbSetupRequired,
+          admin_initialized: adminInitialized,
+        });
+      }
+    } else if (profileRes.error.code === 'PGRST301' || /jwt expired|invalid jwt/i.test(profileRes.error.message || '')) {
+      const res = NextResponse.json({
+        user: null,
+        db_setup_required: dbSetupRequired,
+        admin_initialized: adminInitialized,
+      });
+      clearSessionCookie(res);
+      return res;
+    }
+  }
+
   return NextResponse.json({
-    user: session ? toPublicUser(session) : null,
+    user: toPublicUser(session),
     db_setup_required: dbSetupRequired,
     admin_initialized: adminInitialized,
   });

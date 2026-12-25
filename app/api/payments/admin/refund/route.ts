@@ -6,6 +6,13 @@ import {
   getCashfreeConfig,
   writePaymentAudit,
 } from '@/lib/cashfree';
+import {
+  checkRateLimit,
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  rateLimitResponse,
+} from '@/lib/security';
 import { requireAdmin } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
@@ -14,6 +21,9 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const auth = requireAdmin(req);
   if ('response' in auth) return auth.response;
+
+  const limit = checkRateLimit('payments:refund', auth.session.uid, 15, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit);
 
   const cfg = getCashfreeConfig();
   if (!cfg.configured) {
@@ -95,6 +105,20 @@ export async function POST(req: Request) {
     newStatus: isFullSuccess ? 'REFUNDED' : payment.status,
     actor: auth.session.login_id,
     details: { refund_id: refundId, refund_amount: refundAmount, refund_status: statusFromCf, note: refundNote },
+  });
+
+  await logSecurityEvent({
+    db: adminDb,
+    actorUserId: auth.session.uid,
+    actorEmail: auth.session.email,
+    actorRole: auth.session.role,
+    action: 'payment.refund',
+    resourceType: 'payment_transaction',
+    resourceId: orderId,
+    result: 'success',
+    ipAddress: getClientIp(req),
+    userAgent: getUserAgent(req),
+    metadata: { refund_id: refundId, refund_amount: refundAmount, refund_status: statusFromCf },
   });
 
   return NextResponse.json({ ok: true, refund_id: refundId, refund_status: statusFromCf, refund_amount: refundAmount });

@@ -4,7 +4,14 @@ import autoTable from 'jspdf-autotable';
 import { NextResponse } from 'next/server';
 import { loadAnalyticsPayload, parseAnalyticsFilters } from '@/lib/analytics-data';
 import type { AnalyticsResponse, ReportPermissions } from '@/lib/analytics-types';
-import { requireAuth } from '@/lib/server-auth';
+import {
+  checkRateLimit,
+  getClientIp,
+  getUserAgent,
+  logSecurityEvent,
+  rateLimitResponse,
+} from '@/lib/security';
+import { createUserSupabase, requireAuth } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -132,6 +139,9 @@ export async function GET(req: Request) {
   const auth = requireAuth(req);
   if ('response' in auth) return auth.response;
 
+  const limit = checkRateLimit('export:analytics', auth.session.uid, 20, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit, 'Export limit reached. Please wait a few minutes.');
+
   const url = new URL(req.url);
   const report = (url.searchParams.get('report') || 'monthly') as ReportKey;
   const format = (url.searchParams.get('format') || 'csv').toLowerCase();
@@ -160,6 +170,20 @@ export async function GET(req: Request) {
   const { title, headers, rows } = buildTable(report, payload);
   const dateStamp = new Date().toISOString().slice(0, 10);
   const baseName = `vidhata-${report}-${dateStamp}`;
+
+  await logSecurityEvent({
+    db: createUserSupabase(auth.session.sb_at),
+    actorUserId: auth.session.uid,
+    actorEmail: auth.session.email,
+    actorRole: auth.session.role,
+    action: 'report.export',
+    resourceType: 'analytics_report',
+    resourceId: report,
+    result: 'success',
+    ipAddress: getClientIp(req),
+    userAgent: getUserAgent(req),
+    metadata: { format, row_count: rows.length },
+  });
 
   if (format === 'csv') {
     const csvLines = [

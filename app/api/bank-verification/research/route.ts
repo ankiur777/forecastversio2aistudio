@@ -8,6 +8,13 @@ import {
   type SourcePriorityTier,
 } from '@/lib/bank-verification';
 
+import {
+  checkRateLimit,
+  rateLimitResponse,
+  safeErrorMessage,
+} from '@/lib/security';
+import { requireAuth } from '@/lib/server-auth';
+
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
@@ -95,6 +102,12 @@ function pushIfChanged(
 }
 
 export async function POST(req: Request) {
+  const auth = requireAuth(req);
+  if ('response' in auth) return auth.response;
+
+  const limit = checkRateLimit('bank_verify:research', auth.session.uid, 15, 10 * 60 * 1000);
+  if (!limit.allowed) return rateLimitResponse(limit);
+
   try {
     const input = (await req.json().catch(() => null)) as ResearchInput | null;
     if (!input || !input.product_id || !input.lender_name || !input.product_name) {
@@ -269,7 +282,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Official bank research failed.' },
+      { error: safeErrorMessage(err, 'Official bank research failed.') },
       { status: 500 }
     );
   }

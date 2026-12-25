@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createServiceSupabase } from '@/lib/cashfree';
+import { readBoundedTextBody, timingSafeCompare } from '@/lib/security';
 import { getWhatsAppConfig, normalizeIndianE164, verifyMetaWebhookSignature } from '@/lib/whatsapp-server';
 
 export const runtime = 'nodejs';
@@ -13,7 +14,7 @@ export async function GET(req: Request) {
   const challenge = url.searchParams.get('hub.challenge');
 
   const cfg = await getWhatsAppConfig();
-  if (mode === 'subscribe' && cfg.webhookVerifyToken && token === cfg.webhookVerifyToken && challenge) {
+  if (mode === 'subscribe' && cfg.webhookVerifyToken && timingSafeCompare(token, cfg.webhookVerifyToken) && challenge) {
     return new NextResponse(challenge, { status: 200, headers: { 'Content-Type': 'text/plain' } });
   }
   return NextResponse.json({ error: 'Webhook verification failed.' }, { status: 403 });
@@ -40,7 +41,9 @@ type MetaWebhookPayload = {
 };
 
 export async function POST(req: Request) {
-  const rawBody = await req.text();
+  const bounded = await readBoundedTextBody(req, 256 * 1024);
+  if (!bounded.ok) return bounded.response;
+  const rawBody = bounded.text;
   const signature = req.headers.get('x-hub-signature-256');
   const cfg = await getWhatsAppConfig();
 
